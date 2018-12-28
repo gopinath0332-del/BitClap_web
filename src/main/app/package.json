@@ -2,10 +2,11 @@
   "name": "bit-clap",
   "version": "1.0.0",
   "private": true,
-  "homepage": ".",
+  "homepage": "https://localhost:8080/bitclap",
   "dependencies": {
     "react": "^16.7.0",
     "react-dom": "^16.7.0",
+    "react-router-dom": "^4.3.1",
     "react-scripts": "2.1.2"
   },
   "scripts": {
