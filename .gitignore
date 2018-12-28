@@ -3,3 +3,5 @@ target/*
 *.iml
 **/node_modules/*
 **/build/*
+**/src/main/webapp/*
+**/temp/*

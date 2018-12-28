@@ -2,6 +2,7 @@
   "name": "bit-clap",
   "version": "1.0.0",
   "private": true,
+  "homepage": ".",
   "dependencies": {
     "react": "^16.7.0",
     "react-dom": "^16.7.0",
