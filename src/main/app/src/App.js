@@ -37,9 +37,8 @@ const Users = () => <h2>Users</h2>;
 
 const appName = window.location.pathname.substr(0, window.location.pathname.lastIndexOf('/'));
 console.log("appName -- ",appName);
-{/* <Router basename={appName}></Router> */}
 const AppRouter = () => (
-  <Router basename="/bitclap">
+  <Router basename={appName}>
     <div>
       <nav>
         <ul>
@@ -47,10 +46,10 @@ const AppRouter = () => (
             <Link to="/">Home</Link>
           </li>
           <li>
-            <Link to="/about/">About</Link>
+            <Link to="/about">About</Link>
           </li>
           <li>
-            <Link to="/users/">Users</Link>
+            <Link to="/users">Users</Link>
           </li>
         </ul>
       </nav>
