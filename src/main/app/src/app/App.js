@@ -9,7 +9,6 @@ const appName = window.location.pathname.substr(0, window.location.pathname.last
 const AppRouter = () => (
   <Router basename={appName}>
     <div>
-      <img src="./images/750x300.png" alt="dummy"/>
       <nav>
         <ul>
           <li>
