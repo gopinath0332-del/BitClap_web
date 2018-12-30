@@ -40,6 +40,7 @@ console.log("appName -- ",appName);
 const AppRouter = () => (
   <Router basename={appName}>
     <div>
+    <img src="./images/750x300.png"/>
       <nav>
         <ul>
           <li>
