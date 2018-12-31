@@ -1,6 +1,7 @@
 import React, {Component} from "react";
 import {withRouter} from "react-router-dom";
 import classnames from "classnames";
+import "./home.sass"
 
 class Header extends Component {
   render() {
@@ -10,14 +11,14 @@ class Header extends Component {
           <ol className="carousel-indicators">
             {
               this.props.services.map((item, index) => (
-                <li data-target="#carouselIndicators" data-slide-to={`${index}`}
+                <li key={index} data-target="#carouselIndicators" data-slide-to={`${index}`}
                     className={classnames({active: index === 0})}/>))
             }
           </ol>
           <div className="carousel-inner" role="listbox">
             {
               this.props.services.map((item, index) => (
-                <div className={classnames("carousel-item", {active: index === 0})}
+                <div key={index} className={classnames("carousel-item", {active: index === 0})}
                      style={{backgroundImage: `url('./images/${item.bannerUrl}.png')`}}>
                   <div className="carousel-caption d-none d-md-block">
                     <h3>{item.name}</h3>
