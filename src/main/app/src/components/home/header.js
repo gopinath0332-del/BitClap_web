@@ -1,41 +1,37 @@
-import React,{Component} from "react";
+import React, {Component} from "react";
 import {withRouter} from "react-router-dom";
+import classnames from "classnames";
 
-class Header extends  Component{
+class Header extends Component {
   render() {
     return (
       <header>
-        <div id="carouselExampleIndicators" className="carousel slide" data-ride="carousel">
+        <div id="carouselIndicators" className="carousel slide" data-ride="carousel">
           <ol className="carousel-indicators">
-            <li data-target="#carouselExampleIndicators" data-slide-to="0" className="active"/>
-            <li data-target="#carouselExampleIndicators" data-slide-to="1"/>
-            <li data-target="#carouselExampleIndicators" data-slide-to="2"/>
+            {
+              this.props.services.map((item, index) => (
+                <li data-target="#carouselIndicators" data-slide-to={`${index}`}
+                    className={classnames({active: index === 0})}/>))
+            }
           </ol>
           <div className="carousel-inner" role="listbox">
-            <div className="carousel-item active" style={{backgroundImage: `url('./images/1900x1080.png')`}}>
-              <div className="carousel-caption d-none d-md-block">
-                <h3>First Slide</h3>
-                <p>First Slide Description</p>
-              </div>
-            </div>
-            <div className="carousel-item" style={{backgroundImage: `url('./images/1900x1080.png')`}}>
-              <div className="carousel-caption d-none d-md-block">
-                <h3>Second Slide</h3>
-                <p>Second Slide Description</p>
-              </div>
-            </div>
-            <div className="carousel-item" style={{backgroundImage: `url('./images/1900x1080.png')`}}>
-              <div className="carousel-caption d-none d-md-block">
-                <h3>Third Slide</h3>
-                <p>Third Slide Description</p>
-              </div>
-            </div>
+            {
+              this.props.services.map((item, index) => (
+                <div className={classnames("carousel-item", {active: index === 0})}
+                     style={{backgroundImage: `url('./images/${item.bannerUrl}.png')`}}>
+                  <div className="carousel-caption d-none d-md-block">
+                    <h3>{item.name}</h3>
+                    <p>{item.shortDesc}</p>
+                  </div>
+                </div>
+              ))
+            }
           </div>
-          <a className="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+          <a className="carousel-control-prev" href="#carouselIndicators" role="button" data-slide="prev">
             <span className="carousel-control-prev-icon" aria-hidden="true"/>
             <span className="sr-only">Previous</span>
           </a>
-          <a className="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+          <a className="carousel-control-next" href="#carouselIndicators" role="button" data-slide="next">
             <span className="carousel-control-next-icon" aria-hidden="true"/>
             <span className="sr-only">Next</span>
           </a>
@@ -44,5 +40,9 @@ class Header extends  Component{
     );
   }
 }
+
+Header.defaultProps = {
+  services: []
+};
 
 export default withRouter(Header);
