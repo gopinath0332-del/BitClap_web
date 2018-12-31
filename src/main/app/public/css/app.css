@@ -68,3 +68,7 @@ body {
 .review-user{
   display: flex;
 }
+
+a{
+  cursor: pointer;
+}
