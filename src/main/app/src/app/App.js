@@ -1,9 +1,8 @@
 import React, {Fragment} from "react";
 import {BrowserRouter as Router, Route, Link} from "react-router-dom";
-import Navigation from "../components/view/nav";
+import Navigation from "../components/view/nav/nav";
 
-const Index = (props) => {
-  console.log("index prosp ", props);
+const Index = () => {
   return <h2>Home</h2>;
 };
 const About = () => <h2>About Page</h2>;

@@ -1,14 +1,13 @@
 import React,{Component} from "react";
 import { withRouter } from "react-router-dom";
 import { autobind } from 'core-decorators';
-
+import "./nav.sass";
 @autobind
 class Navigation extends Component {
   onHome(){
     this.props.history.push("/");
   }
   render() {
-    console.log("navigation props ",this.props);
     return (
       <nav className="navbar fixed-top navbar-expand-lg navbar-dark bg-dark fixed-top">
         <div className="container">
@@ -21,7 +20,7 @@ class Navigation extends Component {
           <div className="collapse navbar-collapse" id="navbarResponsive">
             <ul className="navbar-nav ml-auto">
               <li className="nav-item">
-                <a className="nav-link" href="./">Home</a>
+                <a className="nav-link" href="..">Home</a>
               </li>
               <li className="nav-item">
                 <a className="nav-link" href="./about">Services</a>
