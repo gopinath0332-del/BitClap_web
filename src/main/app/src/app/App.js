@@ -2,6 +2,7 @@ import React, {Fragment} from "react";
 import {BrowserRouter as Router, Route} from "react-router-dom";
 import Navigation from "../components/view/nav/nav";
 import Home from "../components/home/home";
+import Footer from "../components/view/footer/footer";
 
 const About = () => <h2>About Page</h2>;
 const Users = () => <h2>Users</h2>;
@@ -11,9 +12,10 @@ const AppRouter = () => (
   <Router basename={appName}>
     <Fragment>
       <Navigation/>
-        <Route path="/" exact component={Home}/>
-        <Route path="/about" component={About}/>
-        <Route path="/users" component={Users}/>
+      <Route path="/" exact component={Home}/>
+      <Route path="/about" component={About}/>
+      <Route path="/users" component={Users}/>
+      <Footer/>
     </Fragment>
   </Router>
 );

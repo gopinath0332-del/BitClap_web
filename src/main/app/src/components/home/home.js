@@ -3,6 +3,8 @@ import {withRouter} from "react-router-dom";
 import {autobind} from 'core-decorators';
 
 import Header from "./header";
+import Portfolios from "./portfolios";
+
 //TODO: get the servcie details from rest api
 const services = [{
   id: 1,
@@ -74,6 +76,7 @@ class Home extends Component {
         <Header services={services}/>
         <div className="container">
           <h1 className="my-4">Welcome to Bitclap</h1>
+          <Portfolios services={services}/>
         </div>
       </Fragment>
     );
