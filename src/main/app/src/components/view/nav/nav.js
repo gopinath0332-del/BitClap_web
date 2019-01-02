@@ -3,6 +3,8 @@ import {withRouter} from "react-router-dom";
 import {autobind} from 'core-decorators';
 import "./nav.sass";
 
+import Login from "../../login/login";
+
 @autobind
 class Navigation extends Component {
   onHome() {
@@ -36,13 +38,14 @@ class Navigation extends Component {
                 <a className="nav-link" onClick={this.redirectServices}>Services</a>
               </li>
               <li className="nav-item">
-                <a className="nav-link" onClick={this.redirectServices}>Login/Signup</a>
+                <a className="nav-link" data-toggle="modal" data-target="#loginWindow">Login/Signup</a>
               </li>
               <li className="nav-item">
                 <a className="nav-link" onClick={this.redirectUser}>Help</a>
               </li>
             </ul>
           </div>
+          <Login/>
         </div>
       </nav>
     );
