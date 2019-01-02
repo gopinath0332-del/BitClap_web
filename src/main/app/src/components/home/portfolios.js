@@ -10,7 +10,7 @@ class Portfolios extends Component{
         {
           this.props.services.map((item, index)=>(
             <div key={index} className="col-lg-4 col-sm-6 portfolio-item">
-              <div className="card h-100">
+              <div className="shadow card h-100">
                 <a href="#"><img className="card-img-top" src={`./images/${item.imgUrl}.png`} alt=""/></a>
                 <div className="card-body">
                   <h4 className="card-title">
