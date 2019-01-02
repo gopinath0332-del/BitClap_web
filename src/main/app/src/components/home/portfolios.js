@@ -23,7 +23,7 @@ class Portfolios extends Component{
           ))
         }
       </div>
-    )
+    );
   }
 }
 

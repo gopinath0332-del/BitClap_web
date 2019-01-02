@@ -8,7 +8,7 @@ class Footer extends Component{
           <p className="m-0 text-center text-white">Copyright &copy; Bitrace Solutions 2018</p>
         </div>
       </footer>
-    )
+    );
   }
 }
 

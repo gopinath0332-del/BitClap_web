@@ -1,5 +1,7 @@
 import React, {Fragment} from "react";
 import {BrowserRouter as Router, Route} from "react-router-dom";
+import { Provider } from "react-redux";
+
 import Navigation from "../components/view/nav/nav";
 import Home from "../components/home/home";
 import Footer from "../components/view/footer/footer";
