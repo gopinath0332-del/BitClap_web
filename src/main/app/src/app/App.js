@@ -2,7 +2,7 @@ import React, {Fragment} from "react";
 import {BrowserRouter as Router, Route} from "react-router-dom";
 import {Provider} from "react-redux";
 
-import "./app.sass";
+import "./app.scss";
 
 import Navigation from "../components/view/nav/nav";
 import Home from "../components/home/home";

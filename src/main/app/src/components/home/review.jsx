@@ -17,7 +17,7 @@ class Review extends Component {
             </div>
             <div className="col col-sm-12">
               <div className="review-block-rate">
-                <Rating rating={4.25}
+                <Rating rating={4.5}
                   size={20} />
               </div>
               <div className="review-block-title">Electricals</div>

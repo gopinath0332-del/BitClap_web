@@ -1,7 +1,7 @@
 import React, {Component} from "react";
 import {withRouter} from "react-router-dom";
 import {autobind} from 'core-decorators';
-import "./nav.sass";
+import "./nav.scss";
 
 import Login from "../../login/login";
 

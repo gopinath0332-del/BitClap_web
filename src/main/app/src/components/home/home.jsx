@@ -6,6 +6,8 @@ import Header from "./header";
 import Portfolios from "./portfolios";
 import Review from "./review";
 
+import "./home.scss";
+
 //TODO: get the servcie details from rest api
 const services = [{
   id: 1,
