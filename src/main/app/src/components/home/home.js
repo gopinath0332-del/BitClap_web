@@ -4,6 +4,7 @@ import {autobind} from 'core-decorators';
 
 import Header from "./header";
 import Portfolios from "./portfolios";
+import Review from "./review";
 
 //TODO: get the servcie details from rest api
 const services = [{
@@ -77,6 +78,7 @@ class Home extends Component {
         <div className="container">
           <h1 className="my-4">Welcome to Bitclap</h1>
           <Portfolios services={services}/>
+          <Review/>
         </div>
       </Fragment>
     );
