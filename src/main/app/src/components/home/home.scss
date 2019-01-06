@@ -26,6 +26,10 @@ header {
       .review-user {
         display: flex;
 
+        .user-icon {
+          font-size: 4rem;
+        }
+
         .review-block-name {
           font-size: 12px;
           margin: 10px 10px;
