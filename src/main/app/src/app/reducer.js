@@ -1,10 +1,13 @@
 import * as actionTypes from "./actionTypes";
 
-const defaultState ={
-  username: null
+const defaultState = {
+  app: {
+    username: null,
+    showLogin: false
+  }
 };
 
-export default function reducer(state=defaultState,action) {
+export default function reducer(state = defaultState, action) {
   switch (action.type) {
     default:
       return {
