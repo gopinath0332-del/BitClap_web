@@ -1,9 +1,9 @@
-import React, {Component} from "react"
+import React, { Component } from "react"
 
 
-class Login extends Component{
+class Login extends Component {
   render() {
-    return(
+    return (
       <div className="modal fade" id="loginWindow">
         <div className="modal-dialog">
           <div className="modal-content">
@@ -13,8 +13,8 @@ class Login extends Component{
             </div>
             <div className="modal-body">
               <div className="md-form">
-              <input type="text" id="username" className="form-control"/>
-              <label htmlFor="username">Username</label>
+                <input type="text" id="username" className="form-control" />
+                <label htmlFor="username">Username</label>
               </div>
             </div>
             <div className="modal-footer">
