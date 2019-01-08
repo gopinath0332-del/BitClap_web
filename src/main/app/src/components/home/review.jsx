@@ -1,4 +1,4 @@
-import React, { Component, Fragment } from "react";
+import React, {Component} from "react";
 import Rating from "react-star-review";
 
 class Review extends Component {
@@ -12,17 +12,19 @@ class Review extends Component {
               <i className="fa fa-user user-icon"/>
               <div className="review-block-name">
                 <a href="#">nktailor</a>
-                <div className="review-block-date">January 29, 2019<br />1 day ago</div>
+                <div className="review-block-date">January 29, 2019<br/>1 day ago</div>
               </div>
             </div>
             <div className="col col-sm-12">
               <div className="review-block-rate">
                 <Rating rating={4.5}
-                  size={20} />
+                        size={20}/>
               </div>
               <div className="review-block-title">Electricals</div>
-              <div className="review-block-description">this was nice in buy. this was nice in buy. this was nice in buy. this was nice in buy this was nice in buy this was nice in buy this was nice in buy this was nice in buy
-            </div>
+              <div className="review-block-description">this was nice in buy. this was nice in buy. this was nice in
+                buy. this was nice in buy this was nice in buy this was nice in buy this was nice in buy this was nice
+                in buy
+              </div>
             </div>
           </div>
         </div>

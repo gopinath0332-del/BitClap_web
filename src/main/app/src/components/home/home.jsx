@@ -15,7 +15,7 @@ const services = [{
   shortDesc: "Carpenting description",
   description: "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet numquam aspernatur eum",
   bannerUrl: "1900x1080",
-  imgUrl: "700x400"
+  imgUrl: "CCTV_750x450"
 },{
   id: 2,
   name: "CCTV",
