@@ -10,6 +10,17 @@ header {
   }
 }
 
+.portfolio-item {
+  .card {
+    .view{
+      box-shadow: 0 5px 5px 0 rgba(0, 0, 0, .18), 0 4px 10px 0 rgba(0, 0, 0, .15);
+      -webkit-box-shadow: 0 5px 5px 0 rgba(0, 0, 0, .18), 0 4px 10px 0 rgba(0, 0, 0, .15);
+      border-radius: 0.25rem;
+      -webkit-border-radius: .25rem;
+    }
+  }
+}
+
 .review-home {
   padding-top: 1rem;
 

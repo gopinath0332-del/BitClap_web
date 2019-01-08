@@ -17,8 +17,6 @@ class Portfolios extends Component {
                     <div className="mask rgba-white-slight waves-effect waves-slight"/>
                   </a>
                 </div>
-                {/*  <a><img className="card-img-top" src={`./images/${item.imgUrl}.png`} alt=""/></a>
-               */}
                 <div className="card-body">
                   <h4 className="card-title">
                     <a href="#">{item.name}</a>
