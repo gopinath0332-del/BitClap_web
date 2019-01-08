@@ -11,13 +11,11 @@ class Login extends Component{
               <h3 className="modal-title">Login Form</h3>
               <button type="button" className="close" data-dismiss="modal">&times;</button>
             </div>
-            <div className="modal-header">
-              <form role="form">
-                <div className="form-group">
-                  <input type="email" className="form-control" placeholder="Email"/>
-                  <input type="password" className="form-control" placeholder="Password"/>
-                </div>
-              </form>
+            <div className="modal-body">
+              <div className="md-form">
+              <input type="text" id="username" className="form-control"/>
+              <label htmlFor="username">Username</label>
+              </div>
             </div>
             <div className="modal-footer">
               <button className="btn btn-primary btn-block">Log In</button>
