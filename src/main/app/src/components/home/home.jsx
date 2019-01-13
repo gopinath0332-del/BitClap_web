@@ -19,7 +19,6 @@ import services from "./data";
 class Home extends Component {
   constructor(args){
     super(args);
-    console.log(this.props);
   }
   render() {
     return (
