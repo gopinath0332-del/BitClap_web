@@ -4,7 +4,8 @@ const defaultState = {
   app: {
     username: null,
     showLogin: false
-  }
+  },
+  services: []
 };
 
 export default function reducer(state = defaultState, action) {
