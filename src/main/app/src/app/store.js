@@ -14,5 +14,5 @@ const enhancers = compose(
 const middleware = applyMiddleware(promiseMiddleware());
 
 const finalStore = compose(middleware, applyMiddleware(thunk), enhancers)(createStore);
-// export default createStore(reducer, middleware);
+
 export default finalStore(reducer);

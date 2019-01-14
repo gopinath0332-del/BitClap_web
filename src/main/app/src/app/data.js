@@ -1,57 +1,57 @@
 export default [{
-  id: 1,
-  name: "Carpenting",
-  shortDesc: "Carpenting description",
+  sid: 1,
+  sname: "Carpenting",
+  sdesc: "Carpenting description",
   description: "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet numquam aspernatur eum",
   bannerUrl: "1900x1080",
-  imgUrl: "CCTV_750x450"
+  imgsmall: "CCTV_750x450"
 },{
-  id: 2,
-  name: "CCTV",
-  shortDesc: "CCTV description",
+  sid: 2,
+  sname: "CCTV",
+  sdesc: "CCTV description",
   description: "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet numquam aspernatur eum",
   bannerUrl: "1900x1080",
-  imgUrl: "700x400"
+  imgsmall: "700x400"
 },{
-  id: 3,
-  name: "Construction",
-  shortDesc: "Construction description",
+  sid: 3,
+  sname: "Construction",
+  sdesc: "Construction description",
   description: "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet numquam aspernatur eum",
   bannerUrl: "1900x1080",
-  imgUrl: "700x400"
+  imgsmall: "700x400"
 },{
-  id: 4,
-  name: "Electrical",
-  shortDesc: "Electrical description",
+  sid: 4,
+  sname: "Electrical",
+  sdesc: "Electrical description",
   description: "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet numquam aspernatur eum",
   bannerUrl: "1900x1080",
-  imgUrl: "700x400"
+  imgsmall: "700x400"
 },{
-  id: 4,
-  name: "Modular Kitchen",
-  shortDesc: "Modular Kitchen description",
+  sid: 4,
+  sname: "Modular Kitchen",
+  sdesc: "Modular Kitchen description",
   description: "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet numquam aspernatur eum",
   bannerUrl: "1900x1080",
-  imgUrl: "700x400"
+  imgsmall: "700x400"
 },{
-  id: 5,
-  name: "Painting",
-  shortDesc: "Painting description",
+  sid: 5,
+  sname: "Painting",
+  sdesc: "Painting description",
   description: "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet numquam aspernatur eum",
   bannerUrl: "1900x1080",
-  imgUrl: "700x400"
+  imgsmall: "700x400"
 },{
-  id: 6,
-  name: "Plan and Design",
-  shortDesc: "Plan and Design description",
+  sid: 6,
+  sname: "Plan and Design",
+  sdesc: "Plan and Design description",
   description: "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet numquam aspernatur eum",
   bannerUrl: "1900x1080",
-  imgUrl: "700x400"
+  imgsmall: "700x400"
 },{
-  id: 7,
-  name: "Truss Work",
-  shortDesc: "Truss Work description",
+  sid: 7,
+  sname: "Truss Work",
+  sdesc: "Truss Work description",
   description: "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet numquam aspernatur eum",
   bannerUrl: "1900x1080",
-  imgUrl: "700x400"
+  imgsmall: "700x400"
 }];

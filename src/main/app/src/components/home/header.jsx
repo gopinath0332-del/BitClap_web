@@ -20,8 +20,8 @@ class Header extends Component {
                 <div key={index} className={classnames("carousel-item", {active: index === 0})}
                      style={{backgroundImage: `url('./images/${item.bannerUrl}.png')`}}>
                   <div className="carousel-caption d-none d-md-block">
-                    <h3>{item.name}</h3>
-                    <p>{item.shortDesc}</p>
+                    <h3>{item.sname}</h3>
+                    <p>{item.sdesc}</p>
                   </div>
                 </div>
               ))
