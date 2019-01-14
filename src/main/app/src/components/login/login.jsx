@@ -20,9 +20,10 @@ class Login extends Component {
                 <label htmlFor="username">Username</label>
               </div>
             </div>
-            <div className="modal-footer">
+            {/*<div className="modal-footer">
               <button className="btn btn-primary btn-lg btn-block login-btn">Log In</button>
             </div>
+    */}
           </div>
         </div>
       </div>

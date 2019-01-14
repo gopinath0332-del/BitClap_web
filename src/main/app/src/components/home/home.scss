@@ -1,3 +1,5 @@
+$carousel-text-color: #000;
+
 header {
   .carousel-item {
     height: 45vh;
@@ -7,6 +9,14 @@ header {
     -moz-background-size: cover;
     -o-background-size: cover;
     background-size: cover;
+    .carousel-caption{
+      .title{
+        color: $carousel-text-color;
+      }
+      .desc{
+        color: $carousel-text-color;
+      }
+    }
   }
 }
 
