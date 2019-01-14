@@ -1,4 +1,9 @@
 import * as actionTypes from "./actionTypes";
+import {
+  getServices
+} from './services';
+
+import services from "./data";
 
 /**
  * Method to set login/user name
@@ -26,3 +31,29 @@ export const showLogin = () => ({
 export const hideLogin = () => ({
   type: actionTypes.HIDE_LOGIN
 });
+
+/**
+ * Method to store services
+ * @param {*} payload
+ */
+export const updateServices = (payload) => ({
+  type: actionTypes.UPDATE_SERVICES,
+  payload
+});
+
+/**
+ * Method to fetch services
+ */
+export const fetchServices = () => {
+  return (dispatch) => {
+    return getServices().then(({
+      data
+    }) => {
+      dispatch(updateServices(data));
+    }).catch(error => {
+      console.error("Error in fetching services ", error);
+      // dispatch(updateServices([])); TODO: enable this line once integrated with back-end
+      dispatch(updateServices(services));
+    });
+  };
+};

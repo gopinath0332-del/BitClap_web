@@ -1,6 +1,6 @@
-import React, {Component, Fragment} from "react";
-import {withRouter} from "react-router-dom";
-import {autobind} from 'core-decorators';
+import React, { Component, Fragment } from "react";
+import { withRouter } from "react-router-dom";
+import { autobind } from 'core-decorators';
 import { connect } from "react-redux";
 
 import Header from "./header";
@@ -8,7 +8,7 @@ import Portfolios from "./portfolios";
 import Review from "./review";
 
 import "./home.scss";
-import services from "./data";
+import * as actions from "../../app/actions";
 
 @connect((store) => {
   return {
@@ -17,17 +17,22 @@ import services from "./data";
 })
 @autobind
 class Home extends Component {
-  constructor(args){
+  constructor(args) {
     super(args);
   }
+
+  UNSAFE_componentWillMount(){
+    this.props.dispatch(actions.fetchServices());
+  }
+
   render() {
     return (
       <Fragment>
-        <Header services={services}/>
+        <Header services={this.props.services} />
         <div className="container">
           <h1 className="my-4">Welcome to Bitclap</h1>
-          <Portfolios services={services}/>
-          <Review/>
+          <Portfolios services={this.props.services} />
+          <Review />
         </div>
       </Fragment>
     );
