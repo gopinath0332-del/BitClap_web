@@ -12,7 +12,7 @@ class Portfolios extends Component {
             <div key={index} className="col-lg-4 col-sm-6 portfolio-item">
               <div className="shadow card h-100">
                 <div className="view overlay">
-                  <img className="card-img-top" src={`./images/${item.imgsmall}.png`} alt="Card image cap" />
+                  <img className="card-img-top" src={`./images/${item.imgsmall}`} alt="Card image cap" />
                   <a href="#!">
                     <div className="mask rgba-white-slight waves-effect waves-slight"/>
                   </a>

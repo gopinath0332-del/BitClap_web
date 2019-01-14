@@ -18,7 +18,7 @@ class Header extends Component {
             {
               this.props.services.map((item, index) => (
                 <div key={index} className={classnames("carousel-item", {active: index === 0})}
-                     style={{backgroundImage: `url('./images/${item.bannerUrl}.png')`}}>
+                     style={{backgroundImage: `url('./images/${item.bannerUrl}')`}}>
                   <div className="carousel-caption d-none d-md-block">
                     <h3>{item.sname}</h3>
                     <p>{item.sdesc}</p>
