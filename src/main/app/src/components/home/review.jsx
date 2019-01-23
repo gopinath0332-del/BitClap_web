@@ -9,7 +9,8 @@ class Review extends Component {
         <div className="row review-row">
           <div className="col-lg-4 col-sm-6 portfolio-item review-item">
             <div className="col col-sm-12 review-user">
-              <i className="fa fa-user user-icon"/>
+              {/* <i className="fa fa-user user-icon"/> */}
+              <span className="user-letter">nk</span>
               <div className="review-block-name">
                 <a href="#">nktailor</a>
                 <div className="review-block-date">January 29, 2019<br/>1 day ago</div>

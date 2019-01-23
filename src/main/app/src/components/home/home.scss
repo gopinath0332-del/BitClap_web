@@ -9,11 +9,13 @@ header {
     -moz-background-size: cover;
     -o-background-size: cover;
     background-size: cover;
-    .carousel-caption{
-      .title{
+
+    .carousel-caption {
+      .title {
         color: $carousel-text-color;
       }
-      .desc{
+
+      .desc {
         color: $carousel-text-color;
       }
     }
@@ -22,7 +24,7 @@ header {
 
 .portfolio-item {
   .card {
-    .view{
+    .view {
       box-shadow: 0 5px 5px 0 rgba(0, 0, 0, .18), 0 4px 10px 0 rgba(0, 0, 0, .15);
       -webkit-box-shadow: 0 5px 5px 0 rgba(0, 0, 0, .18), 0 4px 10px 0 rgba(0, 0, 0, .15);
       border-radius: 0.25rem;
@@ -49,6 +51,14 @@ header {
 
         .user-icon {
           font-size: 4rem;
+        }
+
+        .user-letter {
+          text-transform: uppercase;
+          font-weight: 600;
+          font-size: 2.2rem;
+          padding-top: 10px;
+          color : cornflowerblue;
         }
 
         .review-block-name {
