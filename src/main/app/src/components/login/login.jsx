@@ -13,8 +13,8 @@ class Login extends Component {
   }
   state = {
     view: LOGIN,
-    isValidUsername: true,
-    isValidPassword: true,
+    usernameError: "",
+    passwordError: "",
     loginValidtion: ""
   };
 
@@ -26,39 +26,47 @@ class Login extends Component {
 
   onUsername() {
     this.setState({
-      isValidUsername: true,
+      usernameError: "",
       loginValidtion: ""
     });
   }
   onPassword() {
     this.setState({
-      isValidPassword: true,
+      passwordError: "",
       loginValidtion: ""
     });
   }
 
   onLogin() {
+    const specialChars = /^[A-Za-z\d\s]+$/;
     const username = this.username.value;
     const password = this.password.value;
 
     let obj = {
-      isValidUsername: true,
-      isValidPassword: true,
+      usernameError: "",
+      passwordError: "",
       loginValidtion: ""
     };
     if (!username) {
-      obj.isValidUsername = false;
+      obj.usernameError = "Enter Username";
+    } else if (username.length < 3 || username.length > 40) {
+      obj.usernameError = "Username length should be 3 - 40 characters";
+    } else if (!specialChars.test(username)) {
+      obj.usernameError = "Special characters not allowed in Username";
     }
-    if (!password) {
-      obj.isValidPassword = false;
-    }
-    this.setState({ ...obj});
 
-    if (!obj.isValidPassword || !obj.isValidPassword) {
+    if (!password) {
+      obj.passwordError = "Enter Password";
+    } else if (password.length < 3 || password.length > 40) {
+      obj.passwordError = "Password length should be 5 - 30 characters";
+    }
+    this.setState({ ...obj });
+
+    if (obj.usernameError.length > 0 || obj.passwordError.length > 0) {
       return false;
     }
     service.doLogin({ username, password }).then(({ data }) => {
-      console.log("data -- ",data);
+      console.log("data -- ", data);
     }).catch(e => {
       this.setState({
         loginValidtion: "Server Error. Please Try Again!"
@@ -87,24 +95,24 @@ class Login extends Component {
                       <input type="text" ref={c => this.username = c} className="form-control" onChange={this.onUsername} />
                       <label>Username</label>
                       {
-                        !this.state.isValidUsername &&
-                        <span className="error-msg">Invalid username</span>
+                        this.state.usernameError.length > 0 &&
+                        <span className="error-msg">{this.state.usernameError}</span>
                       }
                     </div>
                     <div className="md-form">
                       <input type="password" ref={c => this.password = c} className="form-control" onChange={this.onPassword} />
                       <label>Password</label>
                       {
-                        !this.state.isValidPassword &&
-                        <span className="error-msg">Invalid password</span>
+                        this.state.passwordError.length > 0 &&
+                        <span className="error-msg">{this.state.passwordError}</span>
                       }
                     </div>
                     <div className="login-holder">
                       <button type="submit" className="login-btn btn btn-primary btn-rounded btn-block col-md-4" onClick={this.onLogin}>LOGIN</button>
                       {
-                      this.state.loginValidtion.length !== 0 &&
-                      <span className="error-msg login-message">{this.state.loginValidtion}</span>
-                    }
+                        this.state.loginValidtion.length !== 0 &&
+                        <span className="error-msg login-message">{this.state.loginValidtion}</span>
+                      }
                     </div>
                   </div>
                   <div className="col-6 text-white signup-text">
