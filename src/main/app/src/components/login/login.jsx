@@ -108,7 +108,7 @@ class Login extends Component {
                       }
                     </div>
                     <div className="login-holder">
-                      <button type="submit" className="login-btn btn btn-primary btn-rounded btn-block col-md-4" onClick={this.onLogin}>LOGIN</button>
+                      <button type="submit" className="login-btn btn btn-info waves-effect waves-light col-md-4" onClick={this.onLogin}>LOGIN</button>
                       {
                         this.state.loginValidtion.length !== 0 &&
                         <span className="error-msg login-message">{this.state.loginValidtion}</span>
