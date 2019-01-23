@@ -1,6 +1,7 @@
 import React, { Component } from "react"
 import "./login.scss";
 import { autobind } from 'core-decorators';
+import classnames from 'classnames';
 
 const LOGIN = "login";
 const SIGNUP = "signup";
@@ -11,7 +12,9 @@ class Login extends Component {
     super(args);
   }
   state = {
-    view: LOGIN
+    view: LOGIN,
+    isValidUsername: true,
+    isValidPassword: true
   };
 
   toggleView() {
@@ -19,6 +22,35 @@ class Login extends Component {
       view: this.state.view === LOGIN ? SIGNUP : LOGIN
     });
   }
+
+  onUsername(){
+    this.setState({
+      isValidUsername: true
+    });
+  }
+  onPassword(){
+    this.setState({
+      isValidPassword: true
+    });
+  }
+
+  onLogin() {
+    const username = this.username.value;
+    const password = this.password.value;
+
+    let obj = {
+      isValidUsername: true,
+      isValidPassword: true
+    };
+    if (!username) {
+      obj.isValidUsername = false;
+    }
+    if (!password) {
+      obj.isValidPassword = false;
+    }
+    this.setState({...obj});
+  }
+
   render() {
     return (
       <div className="modal fade" id="loginWindow">
@@ -26,7 +58,7 @@ class Login extends Component {
           <div className="modal-content">
             <div className="modal-header">
               <div className="avatar shadow">
-                <i className="la la-user"/>
+                <i className="la la-user" />
               </div>
               <button type="button" className="close close-btn" data-dismiss="modal">&times;</button>
             </div>
@@ -37,15 +69,23 @@ class Login extends Component {
                   <div className="login-form col col-md-6">
                     <h4 className="card-title text-center mb-4 login-title">LOGIN</h4>
                     <div className="md-form">
-                      <input type="text" id="username" className="form-control" />
-                      <label htmlFor="username">Username</label>
+                      <input type="text" ref={c => this.username = c} className="form-control" onChange={this.onUsername} />
+                      <label>Username</label>
+                      {
+                        !this.state.isValidUsername &&
+                        <span className="error-msg">Invalid username</span>
+                      }
                     </div>
                     <div className="md-form">
-                      <input id="password" type="password" className="form-control" />
-                      <label htmlFor="username">Password</label>
+                      <input type="password" ref={c => this.password = c} className="form-control" onChange={this.onPassword}/>
+                      <label>Password</label>
+                      {
+                        !this.state.isValidPassword &&
+                        <span className="error-msg">Invalid password</span>
+                      }
                     </div>
                     <div className="login-holder">
-                      <button type="submit" className=" login-btn btn btn-primary btn-rounded btn-block">LOGIN</button>
+                      <button type="submit" className="login-btn btn btn-primary btn-rounded btn-block" onClick={this.onLogin}>LOGIN</button>
                     </div>
                   </div>
                   <div className="col-6 text-white signup-text">
@@ -55,7 +95,7 @@ class Login extends Component {
                     <p><i className="fa fa-check mr-3 text-white" />Lorem Ipsum dolar set.</p>
                     <p><i className="fa fa-check mr-3 text-white" />Lorem Ipsum dolar set.</p>
                     <p className="mb-5"><i className="fa fa-check mr-3 text-white" />Lorem Ipsum dolar set.</p>
-                    <button class="btn btn-outline-white register-btn">Register</button>
+                    <button className="btn btn-outline-white register-btn">Register</button>
                   </div>
                 </div>
               }

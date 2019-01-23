@@ -76,6 +76,13 @@ $modal-background : #4a5ab9;
               font-weight: 500;
               margin-top: 3.5rem;
             }
+            .form-control{
+              margin-bottom: 0.5rem;
+            }
+            .error-msg{
+              font-size: 12px;
+              color: red;
+            }
 
             .login-holder {
               margin-top: 4rem;
