@@ -26,14 +26,8 @@ class Login extends Component {
           <div className="modal-content">
             <div className="modal-header">
               <div className="avatar shadow">
-                <img src="./images/avatar.png" alt="Avatar" />
+                <i className="la la-user"/>
               </div>
-              {
-                /*this.state.view === LOGIN ?
-                  <h4 className="modal-title">Member Login</h4> :
-                  <h4 className="modal-title">Signup</h4>
-                  */
-              }
               <button type="button" className="close close-btn" data-dismiss="modal">&times;</button>
             </div>
             <div className="modal-body">
