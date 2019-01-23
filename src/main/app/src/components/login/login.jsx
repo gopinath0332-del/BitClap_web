@@ -1,7 +1,7 @@
 import React, { Component } from "react"
 import "./login.scss";
 import { autobind } from 'core-decorators';
-import classnames from 'classnames';
+import * as service from "../../app/services";
 
 const LOGIN = "login";
 const SIGNUP = "signup";
@@ -14,7 +14,8 @@ class Login extends Component {
   state = {
     view: LOGIN,
     isValidUsername: true,
-    isValidPassword: true
+    isValidPassword: true,
+    loginValidtion: ""
   };
 
   toggleView() {
@@ -23,14 +24,16 @@ class Login extends Component {
     });
   }
 
-  onUsername(){
+  onUsername() {
     this.setState({
-      isValidUsername: true
+      isValidUsername: true,
+      loginValidtion: ""
     });
   }
-  onPassword(){
+  onPassword() {
     this.setState({
-      isValidPassword: true
+      isValidPassword: true,
+      loginValidtion: ""
     });
   }
 
@@ -40,7 +43,8 @@ class Login extends Component {
 
     let obj = {
       isValidUsername: true,
-      isValidPassword: true
+      isValidPassword: true,
+      loginValidtion: ""
     };
     if (!username) {
       obj.isValidUsername = false;
@@ -48,7 +52,18 @@ class Login extends Component {
     if (!password) {
       obj.isValidPassword = false;
     }
-    this.setState({...obj});
+    this.setState({ ...obj});
+
+    if (!obj.isValidPassword || !obj.isValidPassword) {
+      return false;
+    }
+    service.doLogin({ username, password }).then(({ data }) => {
+      console.log("data -- ",data);
+    }).catch(e => {
+      this.setState({
+        loginValidtion: "Server Error. Please Try Again!"
+      });
+    });
   }
 
   render() {
@@ -77,7 +92,7 @@ class Login extends Component {
                       }
                     </div>
                     <div className="md-form">
-                      <input type="password" ref={c => this.password = c} className="form-control" onChange={this.onPassword}/>
+                      <input type="password" ref={c => this.password = c} className="form-control" onChange={this.onPassword} />
                       <label>Password</label>
                       {
                         !this.state.isValidPassword &&
@@ -85,7 +100,11 @@ class Login extends Component {
                       }
                     </div>
                     <div className="login-holder">
-                      <button type="submit" className="login-btn btn btn-primary btn-rounded btn-block" onClick={this.onLogin}>LOGIN</button>
+                      <button type="submit" className="login-btn btn btn-primary btn-rounded btn-block col-md-4" onClick={this.onLogin}>LOGIN</button>
+                      {
+                      this.state.loginValidtion.length !== 0 &&
+                      <span className="error-msg login-message">{this.state.loginValidtion}</span>
+                    }
                     </div>
                   </div>
                   <div className="col-6 text-white signup-text">
