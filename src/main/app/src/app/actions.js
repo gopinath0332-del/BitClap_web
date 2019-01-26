@@ -18,6 +18,17 @@ export const setLoginName = payload => {
   };
 };
 
+/**
+ * Method to clear login name and other details
+ * @returns {{type: string}}
+ */
+export const clearLogin = () => {
+  sessionStorage.removeItem("username");
+  return{
+    type: actionTypes.CLEAR_LOGIN_NAME
+  }
+};
+
 
 /**
  * Method to show login form

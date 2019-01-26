@@ -4,6 +4,7 @@ import {connect} from "react-redux";
 import {autobind} from 'core-decorators';
 import "./nav.scss";
 
+import * as actions from "../../../app/actions";
 import Login from "../../login/login";
 
 @connect((store) => {
@@ -34,6 +35,11 @@ class Navigation extends Component {
     $("#loginWindow").modal("show");
   }
 
+  logout(){
+    this.props.dispatch(actions.clearLogin());
+    setTimeout(()=>window.location.reload(), 10);
+  }
+
   render() {
     return (
       <nav className="navbar fixed-top navbar-expand-lg navbar-dark bg-dark fixed-top">
@@ -52,14 +58,24 @@ class Navigation extends Component {
               <li className="nav-item">
                 <a className="nav-link" onClick={this.redirectServices}>Services</a>
               </li>
-              <li className="nav-item">
-                {
-                  this.props.username ?
-                    <a className="nav-link user-name">{this.props.username}</a> :
+              {
+                this.props.username ?
+                  <li className="nav-item dropdown">
+                    <a className="nav-link dropdown-toggle" href="#" id="navBarUsernameOptions" data-toggle="dropdown"
+                       aria-haspopup="true" aria-expanded="false">
+                      {this.props.username}
+                    </a>
+                    <div className="dropdown-menu dropdown-menu-right" aria-labelledby="navBarUsernameOptions">
+                      <a className="dropdown-item">Your Orders</a>
+                      <a className="dropdown-item" onClick={this.logout}>Log Out</a>
+                    </div>
+
+                  </li> :
+                  <li className="nav-item">
                     <a className="nav-link" data-toggle="modal"
                        onClick={this.openLoginModal}>Login/Signup</a>
-                }
-              </li>
+                  </li>
+              }
               <li className="nav-item">
                 <a className="nav-link" onClick={this.redirectUser}>Help</a>
               </li>

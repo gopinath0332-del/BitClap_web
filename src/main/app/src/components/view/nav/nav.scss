@@ -4,8 +4,17 @@
     cursor: pointer;
   }
   .navbar-nav{
-    .user-name{
-      text-transform: capitalize;
+    .nav-item.dropdown{
+      .dropdown-menu{
+        .dropdown-item{
+          &:hover{
+            background-color: #bed1f1;
+          }
+        }
+      }
+    }
+    #navBarUsernameOptions{
+        text-transform: capitalize;
     }
   }
 }
