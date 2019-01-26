@@ -3,4 +3,9 @@
     color: #fff !important;
     cursor: pointer;
   }
+  .navbar-nav{
+    .user-name{
+      text-transform: capitalize;
+    }
+  }
 }

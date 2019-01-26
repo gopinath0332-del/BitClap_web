@@ -2,7 +2,7 @@ import * as actionTypes from "./actionTypes";
 
 const defaultState = {
   app: {
-    username: null,
+    username: sessionStorage.getItem("username") || null,
     showLogin: false
   },
   services: []
@@ -17,6 +17,15 @@ export default function reducer(state = defaultState, action) {
           services: action.payload
         };
       }
+    case actionTypes.SET_LOGIN_NAME: {
+      return {
+        ...state,
+        app: {
+          ...state.app,
+          username: action.payload.name
+        }
+      }
+    }
     default:
       return {
         ...state

@@ -1,16 +1,25 @@
-import React, { Component } from "react"
+import React, {Component} from "react"
 import "./login.scss";
-import { autobind } from 'core-decorators';
+import {autobind} from 'core-decorators';
+import {connect} from "react-redux";
+
 import * as service from "../../app/services";
+import * as actions from "../../app/actions";
 
 const LOGIN = "login";
 const SIGNUP = "signup";
 
+@connect((store) => {
+  return {
+    ...store
+  };
+})
 @autobind
 class Login extends Component {
   constructor(args) {
     super(args);
   }
+
   state = {
     view: LOGIN,
     usernameError: "",
@@ -30,6 +39,7 @@ class Login extends Component {
       loginValidtion: ""
     });
   }
+
   onPassword() {
     this.setState({
       passwordError: "",
@@ -60,17 +70,19 @@ class Login extends Component {
     } else if (password.length < 3 || password.length > 40) {
       obj.passwordError = "Password length should be 5 - 30 characters";
     }
-    this.setState({ ...obj });
+    this.setState({...obj});
 
     if (obj.usernameError.length > 0 || obj.passwordError.length > 0) {
       return false;
     }
-    service.doLogin({ username, password }).then(({ data }) => {
+    service.doLogin({username, password}).then(({data}) => {
       console.log("data -- ", data);
     }).catch(e => {
       this.setState({
         loginValidtion: "Server Error. Please Try Again!"
       });
+      //TODO: set user name once integrated with login.
+      this.props.dispatch(actions.setLoginName({name: username}));
     });
   }
 
@@ -81,7 +93,7 @@ class Login extends Component {
           <div className="modal-content">
             <div className="modal-header">
               <div className="avatar shadow">
-                <i className="la la-user" />
+                <i className="la la-user"/>
               </div>
               <button type="button" className="close close-btn" data-dismiss="modal">&times;</button>
             </div>
@@ -92,7 +104,9 @@ class Login extends Component {
                   <div className="login-form col col-md-6">
                     <h4 className="card-title text-center mb-4 login-title">LOGIN</h4>
                     <div className="md-form">
-                      <input type="text" ref={c => this.username = c} className="form-control" onChange={this.onUsername} />
+                      <input type="text" ref={c => this.username = c}
+                             className="form-control"
+                             onChange={this.onUsername}/>
                       <label>Username</label>
                       {
                         this.state.usernameError.length > 0 &&
@@ -100,7 +114,9 @@ class Login extends Component {
                       }
                     </div>
                     <div className="md-form">
-                      <input type="password" ref={c => this.password = c} className="form-control" onChange={this.onPassword} />
+                      <input type="password" ref={c => this.password = c}
+                             className="form-control"
+                             onChange={this.onPassword}/>
                       <label>Password</label>
                       {
                         this.state.passwordError.length > 0 &&
@@ -108,7 +124,10 @@ class Login extends Component {
                       }
                     </div>
                     <div className="login-holder">
-                      <button type="submit" className="login-btn btn btn-info waves-effect waves-light col-md-4" onClick={this.onLogin}>LOGIN</button>
+                      <button type="submit"
+                              className="login-btn btn btn-info waves-effect waves-light col-md-4"
+                              onClick={this.onLogin}>LOGIN
+                      </button>
                       {
                         this.state.loginValidtion.length !== 0 &&
                         <span className="error-msg login-message">{this.state.loginValidtion}</span>
@@ -119,9 +138,9 @@ class Login extends Component {
                     <div className="h2 mb-3 mt-3">Not a member?</div>
                     <p>Register and get the following benefits.</p>
                     <p>Minim dolor in amet nulla laboris enim dolore.</p>
-                    <p><i className="fa fa-check mr-3 text-white" />Lorem Ipsum dolar set.</p>
-                    <p><i className="fa fa-check mr-3 text-white" />Lorem Ipsum dolar set.</p>
-                    <p className="mb-5"><i className="fa fa-check mr-3 text-white" />Lorem Ipsum dolar set.</p>
+                    <p><i className="fa fa-check mr-3 text-white"/>Lorem Ipsum dolar set.</p>
+                    <p><i className="fa fa-check mr-3 text-white"/>Lorem Ipsum dolar set.</p>
+                    <p className="mb-5"><i className="fa fa-check mr-3 text-white"/>Lorem Ipsum dolar set.</p>
                     <button className="btn btn-outline-white register-btn">Register</button>
                   </div>
                 </div>

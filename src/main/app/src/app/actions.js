@@ -10,10 +10,13 @@ import services from "./data";
  * @param payload
  * @returns {{payload: *, type: string}}
  */
-export const setLoginName = payload => ({
-  type: actionTypes.SET_LOGIN_NAME,
-  payload
-});
+export const setLoginName = payload => {
+  sessionStorage.setItem("username", payload.name);
+  return {
+    type: actionTypes.SET_LOGIN_NAME,
+    payload
+  };
+};
 
 
 /**
@@ -34,7 +37,8 @@ export const hideLogin = () => ({
 
 /**
  * Method to store services
- * @param {*} payload
+ * @param payload
+ * @returns {{payload: *, type: string}}
  */
 export const updateServices = (payload) => ({
   type: actionTypes.UPDATE_SERVICES,
@@ -46,9 +50,7 @@ export const updateServices = (payload) => ({
  */
 export const fetchServices = () => {
   return (dispatch) => {
-    return getServices().then(({
-      data
-    }) => {
+    return getServices().then(({data}) => {
       dispatch(updateServices(data));
     }).catch(error => {
       console.error("Error in fetching services ", error);

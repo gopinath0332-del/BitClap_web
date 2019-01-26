@@ -1,6 +1,6 @@
 import React, {Component} from "react";
 import {withRouter} from "react-router-dom";
-import { connect } from "react-redux";
+import {connect} from "react-redux";
 import {autobind} from 'core-decorators';
 import "./nav.scss";
 
@@ -14,7 +14,7 @@ import Login from "../../login/login";
 @autobind
 class Navigation extends Component {
 
-  UNSAFE_componentWillReceiveProps(nextProps){
+  UNSAFE_componentWillReceiveProps(nextProps) {
     nextProps.showLogin && this.openLoginModal();
   }
 
@@ -30,7 +30,7 @@ class Navigation extends Component {
     this.props.history.push("/users");
   }
 
-  openLoginModal(){
+  openLoginModal() {
     $("#loginWindow").modal("show");
   }
 
@@ -53,8 +53,12 @@ class Navigation extends Component {
                 <a className="nav-link" onClick={this.redirectServices}>Services</a>
               </li>
               <li className="nav-item">
-                <a className="nav-link" data-toggle="modal"
-                onClick={this.openLoginModal}>Login/Signup</a>
+                {
+                  this.props.username ?
+                    <a className="nav-link user-name">{this.props.username}</a> :
+                    <a className="nav-link" data-toggle="modal"
+                       onClick={this.openLoginModal}>Login/Signup</a>
+                }
               </li>
               <li className="nav-item">
                 <a className="nav-link" onClick={this.redirectUser}>Help</a>
