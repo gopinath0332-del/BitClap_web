@@ -1,4 +1,4 @@
-export default [{
+export const services = [{
   sid: 1,
   sname: "Carpenting",
   sdesc: "Carpenting description",
@@ -62,3 +62,13 @@ export default [{
   bannerUrl: "plumbing_large.jpg",
   imgsmall: "plumbing_700_400.jpg"
 }];
+
+
+export const service = {
+  sid : "1",
+  sname: "Carpenting",
+  sdesc : "Carpenting Short description",
+  desc : "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet numquam aspernatur eum Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet numquam aspernatur eum",
+  wflow : true,
+  imglarge : "carpenting_large.jpg"
+};

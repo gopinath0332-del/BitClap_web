@@ -3,3 +3,4 @@ export const CLEAR_LOGIN_NAME = "CLEAR_LOGIN_NAME";
 export const SHOW_LOGIN = "SHOW_LOGIN";
 export const HIDE_LOGIN = "HIDE_LOGIN";
 export const UPDATE_SERVICES = "UPDATE_SERVICES";
+export const SET_CURRENT_SERVICE = "SET_CURRENT_SERVICE";

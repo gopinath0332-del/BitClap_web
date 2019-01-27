@@ -1,9 +1,10 @@
 import * as actionTypes from "./actionTypes";
 import {
-  getServices
+  getServices,
+  getServiceById
 } from './services';
 
-import services from "./data";
+import * as data  from "./data";
 
 /**
  * Method to set login/user name
@@ -57,6 +58,16 @@ export const updateServices = (payload) => ({
 });
 
 /**
+ * Method to ser current service
+ * @param payload
+ * @param {{payload: *, type: string}} payload
+ */
+export const setCurrentService = (payload) => ({
+  type: actionTypes.SET_CURRENT_SERVICE,
+  payload
+});
+
+/**
  * Method to fetch services
  */
 export const fetchServices = () => {
@@ -66,7 +77,24 @@ export const fetchServices = () => {
     }).catch(error => {
       console.error("Error in fetching services ", error);
       // dispatch(updateServices([])); TODO: enable this line once integrated with back-end
-      dispatch(updateServices(services));
+      dispatch(updateServices(data.services));
+    });
+  };
+};
+
+
+/**
+ * Method to fetch service by id
+ * @param {*} id
+ */
+export const fetchServiceById = (id) =>{
+  return (dispatch) => {
+    return getServiceById(id).then(({data}) => {
+      dispatch(setCurrentService(data));
+    }).catch(error => {
+      console.error("Error in fetching service by id ", error);
+      // dispatch(updateServices([])); TODO: enable this line once integrated with back-end
+      dispatch(setCurrentService(data.service));
     });
   };
 };

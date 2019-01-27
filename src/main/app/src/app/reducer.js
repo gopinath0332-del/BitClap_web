@@ -5,6 +5,7 @@ const defaultState = {
     username: sessionStorage.getItem("username") || null,
     showLogin: false
   },
+  currentService: {},
   services: []
 };
 
@@ -17,24 +18,34 @@ export default function reducer(state = defaultState, action) {
           services: action.payload
         };
       }
-    case actionTypes.SET_LOGIN_NAME: {
-      return {
-        ...state,
-        app: {
-          ...state.app,
-          username: action.payload.name
-        }
-      };
-    }
-    case actionTypes.CLEAR_LOGIN_NAME: {
-      return {
-        ...state,
-        app: {
-          ...state.app,
-          username: null
-        }
-      };
-    }
+    case actionTypes.SET_LOGIN_NAME:
+      {
+        return {
+          ...state,
+          app: {
+            ...state.app,
+            username: action.payload.name
+          }
+        };
+      }
+    case actionTypes.CLEAR_LOGIN_NAME:
+      {
+        return {
+          ...state,
+          app: {
+            ...state.app,
+            username: null
+          }
+        };
+      }
+      case actionTypes.SET_CURRENT_SERVICE : {
+        return{
+          ...state,
+          currentService: {
+            ...action.payload
+          }
+        };
+      }
     default:
       return {
         ...state
