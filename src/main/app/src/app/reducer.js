@@ -24,7 +24,7 @@ export default function reducer(state = defaultState, action) {
           ...state.app,
           username: action.payload.name
         }
-      }
+      };
     }
     case actionTypes.CLEAR_LOGIN_NAME: {
       return {
@@ -33,7 +33,7 @@ export default function reducer(state = defaultState, action) {
           ...state.app,
           username: null
         }
-      }
+      };
     }
     default:
       return {

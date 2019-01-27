@@ -8,6 +8,12 @@ import Util from './utilities';
 export const getServices = () => axios.get(`${Util.getAppUrl()}/v1/services`);
 
 /**
+ * Api to get services by id.
+ * @param {*} id
+ */
+export const getServiceById = (id) => axios.get(`${Util.getAppUrl()}/v1/service/id/${id}`);
+
+/**
  * Api to login.
  * @param {*} param0
  */

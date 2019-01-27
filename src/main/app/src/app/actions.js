@@ -26,7 +26,7 @@ export const clearLogin = () => {
   sessionStorage.removeItem("username");
   return{
     type: actionTypes.CLEAR_LOGIN_NAME
-  }
+  };
 };
 
 
