@@ -5,6 +5,7 @@
     background-position: center right;
     background-repeat: no-repeat;
     background-size: cover;
+    z-index: 100;
 
     .banner-wrapper {
       height: 100%;
@@ -22,6 +23,32 @@
           font-size: 0.9rem;
         }
       }
+    }
+  }
+
+  .content-view {
+    margin-top: -110px;
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    flex: 1 1 100%;
+    width: 100%;
+    min-height: 60vh;
+    justify-content: center;
+    z-index: 1000;
+
+    .content-layout {
+      -webkit-box-flex: 1;
+      -webkit-flex: 1 1 100%;
+      flex: 1 1 100%;
+      box-sizing: border-box;
+      max-width: 75%;
+      max-height: 100%;
+      flex-wrap: wrap;
+      min-height: 10vh;
+      background-color: white;
+      z-index: 1000;
     }
   }
 }

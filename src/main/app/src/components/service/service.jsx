@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import React, { Component, Fragment } from "react";
 import { withRouter } from "react-router-dom";
 import queryString from 'query-string';
 import { connect } from "react-redux";
@@ -37,15 +37,21 @@ class Service extends Component {
       <div className="service-comp">
         {
           Object.keys(this.props.service).length >= 0 ?
-            <div className="banner-image"
-              style={{ backgroundImage: `url(./images/${this.props.service.imglarge})` }}>
-              <div className="banner-wrapper">
-                <div className="service-title-block text-white text-center">
-                  <h1>{this.props.service.sname}</h1>
-                  <p>{this.props.service.sdesc}</p>
+            <Fragment>
+              <div className="banner-image"
+                style={{ backgroundImage: `url(./images/${this.props.service.imglarge})` }}>
+                <div className="banner-wrapper">
+                  <div className="service-title-block text-white text-center">
+                    <h1>{this.props.service.sname}</h1>
+                    <p>{this.props.service.sdesc}</p>
+                  </div>
                 </div>
               </div>
-            </div> :
+              <div className="content-view">
+                <div className="content-layout">
+                </div>
+              </div>
+            </Fragment> :
             <div>Select a Service</div>
         }
       </div>
