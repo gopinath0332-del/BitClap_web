@@ -1,2 +1,27 @@
-.service-comp{
+.service-comp {
+  .banner-image {
+    width: 100%;
+    height: 250px;
+    background-position: center right;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    .banner-wrapper {
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+
+      .service-title-block {
+        height: 100%;
+        padding-top: 2rem;
+
+        h1 {
+          font-size: 1.5rem;
+        }
+
+        p {
+          font-size: 0.9rem;
+        }
+      }
+    }
+  }
 }

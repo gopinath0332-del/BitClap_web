@@ -70,5 +70,5 @@ export const service = {
   sdesc : "Carpenting Short description",
   desc : "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet numquam aspernatur eum Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet numquam aspernatur eum",
   wflow : true,
-  imglarge : "carpenting_large.jpg"
+  imglarge : "painting_large.jpg"
 };

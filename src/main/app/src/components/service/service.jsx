@@ -21,10 +21,12 @@ import * as actions from "../../app/actions";
 })
 @autobind
 class Service extends Component {
+
+  pageParams = queryString.parse(this.props.location.search);
+
   constructor(args) {
     super(args);
   }
-  pageParams = queryString.parse(this.props.location.search);
   UNSAFE_componentWillMount() {
     if (Object.keys(this.pageParams).length) {
       this.props.dispatch(actions.fetchServiceById(this.pageParams.id));
@@ -32,7 +34,21 @@ class Service extends Component {
   }
   render() {
     return (
-      <div className="service-comp"> Service component </div>
+      <div className="service-comp">
+        {
+          Object.keys(this.props.service).length >= 0 ?
+            <div className="banner-image"
+              style={{ backgroundImage: `url(./images/${this.props.service.imglarge})` }}>
+              <div className="banner-wrapper">
+                <div className="service-title-block text-white text-center">
+                  <h1>{this.props.service.sname}</h1>
+                  <p>{this.props.service.sdesc}</p>
+                </div>
+              </div>
+            </div> :
+            <div>Select a Service</div>
+        }
+      </div>
     );
   }
 }
