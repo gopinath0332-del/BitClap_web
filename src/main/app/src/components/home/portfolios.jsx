@@ -13,13 +13,13 @@ class Portfolios extends Component {
               <div className="shadow card h-100">
                 <div className="view overlay">
                   <img className="card-img-top" src={`./images/${item.imgsmall}`} alt="Card image cap" />
-                  <a href="#!">
+                  <a href={`/service?id=${item.sid}`}>
                     <div className="mask rgba-white-slight waves-effect waves-slight"/>
                   </a>
                 </div>
                 <div className="card-body">
                   <h4 className="card-title">
-                    <a href="#">{item.sname}</a>
+                    <a href={`/service?id=${item.sid}`}>{item.sname}</a>
                   </h4>
                   <p className="card-text">{item.description}</p>
                 </div>
