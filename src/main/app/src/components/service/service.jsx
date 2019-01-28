@@ -79,7 +79,24 @@ class Service extends Component {
                       </div>
                     </div>
                   </div>
-                  <div className="booking-layout"></div>
+                  <div className="booking-layout">
+                    <div className="card booking-info">
+                      <h4 className="text-center"> Select Requirement</h4>
+                      <div className="radio-btns text-center">
+                        <div className="form-check form-check-inline">
+                          <input className="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio1" value="option1" checked />
+                          <label class="form-check-label" for="inlineRadio1">Enquiry</label>
+                        </div>
+                        <div className="form-check form-check-inline">
+                          <input className="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio2" value="option1" />
+                          <label class="form-check-label" for="inlineRadio2">Order</label>
+                        </div>
+                      </div>
+                      <div className="contact-info">
+                        <h5 className="text-center">Contact Details</h5>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </Fragment> :

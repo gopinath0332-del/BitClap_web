@@ -9,7 +9,6 @@ $text-color: #555;
     background-position: center right;
     background-repeat: no-repeat;
     background-size: cover;
-    z-index: 100;
 
     .banner-wrapper {
       height: 100%;
@@ -40,7 +39,6 @@ $text-color: #555;
     width: 100%;
     min-height: 60vh;
     justify-content: center;
-    z-index: 1000;
 
     .row-layout {
       -webkit-box-flex: 1;
@@ -51,11 +49,10 @@ $text-color: #555;
       max-height: 100%;
       flex-wrap: wrap;
       min-height: 10vh;
-      z-index: 1000;
       display: flex;
 
       .desc-layout {
-        width: 65%;
+        width: 60%;
 
         .service-desc {
           padding: 30px 15px;
@@ -78,6 +75,7 @@ $text-color: #555;
           .rating-card {
             .card-body {
               padding-top: 10px;
+
               .card-title {
                 padding-bottom: 5px;
                 color: green;
@@ -118,7 +116,23 @@ $text-color: #555;
       }
 
       .booking-layout {
-        width: 35%;
+        width: 38%;
+        margin-left: 10px;
+
+        .booking-info {
+          height: 100%;
+          padding: 0.5rem;
+          h4{
+            color: $text-color;
+            font-size: 1.3rem;
+          }
+          .radio-btns{
+            padding: 10px 0;
+          }
+          .contact-info{
+            margin-top: 10px;
+          }
+        }
       }
     }
   }
