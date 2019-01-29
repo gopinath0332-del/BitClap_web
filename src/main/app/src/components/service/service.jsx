@@ -7,6 +7,7 @@ import { autobind } from 'core-decorators';
 import "./service.scss";
 
 import * as actions from "../../app/actions";
+import classNames from 'classnames';
 
 /**
  * Service class
@@ -26,11 +27,26 @@ class Service extends Component {
 
   constructor(args) {
     super(args);
+    this.state = {
+      view: "contact"
+    };
   }
   UNSAFE_componentWillMount() {
     if (Object.keys(this.pageParams).length) {
       this.props.dispatch(actions.fetchServiceById(this.pageParams.id));
     }
+  }
+
+  bookOrder() {
+    this.setState({
+      view: "summary"
+    });
+  }
+
+  changeReq() {
+    this.setState({
+      view: "contact"
+    });
   }
   render() {
 
@@ -81,20 +97,65 @@ class Service extends Component {
                   </div>
                   <div className="booking-layout">
                     <div className="card booking-info">
-                      <h4 className="text-center"> Select Requirement</h4>
-                      <div className="radio-btns text-center">
-                        <div className="form-check form-check-inline">
-                          <input className="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio1" value="option1" checked />
-                          <label class="form-check-label" for="inlineRadio1">Enquiry</label>
+                        <div className={classNames("booking-contact",{"hide": this.state.view === "summary"})}>
+                          <h4 className=""> Select Requirement</h4>
+                          <div className="radio-btns text-center">
+                            <div className="form-check form-check-inline">
+                              <input className="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio1" value="option1" checked />
+                              <label class="form-check-label" for="inlineRadio1">Enquiry</label>
+                            </div>
+                            <div className="form-check form-check-inline">
+                              <input className="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio2" value="option1" />
+                              <label class="form-check-label" for="inlineRadio2">Order</label>
+                            </div>
+                          </div>
+                          <div className="contact-info">
+                            <h5 className="">Contact Details</h5>
+                            <div className="md-form">
+                              <input type="text" className="form-control" />
+                              <label>Fullname</label>
+                            </div>
+                            <div className="md-form">
+                              <input className="form-control" type="text" />
+                              <label>Address</label>
+                            </div>
+                            <div className="md-form">
+                              <input className="form-control" type="text" />
+                              <label>Phone</label>
+                            </div>
+                            <div className="md-form">
+                              <input className="form-control" type="email" />
+                              <label>Email</label>
+                            </div>
+                          </div>
+                          <div className="button-bar text-center">
+                            <button className="btn btn-blue waves-effect waves-light col col-9" onClick={this.bookOrder}>Book Order</button>
+                          </div>
                         </div>
-                        <div className="form-check form-check-inline">
-                          <input className="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio2" value="option1" />
-                          <label class="form-check-label" for="inlineRadio2">Order</label>
+                        <div className={classNames("booking-summary",{"hide": this.state.view === "contact"})}>
+                          <h4>Review Your Request</h4>
+                          <div className="card book-timing summary-cards">
+                            <div className="card-body">
+                              <h4 className="card-title">Service Details</h4>
+                              <p className="card-text"> 30-1-2019 between 11AM - 2PM</p>
+                            </div>
+                          </div>
+                          <div className="card book-info summary-cards">
+                            <div className="card-body">
+                              <h4 className="card-title">Contact Details</h4>
+                              <p className="card-text"> Name</p>
+                              <p className="card-text"> email@gmail.com</p>
+                              <p className="card-text"> Phone number</p>
+                              <p className="card-text"> Address</p>
+                            </div>
+                          </div>
+                          <div className="text-center">
+                            <a href="#" onClick={this.changeReq}>Change Requirement</a>
+                          </div>
+                          <div className="button-bar text-center">
+                            <button className="btn btn-success waves-effect waves-light col col-9" onClick={this.bookOrder}>Confirm Booking</button>
+                          </div>
                         </div>
-                      </div>
-                      <div className="contact-info">
-                        <h5 className="text-center">Contact Details</h5>
-                      </div>
                     </div>
                   </div>
                 </div>

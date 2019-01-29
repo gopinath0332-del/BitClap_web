@@ -122,15 +122,41 @@ $text-color: #555;
         .booking-info {
           height: 100%;
           padding: 0.5rem;
-          h4{
+
+          h4 {
             color: $text-color;
             font-size: 1.3rem;
           }
-          .radio-btns{
+
+          .radio-btns {
             padding: 10px 0;
           }
-          .contact-info{
+
+          .contact-info {
             margin-top: 10px;
+          }
+
+          .button-bar {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding-bottom: 0.5rem;
+          }
+
+          .booking-summary {
+            .summary-cards {
+              box-shadow: none;
+              border: 1px solid #c7c6c6;
+              margin-top: 1rem;
+              background-color: #eee;
+
+              .card-text {
+                margin-bottom:  0.2rem;
+              }
+            }
+            a{
+              font-size: 0.8rem;
+            }
           }
         }
       }
