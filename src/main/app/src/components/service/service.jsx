@@ -5,6 +5,7 @@ import { connect } from "react-redux";
 import { autobind } from 'core-decorators';
 import classNames from 'classnames';
 import Select from "react-select";
+import { Popover, Overlay, OverlayTrigger } from "react-bootstrap";
 
 import "./service.scss";
 
@@ -41,7 +42,8 @@ class Service extends Component {
   constructor(args) {
     super(args);
     this.state = {
-      view: "contact"
+      view: "contact",
+      show: false
     };
   }
   UNSAFE_componentWillMount() {
@@ -62,9 +64,18 @@ class Service extends Component {
     });
   }
 
-  componentDidMount() {
-    // $('select').formSelect();
+  getPopover() {
+    return (
+      <Popover title="title">Popover content</Popover>
+    );
   }
+
+  toggleCalendar(){
+    this.setState({
+      show: !this.state.show
+    });
+  }
+
   render() {
 
     return (
@@ -115,35 +126,25 @@ class Service extends Component {
                   <div className="booking-layout">
                     <div className="card booking-info">
                       <div className={classNames("booking-contact", { "hide": this.state.view === "summary" })}>
-                        {/* <h4 className=""> Select Requirement</h4> */}
-                        {/* <div className="radio-btns text-center">
-                          <div className="form-check form-check-inline">
-                            <input className="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio1" value="option1" checked />
-                            <label class="form-check-label" for="inlineRadio1">Enquiry</label>
-                          </div>
-                          <div className="form-check form-check-inline">
-                            <input className="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio2" value="option1" />
-                            <label class="form-check-label" for="inlineRadio2">Order</label>
-                          </div>
-                        </div> */}
                         <h4>Appointment Details</h4>
                         <div className="col col-md-12 appointment-details">
-                          <div className="col col-md-4">
-                            29-1-2019
+                          <div className="col col-md-5 date-holder" ref={c => this.dateHolder = c}>
+                            29-1-2019 <i className="la la-calendar" onClick={this.toggleCalendar}/>
+                            <Overlay
+                              show={this.state.show}
+                              target={this.dateHolder}
+                              placement="bottom"
+                              rootClose
+                              onHide={this.toggleCalendar}
+                              container={this}>
+                              <Popover>
+                                <strong>Holy guacamole!</strong> Check this info.
+                              </Popover>
+                            </Overlay>
                           </div>
-                          <div className="col col-md-8">
+                          <div className="col col-md-7">
                             <Select options={this.timingOptions}
                               defaultValue={1} />
-                            {/* <div className="">
-                              <select className="md-select">
-                                <option value="" disabled selected>Timing</option>
-                                <option value="1">9Am - 11Am</option>
-                                <option value="2">11Am - 1PM</option>
-                                <option value="3">1PM - 3PM</option>
-                                <option value="4">3PM - 5PM</option>
-                                <option value="5">5PM - 7PM</option>
-                              </select>
-                            </div> */}
                           </div>
                         </div>
                         <div className="contact-info">
@@ -168,11 +169,11 @@ class Service extends Component {
                         <div className="radio-btns text-center">
                           <div className="form-check form-check-inline">
                             <input className="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio1" value="option1" checked />
-                            <label class="form-check-label" for="inlineRadio1">Enquiry</label>
+                            <label className="form-check-label" htmlFor="inlineRadio1">Enquiry</label>
                           </div>
                           <div className="form-check form-check-inline">
                             <input className="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio2" value="option1" />
-                            <label class="form-check-label" for="inlineRadio2">Order</label>
+                            <label className="form-check-label" htmlFor="inlineRadio2">Order</label>
                           </div>
                         </div>
                         <div className="button-bar text-center">

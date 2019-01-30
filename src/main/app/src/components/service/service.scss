@@ -126,6 +126,19 @@ $text-color: #555;
           .appointment-details {
             display: flex;
             margin-bottom: 1rem;
+
+            .date-holder {
+              padding: 0;
+              line-height: 2.5rem;
+
+              .la {
+                font-size: 1.3rem;
+                color: $text-color;
+                position: relative;
+                top: 2px;
+                cursor: pointer;
+              }
+            }
           }
 
           h4 {
