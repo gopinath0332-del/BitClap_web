@@ -5,6 +5,7 @@ import { connect } from "react-redux";
 import { autobind } from 'core-decorators';
 import classNames from 'classnames';
 import Select from "react-select";
+import moment from "moment";
 import { Popover, Overlay, OverlayTrigger } from "react-bootstrap";
 
 import "./service.scss";
@@ -27,6 +28,7 @@ import InputMoment from '../datePicker/input-moment';
 class Service extends Component {
 
   pageParams = queryString.parse(this.props.location.search);
+
   timingOptions = [{
     value: "1", label: "9AM - 11AM"
   }, {
@@ -39,11 +41,14 @@ class Service extends Component {
     value: "5", label: "5PM - 7PM"
   }];
 
+  defaultDate = moment();
+
   constructor(args) {
     super(args);
     this.state = {
       view: "contact",
-      show: false
+      show: false,
+      selectedDate: null
     };
   }
   UNSAFE_componentWillMount() {
@@ -70,14 +75,20 @@ class Service extends Component {
     );
   }
 
-  toggleCalendar(){
+  toggleCalendar() {
     this.setState({
       show: !this.state.show
     });
   }
 
-  render() {
+  handleDateChange(m){
+    this.setState({
+      selectedDate: m
+    });
+  }
 
+  render() {
+    const dateStr = (this.state.selectedDate || this.defaultDate).format("DD-MM-YYYY");
     return (
       <div className="service-comp">
         {
@@ -129,7 +140,7 @@ class Service extends Component {
                         <h4>Appointment Details</h4>
                         <div className="col col-md-12 appointment-details">
                           <div className="col col-md-5 date-holder" ref={c => this.dateHolder = c}>
-                            29-1-2019 <i className="la la-calendar" onClick={this.toggleCalendar}/>
+                            {dateStr} <i className="la la-calendar" onClick={this.toggleCalendar} />
                             <Overlay
                               show={this.state.show}
                               target={this.dateHolder}
@@ -138,7 +149,9 @@ class Service extends Component {
                               onHide={this.toggleCalendar}
                               container={this}>
                               <Popover>
-                                <strong>Holy guacamole!</strong> Check this info.
+                                <InputMoment moment={this.state.selectedDate || this.defaultDate}
+                                showTime={false}
+                                onChange={this.handleDateChange}/>
                               </Popover>
                             </Overlay>
                           </div>

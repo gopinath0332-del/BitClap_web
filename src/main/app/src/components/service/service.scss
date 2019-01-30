@@ -3,6 +3,10 @@ $text-color: #555;
 .service-comp {
   background-color: #eee;
 
+  .popover{
+    max-width: 100rem;
+  }
+
   .banner-image {
     width: 100%;
     height: 250px;
