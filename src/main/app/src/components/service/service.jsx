@@ -6,7 +6,7 @@ import { autobind } from 'core-decorators';
 import classNames from 'classnames';
 import Select from "react-select";
 import moment from "moment";
-import { Popover, Overlay, OverlayTrigger } from "react-bootstrap";
+import { Popover, Overlay, Form } from "react-bootstrap";
 
 import "./service.scss";
 
@@ -48,7 +48,9 @@ class Service extends Component {
     this.state = {
       view: "contact",
       show: false,
-      selectedDate: null
+      selectedDate: null,
+      selectedTime: this.timingOptions[0],
+      selectedType: "enquiry"
     };
   }
   UNSAFE_componentWillMount() {
@@ -81,9 +83,19 @@ class Service extends Component {
     });
   }
 
-  handleDateChange(m){
+  handleDateChange(m) {
     this.setState({
       selectedDate: m
+    });
+  }
+
+  onTimeChange(selectedTime) {
+    this.setState({ selectedTime });
+  }
+
+  handleTypeChange(evt){
+    this.setState({
+      selectedType: evt.target.value
     });
   }
 
@@ -150,14 +162,17 @@ class Service extends Component {
                               container={this}>
                               <Popover>
                                 <InputMoment moment={this.state.selectedDate || this.defaultDate}
-                                showTime={false}
-                                onChange={this.handleDateChange}/>
+                                  showTime={false}
+                                  onChange={this.handleDateChange} />
                               </Popover>
                             </Overlay>
                           </div>
                           <div className="col col-md-7">
                             <Select options={this.timingOptions}
-                              defaultValue={1} />
+                              isSearchable={false}
+                              placeholder={"Timing.."}
+                              onChange={this.onTimeChange}
+                            />
                           </div>
                         </div>
                         <div className="contact-info">
@@ -180,14 +195,39 @@ class Service extends Component {
                           </div>
                         </div>
                         <div className="radio-btns text-center">
-                          <div className="form-check form-check-inline">
-                            <input className="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio1" value="option1" checked />
+                        <Form.Check inline
+                        checked={this.state.selectedType=="enquiry"}
+                        label="Enquiry"
+                        type="radio"
+                        value="enquiry"
+                        id="enquiry-radio"
+                        onChange={this.handleTypeChange}
+                         />
+                        <Form.Check inline
+                        label="Order"
+                        type="radio"
+                        value="order"
+                        id="order-radio"
+                        checked={this.state.selectedType=="order"}
+                        onChange={this.handleTypeChange}
+                        />
+                          {/* <div className="form-check form-check-inline">
+                            <input className="form-check-input"
+
+                              type="radio"
+                              name="inlineRadioOptions"
+                              id="inlineRadio1"
+                              value="Enquiry" checked />
                             <label className="form-check-label" htmlFor="inlineRadio1">Enquiry</label>
                           </div>
                           <div className="form-check form-check-inline">
-                            <input className="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio2" value="option1" />
+                            <input className="form-check-input"
+                              type="radio"
+                              name="inlineRadioOptions"
+                              id="inlineRadio2"
+                              value="Order" />
                             <label className="form-check-label" htmlFor="inlineRadio2">Order</label>
-                          </div>
+                          </div> */}
                         </div>
                         <div className="button-bar text-center">
                           <button className="btn btn-blue waves-effect waves-light col col-9" onClick={this.bookOrder}>Book Order</button>
