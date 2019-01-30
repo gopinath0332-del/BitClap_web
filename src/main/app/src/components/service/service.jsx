@@ -139,8 +139,6 @@ class Service extends Component {
 
   handleTypeChange(evt) {
     const selectedType = evt.target.value;
-    console.log("selectedType",selectedType.toLowerCase());
-    console.log(this.props);
     if(selectedType.toLowerCase() == "order" && !this.props.app.username){
       this.props.dispatch(actions.showLogin());
     }

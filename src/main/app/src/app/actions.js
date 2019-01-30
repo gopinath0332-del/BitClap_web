@@ -1,10 +1,11 @@
 import * as actionTypes from "./actionTypes";
 import {
   getServices,
-  getServiceById
+  getServiceById,
+  getReviews
 } from './services';
 
-import * as data  from "./data";
+import * as data from "./data";
 
 /**
  * Method to set login/user name
@@ -25,7 +26,7 @@ export const setLoginName = payload => {
  */
 export const clearLogin = () => {
   sessionStorage.removeItem("username");
-  return{
+  return {
     type: actionTypes.CLEAR_LOGIN_NAME
   };
 };
@@ -58,6 +59,15 @@ export const updateServices = (payload) => ({
 });
 
 /**
+ * Method to update reviews
+ * @param {*} payload
+ */
+export const updateReviews = (payload) => ({
+  type: actionTypes.UPDATE_REVIEWS,
+  payload
+});
+
+/**
  * Method to ser current service
  * @param payload
  * @param {{payload: *, type: string}} payload
@@ -72,7 +82,10 @@ export const setCurrentService = (payload) => ({
  */
 export const fetchServices = () => {
   return (dispatch) => {
-    return getServices().then(({data}) => {
+    dispatch(fetchReviews());
+    return getServices().then(({
+      data
+    }) => {
       dispatch(updateServices(data));
     }).catch(error => {
       console.error("Error in fetching services ", error);
@@ -87,14 +100,31 @@ export const fetchServices = () => {
  * Method to fetch service by id
  * @param {*} id
  */
-export const fetchServiceById = (id) =>{
+export const fetchServiceById = (id) => {
   return (dispatch) => {
-    return getServiceById(id).then(({data}) => {
+    return getServiceById(id).then(({
+      data
+    }) => {
       dispatch(setCurrentService(data));
     }).catch(error => {
       console.error("Error in fetching service by id ", error);
-      // dispatch(updateServices([])); TODO: enable this line once integrated with back-end
+      // dispatch(setCurrentService([])); TODO: enable this line once integrated with back-end
       dispatch(setCurrentService(data.service));
+    });
+  };
+};
+
+
+export const fetchReviews = () => {
+  return (dispatch) => {
+    return getReviews().then(({
+      data
+    }) => {
+      dispatch(updateReviews(data));
+    }).catch(error => {
+      console.error("Error in fetching reviews ", error);
+      // dispatch(updateReviews([])); TODO: enable this line once integrated with back-end
+      dispatch(updateReviews(data.reviews));
     });
   };
 };

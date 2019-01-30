@@ -5,56 +5,56 @@ export const services = [{
   description: "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet numquam aspernatur eum",
   bannerUrl: "carpenting_large.jpg",
   imgsmall: "carpenting_700_400.jpg"
-},{
+}, {
   sid: 2,
   sname: "CCTV",
   sdesc: "CCTV description",
   description: "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet numquam aspernatur eum",
   bannerUrl: "cctv_large.jpg",
   imgsmall: "cctv_700_400.jpg"
-},{
+}, {
   sid: 3,
   sname: "Construction",
   sdesc: "Construction description",
   description: "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet numquam aspernatur eum",
   bannerUrl: "construction_large.jpg",
   imgsmall: "construction_700_400.jpg"
-},{
+}, {
   sid: 4,
   sname: "Electrical",
   sdesc: "Electrical description",
   description: "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet numquam aspernatur eum",
   bannerUrl: "electrical_large.jpg",
   imgsmall: "electrical_700_400.jpg"
-},{
+}, {
   sid: 4,
   sname: "Modular Kitchen",
   sdesc: "Modular Kitchen description",
   description: "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet numquam aspernatur eum",
   bannerUrl: "kitchen_large.jpg",
   imgsmall: "kitchen_700_400.jpg"
-},{
+}, {
   sid: 5,
   sname: "Painting",
   sdesc: "Painting description",
   description: "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet numquam aspernatur eum",
   bannerUrl: "painting_large.jpg",
   imgsmall: "painting_700_400.jpg"
-},{
+}, {
   sid: 6,
   sname: "Plan and Design",
   sdesc: "Plan and Design description",
   description: "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet numquam aspernatur eum",
   bannerUrl: "plan_large.jpg",
   imgsmall: "plan_700_400.jpg"
-},{
+}, {
   sid: 7,
   sname: "Truss Work",
   sdesc: "Truss Work description",
   description: "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet numquam aspernatur eum",
   bannerUrl: "truss_large.jpg",
   imgsmall: "truss_700_400.jpg"
-},{
+}, {
   sid: 8,
   sname: "Plumbing",
   sdesc: "Plumbing Work description",
@@ -65,10 +65,21 @@ export const services = [{
 
 
 export const service = {
-  sid : "1",
+  sid: "1",
   sname: "Carpenting",
-  sdesc : "Carpenting Short description",
-  desc : "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Volutpat lacus laoreet non curabitur gravida arcu ac tortor. Etiam sit amet nisl purus in mollis nunc sed. Eget felis eget nunc lobortis mattis aliquam. Id faucibus nisl tincidunt eget nullam non nisi est sit. Condimentum id venenatis a condimentum vitae sapien. Faucibus purus in massa tempor. Mattis aliquam faucibus purus in massa tempor nec feugiat. Arcu dui vivamus arcu felis bibendum ut. Commodo quis imperdiet massa tincidunt. Mauris augue neque gravida in fermentum. Nulla facilisi nullam vehicula ipsum a arcu. Eu feugiat pretium nibh ipsum consequat nisl. Duis tristique .",
-  wflow : true,
-  imglarge : "painting_large.jpg"
+  sdesc: "Carpenting Short description",
+  desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Volutpat lacus laoreet non curabitur gravida arcu ac tortor. Etiam sit amet nisl purus in mollis nunc sed. Eget felis eget nunc lobortis mattis aliquam. Id faucibus nisl tincidunt eget nullam non nisi est sit. Condimentum id venenatis a condimentum vitae sapien. Faucibus purus in massa tempor. Mattis aliquam faucibus purus in massa tempor nec feugiat. Arcu dui vivamus arcu felis bibendum ut. Commodo quis imperdiet massa tincidunt. Mauris augue neque gravida in fermentum. Nulla facilisi nullam vehicula ipsum a arcu. Eu feugiat pretium nibh ipsum consequat nisl. Duis tristique .",
+  wflow: true,
+  imglarge: "painting_large.jpg"
 };
+
+
+export const reviews = [{
+  userid: 1,
+  userimg: "image",
+  orating: 4.5,
+  sname: "nktailor",
+  rdate: "29-12-2018",
+  comment: "his was nice in buy. this was nice in buy. this was nice in",
+  refid: "2"
+}];

@@ -4,3 +4,4 @@ export const SHOW_LOGIN = "SHOW_LOGIN";
 export const HIDE_LOGIN = "HIDE_LOGIN";
 export const UPDATE_SERVICES = "UPDATE_SERVICES";
 export const SET_CURRENT_SERVICE = "SET_CURRENT_SERVICE";
+export const UPDATE_REVIEWS = "UPDATE_REVIEWS";

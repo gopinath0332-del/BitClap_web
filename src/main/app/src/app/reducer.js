@@ -1,9 +1,13 @@
 import * as actionTypes from "./actionTypes";
+import {
+  reviews
+} from './data';
 
 const defaultState = {
   app: {
     username: sessionStorage.getItem("username") || null,
-    showLogin: false
+    showLogin: false,
+    reviews: []
   },
   currentService: {},
   services: []
@@ -46,7 +50,17 @@ export default function reducer(state = defaultState, action) {
             ...state.app,
             showLogin: true
           }
-        }
+        };
+      }
+    case actionTypes.UPDATE_REVIEWS:
+      {
+        return {
+          ...state,
+          app: {
+            ...state.app,
+            reviews: action.payload
+          }
+        };
       }
     case actionTypes.SET_CURRENT_SERVICE:
       {
