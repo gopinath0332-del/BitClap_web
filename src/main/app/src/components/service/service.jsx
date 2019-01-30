@@ -22,7 +22,8 @@ import InputMoment from '../datePicker/input-moment';
  */
 @connect((store) => {
   return {
-    service: { ...store.currentService }
+    service: { ...store.currentService },
+    app: { ...store.app }
   };
 })
 @autobind
@@ -95,7 +96,7 @@ class Service extends Component {
       hasError = true;
     }
 
-    if (!validator.isNumeric(phone) || phone.length>10 || phone.length < 10) {
+    if (!validator.isNumeric(phone) || phone.length > 10 || phone.length < 10) {
       $(this.phone).addClass("invalid");
       hasError = true;
     }
@@ -137,8 +138,14 @@ class Service extends Component {
   }
 
   handleTypeChange(evt) {
+    const selectedType = evt.target.value;
+    console.log("selectedType",selectedType.toLowerCase());
+    console.log(this.props);
+    if(selectedType.toLowerCase() == "order" && !this.props.app.username){
+      this.props.dispatch(actions.showLogin());
+    }
     this.setState({
-      selectedType: evt.target.value
+      selectedType
     });
   }
 

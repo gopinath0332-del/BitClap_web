@@ -38,8 +38,19 @@ export default function reducer(state = defaultState, action) {
           }
         };
       }
-      case actionTypes.SET_CURRENT_SERVICE : {
-        return{
+    case actionTypes.SHOW_LOGIN:
+      {
+        return {
+          ...state,
+          app: {
+            ...state.app,
+            showLogin: true
+          }
+        }
+      }
+    case actionTypes.SET_CURRENT_SERVICE:
+      {
+        return {
           ...state,
           currentService: {
             ...action.payload
