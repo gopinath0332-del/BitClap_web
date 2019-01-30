@@ -9,7 +9,6 @@ import { connect } from "react-redux";
 })
 class Review extends Component {
   render() {
-    console.log(this.props);
     return (
       <div className="review-home">
         <h2>Customer Review</h2>

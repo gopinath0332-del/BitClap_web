@@ -139,7 +139,7 @@ class Service extends Component {
 
   handleTypeChange(evt) {
     const selectedType = evt.target.value;
-    if(selectedType.toLowerCase() == "order" && !this.props.app.username){
+    if (selectedType.toLowerCase() == "order" && !this.props.app.username) {
       this.props.dispatch(actions.showLogin());
     }
     this.setState({
@@ -304,6 +304,11 @@ class Service extends Component {
                         <div className="text-center">
                           <a href="#" onClick={this.changeReq}>Change Requirement</a>
                         </div>
+                        <Form.Group controlId="bookingForm.textArea">
+                          <Form.Label>Comment</Form.Label>
+                          <Form.Control as="textarea" rows="2" resize={false} />
+                        </Form.Group>
+
                         <div className="button-bar text-center">
                           <button className="btn btn-success waves-effect waves-light col col-9" onClick={this.bookOrder}>Confirm Booking</button>
                         </div>
