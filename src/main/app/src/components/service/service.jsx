@@ -7,6 +7,7 @@ import classNames from 'classnames';
 import Select from "react-select";
 import moment from "moment";
 import { Popover, Overlay, Form } from "react-bootstrap";
+import * as validator from "validator";
 
 import "./service.scss";
 
@@ -49,8 +50,13 @@ class Service extends Component {
       view: "contact",
       show: false,
       selectedDate: null,
-      selectedTime: this.timingOptions[0],
-      selectedType: "enquiry"
+      selectedTime: null,
+      selectedType: "Enquiry",
+      fullname: "",
+      address: "",
+      email: "",
+      phone: "",
+      timeError: false
     };
   }
   UNSAFE_componentWillMount() {
@@ -60,6 +66,43 @@ class Service extends Component {
   }
 
   bookOrder() {
+    const { fullname, address, email, phone, selectedTime } = this.state;
+    let hasError = false;
+
+    if (!selectedTime) {
+      this.setState({
+        timeError: true
+      });
+      hasError = true;
+    } else {
+      this.setState({
+        timeError: false
+      });
+    }
+
+    if (!fullname) {
+      $(this.fullname).addClass("invalid");
+      hasError = true;
+    }
+
+    if (!address) {
+      $(this.address).addClass("invalid");
+      hasError = true;
+    }
+
+    if (!validator.isEmail(email)) {
+      $(this.email).addClass("invalid");
+      hasError = true;
+    }
+
+    if (!validator.isNumeric(phone) || phone.length>10 || phone.length < 10) {
+      $(this.phone).addClass("invalid");
+      hasError = true;
+    }
+
+    if (hasError) {
+      return true;
+    }
     this.setState({
       view: "summary"
     });
@@ -90,12 +133,19 @@ class Service extends Component {
   }
 
   onTimeChange(selectedTime) {
-    this.setState({ selectedTime });
+    this.setState({ selectedTime, timeError: false });
   }
 
-  handleTypeChange(evt){
+  handleTypeChange(evt) {
     this.setState({
       selectedType: evt.target.value
+    });
+  }
+
+  onChangeForm(evt) {
+    $(evt.target).removeClass("invalid");
+    this.setState({
+      [evt.target.id]: evt.target.value
     });
   }
 
@@ -170,6 +220,7 @@ class Service extends Component {
                           <div className="col col-md-7">
                             <Select options={this.timingOptions}
                               isSearchable={false}
+                              className={classNames({ "red-outline": this.state.timeError })}
                               placeholder={"Timing.."}
                               onChange={this.onTimeChange}
                             />
@@ -178,56 +229,51 @@ class Service extends Component {
                         <div className="contact-info">
                           <h5 className="">Contact Details</h5>
                           <div className="md-form">
-                            <input type="text" className="form-control" />
+                            <input type="text" className="form-control"
+                              onChange={this.onChangeForm}
+                              id="fullname"
+                              ref={c => this.fullname = c} />
                             <label>Fullname</label>
                           </div>
                           <div className="md-form">
-                            <input className="form-control" type="text" />
+                            <input className="form-control" type="text"
+                              onChange={this.onChangeForm}
+                              id="address"
+                              ref={c => this.address = c} />
                             <label>Address</label>
                           </div>
                           <div className="md-form">
-                            <input className="form-control" type="text" />
+                            <input className="form-control" type="text"
+                              onChange={this.onChangeForm}
+                              id="phone"
+                              ref={c => this.phone = c} />
                             <label>Phone</label>
                           </div>
                           <div className="md-form">
-                            <input className="form-control" type="email" />
+                            <input className="form-control" type="email"
+                              onChange={this.onChangeForm}
+                              id="email"
+                              ref={c => this.email = c} />
                             <label>Email</label>
                           </div>
                         </div>
                         <div className="radio-btns text-center">
-                        <Form.Check inline
-                        checked={this.state.selectedType=="enquiry"}
-                        label="Enquiry"
-                        type="radio"
-                        value="enquiry"
-                        id="enquiry-radio"
-                        onChange={this.handleTypeChange}
-                         />
-                        <Form.Check inline
-                        label="Order"
-                        type="radio"
-                        value="order"
-                        id="order-radio"
-                        checked={this.state.selectedType=="order"}
-                        onChange={this.handleTypeChange}
-                        />
-                          {/* <div className="form-check form-check-inline">
-                            <input className="form-check-input"
-
-                              type="radio"
-                              name="inlineRadioOptions"
-                              id="inlineRadio1"
-                              value="Enquiry" checked />
-                            <label className="form-check-label" htmlFor="inlineRadio1">Enquiry</label>
-                          </div>
-                          <div className="form-check form-check-inline">
-                            <input className="form-check-input"
-                              type="radio"
-                              name="inlineRadioOptions"
-                              id="inlineRadio2"
-                              value="Order" />
-                            <label className="form-check-label" htmlFor="inlineRadio2">Order</label>
-                          </div> */}
+                          <Form.Check inline
+                            checked={this.state.selectedType === "Enquiry"}
+                            label="Enquiry"
+                            type="radio"
+                            value="Enquiry"
+                            id="enquiry-radio"
+                            onChange={this.handleTypeChange}
+                          />
+                          <Form.Check inline
+                            label="Order"
+                            type="radio"
+                            value="Order"
+                            id="order-radio"
+                            checked={this.state.selectedType === "Order"}
+                            onChange={this.handleTypeChange}
+                          />
                         </div>
                         <div className="button-bar text-center">
                           <button className="btn btn-blue waves-effect waves-light col col-9" onClick={this.bookOrder}>Book Order</button>
@@ -238,16 +284,16 @@ class Service extends Component {
                         <div className="card book-timing summary-cards">
                           <div className="card-body">
                             <h4 className="card-title">Service Details</h4>
-                            <p className="card-text"> Enquiry at 30-1-2019 between 11AM - 2PM</p>
+                            <p className="card-text desc-text"> {this.state.selectedType} at {dateStr} between {this.state.selectedTime ? this.state.selectedTime.label : ""}</p>
                           </div>
                         </div>
                         <div className="card book-info summary-cards">
                           <div className="card-body">
                             <h4 className="card-title">Contact Details</h4>
-                            <p className="card-text"> Name</p>
-                            <p className="card-text"> email@gmail.com</p>
-                            <p className="card-text"> Phone number</p>
-                            <p className="card-text"> Address</p>
+                            <p className="card-text"> {this.state.fullname}</p>
+                            <p className="card-text"> {this.state.email}</p>
+                            <p className="card-text"> {this.state.phone}</p>
+                            <p className="card-text"> {this.state.address}</p>
                           </div>
                         </div>
                         <div className="text-center">
