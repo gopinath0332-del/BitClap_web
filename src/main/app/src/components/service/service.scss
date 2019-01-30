@@ -236,18 +236,22 @@ $text-color: #555;
               font-size: 0.9rem;
             }
           }
-          .projects{
+
+          .projects {
             display: flex;
-            .project-item{
+
+            .project-item {
               outline: 1px solid #ddd;
               padding: 15px;
               margin-right: 0.5rem;
-              h5{
+
+              h5 {
                 font-weight: 400;
                 margin: 0;
                 font-size: 1.2rem
               }
-              p{
+
+              p {
                 font-size: 0.9rem;
                 color: $text-color;
               }

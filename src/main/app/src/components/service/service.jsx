@@ -15,6 +15,7 @@ import * as actions from "../../app/actions";
 import InputMoment from '../datePicker/input-moment';
 import FAQ from "./faq";
 import Projects from "./projects";
+import Review from "./review";
 
 /**
  * Service class
@@ -322,13 +323,13 @@ class Service extends Component {
                   <div className="tabs card">
                     <Tabs>
                       <Tab eventKey="reviews" title="Reviews">
-                        <div>Tab1</div>
+                        <Review />
                       </Tab>
                       <Tab eventKey="projects" title="Projects">
-                        <Projects/>
+                        <Projects />
                       </Tab>
                       <Tab eventKey="faq" title="FAQ">
-                        <FAQ/>
+                        <FAQ />
                       </Tab>
                     </Tabs>
                   </div>

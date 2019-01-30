@@ -3,11 +3,11 @@ import React, { Component } from "react";
 
 const projects = [{
   customer: "sundeep",
-  bookedOn: "Jan 30,2019",
+  bookedOn: "Jan 30, 2019",
   expert: "Ram"
 }, {
   customer: "Kulkurani",
-  bookedOn: "Jan 10,2019",
+  bookedOn: "Jan 10, 2019",
   expert: "Vivek"
 }];
 
