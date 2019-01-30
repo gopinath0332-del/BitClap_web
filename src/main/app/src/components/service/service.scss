@@ -179,6 +179,7 @@ $text-color: #555;
 
               .card-body {
                 padding: 1rem 1.25rem;
+
                 .card-title {
                   font-size: 1rem;
                   color: black;
@@ -193,6 +194,63 @@ $text-color: #555;
 
             a {
               font-size: 0.8rem;
+            }
+          }
+        }
+      }
+
+      .tabs {
+        display: flex;
+        flex-direction: column;
+        margin-top: 0.7rem;
+        padding: 10px;
+        width: 100%;
+
+        .nav-tabs {
+          margin-bottom: 0.5rem;
+
+          .nav-item {
+            margin-bottom: 0;
+            min-width: 10rem;
+            color: #495057;
+
+            &:hover {
+              border-color: white;
+            }
+          }
+
+          .nav-link.active {
+            border-color: white;
+            border-bottom: 0.2rem solid #dddddd;
+            font-size: 1.2rem;
+          }
+        }
+
+        .tab-content {
+          .faq {
+            h4 {
+              font-size: 1.2rem;
+            }
+
+            p {
+              font-size: 0.9rem;
+            }
+          }
+          .projects{
+            display: flex;
+            .project-item{
+              outline: 1px solid #ddd;
+              padding: 15px;
+              margin-right: 0.5rem;
+              h5{
+                font-weight: 400;
+                margin: 0;
+                font-size: 1.2rem
+              }
+              p{
+                font-size: 0.9rem;
+                color: $text-color;
+              }
             }
           }
         }

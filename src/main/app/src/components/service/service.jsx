@@ -6,13 +6,15 @@ import { autobind } from 'core-decorators';
 import classNames from 'classnames';
 import Select from "react-select";
 import moment from "moment";
-import { Popover, Overlay, Form } from "react-bootstrap";
+import { Popover, Overlay, Form, Tabs, Tab } from "react-bootstrap";
 import * as validator from "validator";
 
 import "./service.scss";
 
 import * as actions from "../../app/actions";
 import InputMoment from '../datePicker/input-moment';
+import FAQ from "./faq";
+import Projects from "./projects";
 
 /**
  * Service class
@@ -314,6 +316,21 @@ class Service extends Component {
                         </div>
                       </div>
                     </div>
+                  </div>
+                </div>
+                <div className="row-layout">
+                  <div className="tabs card">
+                    <Tabs>
+                      <Tab eventKey="reviews" title="Reviews">
+                        <div>Tab1</div>
+                      </Tab>
+                      <Tab eventKey="projects" title="Projects">
+                        <Projects/>
+                      </Tab>
+                      <Tab eventKey="faq" title="FAQ">
+                        <FAQ/>
+                      </Tab>
+                    </Tabs>
                   </div>
                 </div>
               </div>
