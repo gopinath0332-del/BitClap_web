@@ -96,7 +96,8 @@ $modal-background : #4a5ab9;
               .login-btn {
                 // background-color: $modal-background !important;
               }
-              .login-message{
+
+              .login-message {
                 padding: 1rem;
               }
             }
@@ -111,6 +112,12 @@ $modal-background : #4a5ab9;
               color: black !important;
             }
           }
+        }
+
+        .sign-up {
+          background-color: white;
+          height: 100%;
+          padding: 1rem;
         }
       }
 
