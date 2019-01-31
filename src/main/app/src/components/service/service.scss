@@ -257,6 +257,60 @@ $text-color: #555;
               }
             }
           }
+
+          .review-row {
+            padding-bottom: 0.7rem;
+
+            .review-item {
+              margin-bottom: 0.5rem;
+
+              .col {
+                padding-left: 0;
+              }
+
+              .review-user {
+                display: flex;
+
+                .user-icon {
+                  font-size: 4rem;
+                }
+
+                .user-letter {
+                  text-transform: uppercase;
+                  font-weight: 600;
+                  font-size: 3.2rem;
+                  padding-top: 0;
+                  color: cornflowerblue;
+                }
+
+                .review-block-name {
+                  font-size: 12px;
+                  margin: 10px 10px;
+                  padding-top: 0.7rem;
+
+                  .review-block-date {
+                    font-size: 12px;
+                  }
+                }
+              }
+
+              .review-block-description {
+                font-size: 0.8rem;
+              }
+
+              .review-block-title {
+                font-size: 1rem;
+                font-weight: 700;
+                margin-bottom: 0.3rem;
+              }
+
+              .review-block-rate {
+                font-size: 13px;
+                margin-top: 0.3rem;
+                margin-bottom: 0.3rem;
+              }
+            }
+          }
         }
       }
     }
