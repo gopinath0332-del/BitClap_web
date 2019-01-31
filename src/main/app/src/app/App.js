@@ -9,6 +9,7 @@ import Home from "../components/home/home";
 import Service from "../components/service/service";
 import PageNotFound from "../components/view/404/pageNotFound";
 import Footer from "../components/view/footer/footer";
+import ScrollTop from "../components/view/nav/scrollTop";
 
 import store from "./store";
 
@@ -17,7 +18,7 @@ const appName = window.location.pathname.substr(0, window.location.pathname.last
 const AppRouter = () => (
   <Provider store={store}>
     <Router basename={appName}>
-      <Fragment>
+      <ScrollTop>
         <Navigation/>
         <Switch>
           <Route path="/" exact component={Home}/>
@@ -25,7 +26,7 @@ const AppRouter = () => (
           <Route path='*' exact component={PageNotFound}/>
         </Switch>
         <Footer/>
-      </Fragment>
+      </ScrollTop>
     </Router>
   </Provider>
 );

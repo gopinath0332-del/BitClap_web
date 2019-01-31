@@ -4,6 +4,9 @@ import { autobind } from 'core-decorators';
 
 @autobind
 class Portfolios extends Component {
+  onRedirect(id) {
+    this.props.history.push(`/service?id=${id}`);
+  }
   render() {
     return (
       <div className="row">
@@ -13,13 +16,13 @@ class Portfolios extends Component {
               <div className="shadow card h-100">
                 <div className="view overlay">
                   <img className="card-img-top" src={`./images/${item.imgsmall}`} alt="Card image cap" />
-                  <a href={`/service?id=${item.sid}`}>
-                    <div className="mask rgba-white-slight waves-effect waves-slight"/>
+                  <a onClick={this.onRedirect.bind(this, item.sid)}>
+                    <div className="mask rgba-white-slight waves-effect waves-slight" />
                   </a>
                 </div>
                 <div className="card-body">
                   <h4 className="card-title">
-                    <a href={`/service?id=${item.sid}`}>{item.sname}</a>
+                    <a onClick={this.onRedirect.bind(this, item.sid)}>{item.sname}</a>
                   </h4>
                   <p className="card-text">{item.description}</p>
                 </div>
