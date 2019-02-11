@@ -61,10 +61,10 @@ $text-color: #555;
         .service-desc {
           padding: 30px 15px;
           min-height: 385px;
-          max-height: 385px;
-          height: 385px;
-          margin-bottom: 10px;
+          height: 31rem;
+          margin-bottom: 0;
           overflow: auto;
+          padding-bottom: 0;
 
           .card-title {
             color: $text-color;

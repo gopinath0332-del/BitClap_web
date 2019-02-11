@@ -52,6 +52,16 @@ export default function reducer(state = defaultState, action) {
           }
         };
       }
+      case actionTypes.HIDE_LOGIN:
+      {
+        return {
+          ...state,
+          app: {
+            ...state.app,
+            showLogin: false
+          }
+        };
+      }
     case actionTypes.UPDATE_REVIEWS:
       {
         return {

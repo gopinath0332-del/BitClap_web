@@ -1,7 +1,7 @@
-import React, {Component} from "react";
-import {withRouter} from "react-router-dom";
-import {connect} from "react-redux";
-import {autobind} from 'core-decorators';
+import React, { Component } from "react";
+import { withRouter } from "react-router-dom";
+import { connect } from "react-redux";
+import { autobind } from 'core-decorators';
 import "./nav.scss";
 
 import * as actions from "../../../app/actions";
@@ -35,9 +35,15 @@ class Navigation extends Component {
     $("#loginWindow").modal("show");
   }
 
-  logout(){
+  logout() {
     this.props.dispatch(actions.clearLogin());
-    setTimeout(()=>window.location.reload(), 10);
+    setTimeout(() => window.location.reload(), 10);
+  }
+
+  componentDidMount() {
+    $("#loginWindow").on('hidden.bs.modal', () => {
+      this.props.dispatch(actions.hideLogin());
+    });
   }
 
   render() {
@@ -46,9 +52,9 @@ class Navigation extends Component {
         <div className="container">
           <a className="navbar-brand" onClick={this.onHome}>Bitclap</a>
           <button className="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse"
-                  data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false"
-                  aria-label="Toggle navigation">
-            <span className="navbar-toggler-icon"/>
+            data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span className="navbar-toggler-icon" />
           </button>
           <div className="collapse navbar-collapse" id="navbarResponsive">
             <ul className="navbar-nav ml-auto">
@@ -62,7 +68,7 @@ class Navigation extends Component {
                 this.props.username ?
                   <li className="nav-item dropdown">
                     <a className="nav-link dropdown-toggle" href="#" id="navBarUsernameOptions" data-toggle="dropdown"
-                       aria-haspopup="true" aria-expanded="false">
+                      aria-haspopup="true" aria-expanded="false">
                       {this.props.username}
                     </a>
                     <div className="dropdown-menu dropdown-menu-right" aria-labelledby="navBarUsernameOptions">
@@ -73,7 +79,7 @@ class Navigation extends Component {
                   </li> :
                   <li className="nav-item">
                     <a className="nav-link" data-toggle="modal"
-                       onClick={this.openLoginModal}>Login/Signup</a>
+                      onClick={this.openLoginModal}>Login/Signup</a>
                   </li>
               }
               <li className="nav-item">
@@ -81,7 +87,7 @@ class Navigation extends Component {
               </li>
             </ul>
           </div>
-          <Login/>
+          <Login />
         </div>
       </nav>
     );

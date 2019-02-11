@@ -17,6 +17,11 @@ import FAQ from "./faq";
 import Projects from "./projects";
 import Review from "./review";
 
+const Type = {
+  "order": "Order",
+  "enquiry": "Enquiry"
+};
+
 /**
  * Service class
  *
@@ -55,7 +60,7 @@ class Service extends Component {
       show: false,
       selectedDate: null,
       selectedTime: null,
-      selectedType: "Enquiry",
+      selectedType: Type.enquiry,
       fullname: "",
       address: "",
       email: "",
@@ -142,7 +147,7 @@ class Service extends Component {
 
   handleTypeChange(evt) {
     const selectedType = evt.target.value;
-    if (selectedType.toLowerCase() == "order" && !this.props.app.username) {
+    if (selectedType == Type.order && !this.props.app.username) {
       this.props.dispatch(actions.showLogin());
     }
     this.setState({
@@ -182,7 +187,7 @@ class Service extends Component {
                         <p className="card-text">{this.props.service.desc}</p>
                       </div>
                     </div>
-                    <div className="serice-info">
+                    {/* <div className="serice-info">
                       <div className="card w-33 service-info-card rating-card">
                         <div className="card-body">
                           <h5 className="card-title">4.5/5</h5>
@@ -202,12 +207,12 @@ class Service extends Component {
                           <p className="card-text">Happy Customers</p>
                         </div>
                       </div>
-                    </div>
+                    </div> */}
                   </div>
                   <div className="booking-layout">
                     <div className="card booking-info">
                       <div className={classNames("booking-contact", { "hide": this.state.view === "summary" })}>
-                        <h4>Appointment Details</h4>
+                        <h4>Book Appointment</h4>
                         <div className="col col-md-12 appointment-details">
                           <div className="col col-md-5 date-holder" ref={c => this.dateHolder = c}>
                             {dateStr} <i className="la la-calendar" onClick={this.toggleCalendar} />
@@ -267,7 +272,7 @@ class Service extends Component {
                         </div>
                         <div className="radio-btns text-center">
                           <Form.Check inline
-                            checked={this.state.selectedType === "Enquiry"}
+                            checked={this.state.selectedType === Type.enquiry}
                             label="Enquiry"
                             type="radio"
                             value="Enquiry"
@@ -279,12 +284,14 @@ class Service extends Component {
                             type="radio"
                             value="Order"
                             id="order-radio"
-                            checked={this.state.selectedType === "Order"}
+                            checked={this.state.selectedType === Type.order}
                             onChange={this.handleTypeChange}
                           />
                         </div>
                         <div className="button-bar text-center">
-                          <button className="btn btn-blue waves-effect waves-light col col-9" onClick={this.bookOrder}>Book Order</button>
+                          <button className="btn btn-blue waves-effect waves-light col col-9" onClick={this.bookOrder}>{
+                            this.state.selectedType === Type.enquiry ? "Enquire Order" : "Book Order"
+                          }</button>
                         </div>
                       </div>
                       <div className={classNames("booking-summary", { "hide": this.state.view === "contact" })}>
