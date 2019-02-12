@@ -1,4 +1,5 @@
 $text-color: #555;
+$tab-pane-padding: 1rem;
 
 .service-comp {
   background-color: #eee;
@@ -207,12 +208,13 @@ $text-color: #555;
         width: 100%;
 
         .nav-tabs {
+          background-color: white;
           margin-bottom: 0.5rem;
 
           .nav-item {
             margin-bottom: 0;
             min-width: 10rem;
-            color: #495057;
+            color: #000;
 
             &:hover {
               border-color: white;
@@ -227,7 +229,17 @@ $text-color: #555;
         }
 
         .tab-content {
+          .tab-pane{
+            max-height: 30rem;
+            height: auto;
+            overflow-y: auto;
+            overflow-x: hidden;
+          }
+          .tab-gap{
+            padding: 0.5rem;
+          }
           .faq {
+            padding: $tab-pane-padding;
             h4 {
               font-size: 1.2rem;
             }
@@ -239,6 +251,7 @@ $text-color: #555;
 
           .projects {
             display: flex;
+            padding: $tab-pane-padding;
 
             .project-item {
               outline: 1px solid #ddd;
@@ -259,7 +272,7 @@ $text-color: #555;
           }
 
           .review-row {
-            padding-bottom: 0.7rem;
+            padding: $tab-pane-padding;
 
             .review-item {
               margin-bottom: 0.5rem;

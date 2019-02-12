@@ -65,7 +65,8 @@ class Service extends Component {
       address: "",
       email: "",
       phone: "",
-      timeError: false
+      timeError: false,
+      selectedTab: "reviews"
     };
   }
   UNSAFE_componentWillMount() {
@@ -160,6 +161,10 @@ class Service extends Component {
     this.setState({
       [evt.target.id]: evt.target.value
     });
+  }
+
+  onTabSelect(selectedTab, evt) {
+    this.setState({ selectedTab });
   }
 
   render() {
@@ -327,18 +332,34 @@ class Service extends Component {
                   </div>
                 </div>
                 <div className="row-layout">
-                  <div className="tabs card">
-                    <Tabs>
-                      <Tab eventKey="reviews" title="Reviews">
+                  <div className="tabs">
+                    <nav className="nav nav-tabs">
+                      <a href="#reviews-pane" onClick={this.onTabSelect.bind(this, "reviews")}
+                        className={classNames("nav-item nav-link", {
+                          "active": this.state.selectedTab === "reviews"
+                        })}>Reviews</a>
+                      <a href="#project-pane" onClick={this.onTabSelect.bind(this, "projects")}
+                        className={classNames("nav-item nav-link", {
+                          "active": this.state.selectedTab === "projects"
+                        })}>Projects</a>
+                      <a href="#faq-pane" onClick={this.onTabSelect.bind(this, "faq")}
+                        className={classNames("nav-item nav-link", {
+                          "active": this.state.selectedTab === "faq"
+                        })}>FAQ</a>
+                    </nav>
+                    <div className="tab-content">
+                      <div className="tab-pane active show card" id="reviews-pane">
                         <Review />
-                      </Tab>
-                      <Tab eventKey="projects" title="Projects">
+                      </div>
+                      <div className="tab-gap" />
+                      <div className="tab-pane active show card" id="project-pane">
                         <Projects />
-                      </Tab>
-                      <Tab eventKey="faq" title="FAQ">
+                      </div>
+                      <div className="tab-gap" />
+                      <div className="tab-pane active show card" id="faq-pane">
                         <FAQ />
-                      </Tab>
-                    </Tabs>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
