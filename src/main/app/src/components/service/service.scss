@@ -229,98 +229,116 @@ $tab-pane-padding: 1rem;
         }
 
         .tab-content {
-          .tab-pane{
+          .tab-pane {
             max-height: 30rem;
             height: auto;
             overflow-y: auto;
             overflow-x: hidden;
+
+            .pane-title {
+              margin: 0;
+              padding-bottom: 5px;
+              border-bottom: 2px solid #eee;
+              margin-bottom: 1rem;
+            }
           }
-          .tab-gap{
+
+          .tab-gap {
             padding: 0.5rem;
           }
-          .faq {
-            padding: $tab-pane-padding;
-            h4 {
-              font-size: 1.2rem;
-            }
 
-            p {
-              font-size: 0.9rem;
-            }
-          }
-
-          .projects {
-            display: flex;
+          .faq-component {
             padding: $tab-pane-padding;
 
-            .project-item {
-              outline: 1px solid #ddd;
-              padding: 15px;
-              margin-right: 0.5rem;
-
-              h5 {
-                font-weight: 400;
-                margin: 0;
-                font-size: 1.2rem
+            .faq {
+              h4 {
+                font-size: 1.2rem;
               }
 
               p {
                 font-size: 0.9rem;
-                color: $text-color;
               }
             }
           }
 
-          .review-row {
+          .projects-component {
             padding: $tab-pane-padding;
 
-            .review-item {
-              margin-bottom: 0.5rem;
+            .projects {
+              display: flex;
+              padding-left: 0;
 
-              .col {
-                padding-left: 0;
+              .project-item {
+                outline: 1px solid #ddd;
+                padding: 15px;
+                margin-right: 0.5rem;
+
+                h5 {
+                  font-weight: 400;
+                  margin: 0;
+                  font-size: 1.2rem
+                }
+
+                p {
+                  font-size: 0.9rem;
+                  color: $text-color;
+                }
               }
+            }
+          }
 
-              .review-user {
-                display: flex;
+          .review-component {
+            padding: $tab-pane-padding;
 
-                .user-icon {
-                  font-size: 4rem;
+            .review-row {
+              .review-item {
+                margin-bottom: 0.5rem;
+
+                .col {
+                  padding-left: 0;
                 }
 
-                .user-letter {
-                  text-transform: uppercase;
-                  font-weight: 600;
-                  font-size: 3.2rem;
-                  padding-top: 0;
-                  color: cornflowerblue;
-                }
+                .review-user {
+                  display: flex;
 
-                .review-block-name {
-                  font-size: 12px;
-                  margin: 10px 10px;
-                  padding-top: 0.7rem;
+                  .user-icon {
+                    font-size: 4rem;
+                  }
 
-                  .review-block-date {
+                  .user-letter {
+                    text-transform: uppercase;
+                    font-weight: 600;
+                    font-size: 3.2rem;
+                    padding-top: 0;
+                    color: cornflowerblue;
+                  }
+
+                  .review-block-name {
                     font-size: 12px;
+                    margin: 10px 10px;
+                    padding-top: 0.7rem;
+
+                    .review-block-date {
+                      font-size: 12px;
+                    }
                   }
                 }
-              }
 
-              .review-block-description {
-                font-size: 0.8rem;
-              }
+                .review-block-description {
+                  font-size: 0.8rem;
+                }
 
-              .review-block-title {
-                font-size: 1rem;
-                font-weight: 700;
-                margin-bottom: 0.3rem;
-              }
+                .review-block-title {
+                  font-size: 1rem;
+                  font-weight: 700;
+                  margin-bottom: 0.3rem;
+                }
 
-              .review-block-rate {
-                font-size: 13px;
-                margin-top: 0.3rem;
-                margin-bottom: 0.3rem;
+                .review-block-rate {
+                  font-size: 13px;
+                  margin-top: 0.3rem;
+                  margin-bottom: 0.3rem;
+                }
               }
             }
           }
