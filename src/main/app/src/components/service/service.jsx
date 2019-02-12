@@ -165,6 +165,10 @@ class Service extends Component {
 
   onTabSelect(selectedTab, evt) {
     this.setState({ selectedTab });
+    const selector = `#${selectedTab}-pane`;
+    $('html,body').animate({
+      scrollTop: ($(selector).offset().top - 105)},
+      'slow');
   }
 
   render() {
@@ -333,16 +337,16 @@ class Service extends Component {
                 </div>
                 <div className="row-layout">
                   <div className="tabs">
-                    <nav className="nav nav-tabs">
-                      <a href="#reviews-pane" onClick={this.onTabSelect.bind(this, "reviews")}
+                    <nav className="nav nav-tabs card">
+                      <a onClick={this.onTabSelect.bind(this, "reviews")}
                         className={classNames("nav-item nav-link", {
                           "active": this.state.selectedTab === "reviews"
                         })}>Reviews</a>
-                      <a href="#project-pane" onClick={this.onTabSelect.bind(this, "projects")}
+                      <a onClick={this.onTabSelect.bind(this, "projects")}
                         className={classNames("nav-item nav-link", {
                           "active": this.state.selectedTab === "projects"
                         })}>Projects</a>
-                      <a href="#faq-pane" onClick={this.onTabSelect.bind(this, "faq")}
+                      <a onClick={this.onTabSelect.bind(this, "faq")}
                         className={classNames("nav-item nav-link", {
                           "active": this.state.selectedTab === "faq"
                         })}>FAQ</a>
@@ -352,7 +356,7 @@ class Service extends Component {
                         <Review />
                       </div>
                       <div className="tab-gap" />
-                      <div className="tab-pane active show card" id="project-pane">
+                      <div className="tab-pane active show card" id="projects-pane">
                         <Projects />
                       </div>
                       <div className="tab-gap" />

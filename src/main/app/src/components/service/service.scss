@@ -210,6 +210,11 @@ $tab-pane-padding: 1rem;
         .nav-tabs {
           background-color: white;
           margin-bottom: 0.5rem;
+          display: flex;
+          flex-direction: row;
+          position: sticky;
+          top: 50px;
+          z-index: 99999;
 
           .nav-item {
             margin-bottom: 0;
