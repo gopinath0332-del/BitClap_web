@@ -27,8 +27,8 @@ class Navigation extends Component {
     this.props.history.push("/about");
   }
 
-  redirectUser() {
-    this.props.history.push("/users");
+  redirectOrder() {
+    this.props.history.push("/order");
   }
 
   openLoginModal() {
@@ -72,7 +72,7 @@ class Navigation extends Component {
                       {this.props.username}
                     </a>
                     <div className="dropdown-menu dropdown-menu-right" aria-labelledby="navBarUsernameOptions">
-                      <a className="dropdown-item">Your Orders</a>
+                      <a className="dropdown-item" onClick={this.redirectOrder}>Your Orders</a>
                       <a className="dropdown-item" onClick={this.logout}>Log Out</a>
                     </div>
 
