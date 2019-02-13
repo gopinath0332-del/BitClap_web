@@ -1,0 +1,25 @@
+.order-component {
+  margin: 0;
+  padding-top: 5px;
+
+  .content {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    flex: 1 1 100%;
+    width: 100%;
+    min-height: 77vh;
+    justify-content: center;
+
+    .layout {
+      flex: 1 1 100%;
+      box-sizing: border-box;
+      max-width: 75%;
+      max-height: 100%;
+      flex-wrap: wrap;
+      min-height: 10vh;
+      display: flex;
+      outline: 1px solid red;
+    }
+  }
+}

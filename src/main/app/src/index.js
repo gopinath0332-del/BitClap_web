@@ -1,8 +1,8 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
-import App from './app/App';
+import BitclapApp from "./app/App";
 import * as serviceWorker from './serviceWorker';
 
-ReactDOM.render(<App />, document.getElementById("root"));
+ReactDOM.render(<BitclapApp />, document.getElementById("root"));
 
 serviceWorker.unregister();

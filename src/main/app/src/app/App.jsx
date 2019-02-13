@@ -1,6 +1,6 @@
-import React, {Fragment} from "react";
-import {BrowserRouter as Router, Route, Switch} from "react-router-dom";
-import {Provider} from "react-redux";
+import React, { Fragment } from "react";
+import { BrowserRouter as Router, Route, Switch } from "react-router-dom";
+import { Provider } from "react-redux";
 
 import "./app.scss";
 
@@ -21,14 +21,14 @@ const AppRouter = () => (
   <Provider store={store}>
     <Router basename={appName}>
       <ScrollTop>
-        <Navigation/>
-        <Switch>
-          <Route path="/" exact component={Home}/>
-          <Route path="/service:id?" component={Service}/>
-          <Route path="/order:id?" component={Order}/>
-          <Route path='*' exact component={PageNotFound}/>
-        </Switch>
-        <Footer/>
+        <Navigation />
+          <Switch>
+            <Route path="/" exact component={Home} />
+            <Route path="/service:id?" component={Service} />
+            <Route path="/order:id?" component={Order} />
+            <Route path='*' exact component={PageNotFound} />
+          </Switch>
+        <Footer />
       </ScrollTop>
     </Router>
   </Provider>

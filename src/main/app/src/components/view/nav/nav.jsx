@@ -72,7 +72,7 @@ class Navigation extends Component {
                       {this.props.username}
                     </a>
                     <div className="dropdown-menu dropdown-menu-right" aria-labelledby="navBarUsernameOptions">
-                      <a className="dropdown-item" onClick={this.redirectOrder}>Your Orders</a>
+                      <a className="dropdown-item" onClick={this.redirectOrder}>Orders</a>
                       <a className="dropdown-item" onClick={this.logout}>Log Out</a>
                     </div>
 

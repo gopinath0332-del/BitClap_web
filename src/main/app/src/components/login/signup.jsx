@@ -14,13 +14,13 @@ class SignUp extends Component {
         <div className="row">
           <div className="col-md-6">
             <div className="md-form">
-              <input type="text" class="form-control" />
+              <input type="text" className="form-control" />
               <label>First Name</label>
             </div>
           </div>
           <div className="col-md-6">
             <div className="md-form">
-              <input type="text" class="form-control" />
+              <input type="text" className="form-control" />
               <label>Last Name</label>
             </div>
           </div>
@@ -28,13 +28,13 @@ class SignUp extends Component {
         <div className="row">
           <div className="col-md-6">
             <div className="md-form">
-              <input type="password" class="form-control" />
+              <input type="password" className="form-control" />
               <label>Password</label>
             </div>
           </div>
           <div className="col-md-6">
             <div className="md-form">
-              <input type="password" class="form-control" />
+              <input type="password" className="form-control" />
               <label>Confirm Password</label>
             </div>
           </div>
@@ -42,7 +42,7 @@ class SignUp extends Component {
         <div className="row">
           <div className="col col-md 12">
             <div className="md-form">
-              <input type="email" class="form-control" />
+              <input type="email" className="form-control" />
               <label>Email</label>
             </div>
           </div>
@@ -58,13 +58,13 @@ class SignUp extends Component {
         <div className="row">
           <div className="col-md-6">
             <div className="md-form">
-              <input type="text" class="form-control" />
+              <input type="text" className="form-control" />
               <label>Phone Number</label>
             </div>
           </div>
           <div className="col-md-6">
             <div className="md-form">
-              <input type="text" class="form-control" />
+              <input type="text" className="form-control" />
               <label>Pincode</label>
             </div>
           </div>
