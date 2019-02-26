@@ -29,6 +29,14 @@ class Login extends Component {
     loginValidtion: ""
   };
 
+  componentDidMount() {
+    $("#loginWindow").on('hidden.bs.modal', () => {
+      this.setState({
+        view: LOGIN
+      });
+    });
+  }
+
   toggleView() {
     this.setState({
       view: this.state.view === LOGIN ? SIGNUP : LOGIN
