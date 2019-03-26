@@ -34,7 +34,7 @@ class Panel extends Component {
               <div className="bs-stepper-header">
                 <div className="step completed">
                   <div className="step-trigger" >
-                    <span className="bs-stepper-circle"><i className="la la-info"/></span>
+                    <span className="bs-stepper-circle"><i className="la la-info" /></span>
                     <span className="bs-stepper-label">Placed</span>
                   </div>
                 </div>
@@ -45,7 +45,7 @@ class Panel extends Component {
                     "completed": (this.props.status == "completed" || this.props.status == "processing")
                   })}>
                   <div className="step-trigger" >
-                    <span className="bs-stepper-circle"><i className="la la-rocket"/></span>
+                    <span className="bs-stepper-circle"><i className="la la-rocket" /></span>
                     <span className="bs-stepper-label">Accepted</span>
                   </div>
                 </div>
@@ -56,7 +56,7 @@ class Panel extends Component {
                     "completed": this.props.status == "completed"
                   })}>
                   <div className="step-trigger">
-                    <span className="bs-stepper-circle"><i className="la la-hourglass-2"/></span>
+                    <span className="bs-stepper-circle"><i className="la la-hourglass-2" /></span>
                     <span className="bs-stepper-label">Processing</span>
                   </div>
                 </div>
@@ -64,7 +64,7 @@ class Panel extends Component {
                 <div className={classnames("step",
                   { "completed": this.props.status == "completed" })}>
                   <div className="step-trigger">
-                    <span className="bs-stepper-circle"><i className="la la-check"/></span>
+                    <span className="bs-stepper-circle"><i className="la la-check" /></span>
                     <span className="bs-stepper-label">Completed</span>
                   </div>
                 </div>
@@ -80,7 +80,9 @@ class Panel extends Component {
           </div>
           <div className="item">
             <div>{this.props.description}</div>
-            <button className="btn-link btn">Final Quote</button>
+            <button className="btn-link btn">Final Quote
+              <i className="la la-file-pdf-o file-icon" />
+            </button>
             <div><span className="label">Supervisor Name: </span>
               <span className="label-data">{this.props.supervisor}</span>
             </div>
