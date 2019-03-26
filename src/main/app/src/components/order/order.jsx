@@ -22,7 +22,7 @@ class Order extends Component {
   constructor(args) {
     super(args);
     this.state = {
-      selectedMenu: CONSTANTS.new,
+      selectedMenu: CONSTANTS.orders,
       loader: true,
       orders: data.orders
     };
@@ -49,27 +49,26 @@ class Order extends Component {
       <div className="order-component col col-md-12">
         <h4>Your Orders</h4>
         <div className="content">
-          {/* <div className="layout"></div> */}
-          <div className="col col-md-3">
+          <div className="col col-md-2">
             <div className="menu-item card">
+              <button type="button" className={classNames("list-group-item",
+                { "active": this.state.selectedMenu == CONSTANTS.orders })}
+                onClick={this.onMenuChange.bind(this, CONSTANTS.orders)}>
+                All Orders
+                </button>
               <button type="button" className={classNames("list-group-item",
                 { "active": this.state.selectedMenu == CONSTANTS.new })}
                 onClick={this.onMenuChange.bind(this, CONSTANTS.new)}>
                 New Orders
                 </button>
               <button type="button" className={classNames("list-group-item",
-                { "active": this.state.selectedMenu == CONSTANTS.orders })}
-                onClick={this.onMenuChange.bind(this, CONSTANTS.orders)}>
-                Orders
-                </button>
-              <button type="button" className={classNames("list-group-item",
                 { "active": this.state.selectedMenu == CONSTANTS.cancelled })}
                 onClick={this.onMenuChange.bind(this, CONSTANTS.cancelled)}>
-                Cancelled Orders
+                Cancelled
                 </button>
             </div>
           </div>
-          <div className="col col-md-9 order-list">
+          <div className="col col-md-10 order-list">
             {
               this.state.loader &&
               <ScaleLoader
@@ -80,7 +79,7 @@ class Order extends Component {
               />
             }
             {
-              this.state.orders.map(item=>(<Panel {...item} key={item.id}/>))
+              this.state.orders.map(item => (<Panel {...item} key={item.id} />))
             }
 
           </div>

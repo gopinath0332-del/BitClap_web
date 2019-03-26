@@ -1,11 +1,14 @@
 import React, { Component } from "react";
 import classnames from 'classnames';
+import { withRouter } from "react-router-dom";
+import { autobind } from 'core-decorators';
 
 
-
+@autobind
 class Panel extends Component {
 
   render() {
+    console.log("props --",this.props);
     return (<div className="panel panel-default card">
       <div className="panel-heading">
         <div className="left-menu">
@@ -13,12 +16,12 @@ class Panel extends Component {
             <div className="order-title">Placed Date</div>
             <div>{this.props.placedOn}</div>
           </div>
-          {/* <div className="item">
+          <div className="item">
             <div className="order-title">Total</div>
             <div>
               <span>&#8377;</span>{this.props.total}
             </div>
-          </div> */}
+          </div>
           <div className="item">
             <div className="order-title">Order by</div>
             <div>{this.props.clientName}</div>
@@ -111,4 +114,4 @@ class Panel extends Component {
   }
 }
 
-export default Panel;
+export default withRouter(Panel);

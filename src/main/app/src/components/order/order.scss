@@ -34,6 +34,7 @@
     }
 
     .order-list {
+      padding: 0;
       .css-0 {
         text-align: center;
       }
@@ -41,6 +42,9 @@
       .panel {
         margin-top: 0.5rem;
         min-height: 13rem;
+        &:first-child{
+          margin-top: 0;
+        }
 
         .panel-heading {
           border-bottom: 1px solid #ccc;
@@ -67,7 +71,7 @@
             padding-top: 1rem;
             padding-left: 0.5rem;
             color: #555;
-            min-width: 105px;
+            min-width: 5rem;
             font-size: 12px;
 
             .order-title {
@@ -80,7 +84,7 @@
               color: #4285f4 !important;
               text-transform: none;
               padding: 0;
-              margin-top: 0px;
+              margin: 0;
             }
           }
 
