@@ -35,6 +35,7 @@
 
     .order-list {
       padding: 0;
+
       .css-0 {
         text-align: center;
       }
@@ -42,7 +43,8 @@
       .panel {
         margin-top: 0.5rem;
         min-height: 13rem;
-        &:first-child{
+
+        &:first-child {
           margin-top: 0;
         }
 
@@ -104,13 +106,14 @@
                       width: 2rem;
                       line-height: 7px;
                       padding-top: 6px;
-                      i{
+
+                      i {
                         font-size: 20px;
                       }
                     }
 
                     .bs-stepper-label {
-                      font-size: 10px;
+                      font-size: 11px;
                       font-weight: 500;
                     }
 
@@ -118,6 +121,13 @@
                       background-color: #fff;
                     }
                   }
+                }
+
+                .line {
+                  flex: 1 0 45px;
+                  position: relative;
+                  bottom: 0.5rem;
+                  background-color: #d2d2d2;
                 }
 
                 .step.completed {
@@ -166,7 +176,8 @@
               font-size: 12px;
               font-weight: 600;
             }
-            .file-icon{
+
+            .file-icon {
               font-size: 1.1rem;
               margin-left: 0.25rem;
             }

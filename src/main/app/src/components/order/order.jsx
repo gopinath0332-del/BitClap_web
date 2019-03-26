@@ -1,16 +1,19 @@
-import React, { Component } from "react";
+import React, { Component, Fragment } from "react";
 import classNames from 'classnames';
 import { autobind } from "core-decorators";
 import { ScaleLoader } from "react-spinners";
+import queryString from "query-string";
 
 import * as data from "../../app/data.js";
 import Panel from "./panel";
+import OrderDetail from './detail';
 
 
 import "./order.scss";
 
 
 import * as services from "../../app/services";
+
 const CONSTANTS = {
   new: "New",
   orders: "All",
@@ -21,10 +24,12 @@ const CONSTANTS = {
 class Order extends Component {
   constructor(args) {
     super(args);
+    const query = queryString.parse(this.props.location.search);
     this.state = {
       selectedMenu: CONSTANTS.orders,
       loader: true,
-      orders: data.orders
+      orders: data.orders,
+      selectedOrderId: Object.keys(query).length ? parseInt(query.id, 10) : null
     };
   }
   componentDidMount() {
@@ -44,47 +49,62 @@ class Order extends Component {
     this.setState({ selectedMenu });
   }
 
+  onOrderDetail(selectedOrderId) {
+    this.setState({
+      selectedOrderId
+    });
+  }
+
   render() {
     return (
-      <div className="order-component col col-md-12">
-        <h4>Your Orders</h4>
-        <div className="content">
-          <div className="col col-md-2">
-            <div className="menu-item card">
-              <button type="button" className={classNames("list-group-item",
-                { "active": this.state.selectedMenu == CONSTANTS.orders })}
-                onClick={this.onMenuChange.bind(this, CONSTANTS.orders)}>
-                All Orders
+      <Fragment>
+        {
+          this.state.selectedOrderId != null ?
+            <OrderDetail orderId={this.state.selectedOrderId} />
+            :
+            <div className="order-component col col-md-12">
+              <h4>Your Orders</h4>
+              <div className="content">
+                <div className="col col-md-2">
+                  <div className="menu-item card">
+                    <button type="button" className={classNames("list-group-item",
+                      { "active": this.state.selectedMenu == CONSTANTS.orders })}
+                      onClick={this.onMenuChange.bind(this, CONSTANTS.orders)}>
+                      All Orders
                 </button>
-              <button type="button" className={classNames("list-group-item",
-                { "active": this.state.selectedMenu == CONSTANTS.new })}
-                onClick={this.onMenuChange.bind(this, CONSTANTS.new)}>
-                New Orders
+                    <button type="button" className={classNames("list-group-item",
+                      { "active": this.state.selectedMenu == CONSTANTS.new })}
+                      onClick={this.onMenuChange.bind(this, CONSTANTS.new)}>
+                      New Orders
                 </button>
-              <button type="button" className={classNames("list-group-item",
-                { "active": this.state.selectedMenu == CONSTANTS.cancelled })}
-                onClick={this.onMenuChange.bind(this, CONSTANTS.cancelled)}>
-                Cancelled
+                    <button type="button" className={classNames("list-group-item",
+                      { "active": this.state.selectedMenu == CONSTANTS.cancelled })}
+                      onClick={this.onMenuChange.bind(this, CONSTANTS.cancelled)}>
+                      Cancelled
                 </button>
-            </div>
-          </div>
-          <div className="col col-md-10 order-list">
-            {
-              this.state.loader &&
-              <ScaleLoader
-                sizeUnit={"px"}
-                size={150}
-                color={'#2bbbad'}
-                loading={this.state.loader}
-              />
-            }
-            {
-              this.state.orders.map(item => (<Panel {...item} key={item.id} />))
-            }
+                  </div>
+                </div>
+                <div className="col col-md-10 order-list">
+                  {
+                    this.state.loader &&
+                    <ScaleLoader
+                      sizeUnit={"px"}
+                      size={150}
+                      color={'#2bbbad'}
+                      loading={this.state.loader}
+                    />
+                  }
+                  {
+                    this.state.orders.map(item => (<Panel {...item}
+                      onOrderDetail={this.onOrderDetail}
+                      key={item.id} />))
+                  }
 
-          </div>
-        </div>
-      </div >
+                </div>
+              </div>
+            </div>
+        }
+      </Fragment>
     );
   }
 }

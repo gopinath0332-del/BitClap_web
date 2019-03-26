@@ -7,8 +7,11 @@ import { autobind } from 'core-decorators';
 @autobind
 class Panel extends Component {
 
+  onOrder(){
+    this.props.onOrderDetail(this.props.id);
+  }
+
   render() {
-    console.log("props --",this.props);
     return (<div className="panel panel-default card">
       <div className="panel-heading">
         <div className="left-menu">
@@ -28,7 +31,7 @@ class Panel extends Component {
           </div>
           <div className="item">
             <div className="order-title">Order # {this.props.orderId}</div>
-            <button className="btn btn-link">Order Details</button>
+            <button className="btn btn-link" onClick={this.onOrder}>Order Details</button>
           </div>
         </div>
         <div className="right-menu">
@@ -86,7 +89,7 @@ class Panel extends Component {
             <button className="btn-link btn">Final Quote
               <i className="la la-file-pdf-o file-icon" />
             </button>
-            <div><span className="label">Supervisor Name: </span>
+            <div><span className="label">Expert Name: </span>
               <span className="label-data">{this.props.supervisor}</span>
             </div>
           </div>
@@ -102,7 +105,7 @@ class Panel extends Component {
           </div>
 
           {
-            this.props.status.toLowerCase() === "completed" &&
+            this.props.status === "completed" &&
             <div className="item">
               <button className="btn btn-primary">Write Review</button>
             </div>

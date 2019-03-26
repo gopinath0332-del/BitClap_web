@@ -37,6 +37,7 @@ class Navigation extends Component {
 
   logout() {
     this.props.dispatch(actions.clearLogin());
+    this.props.history.push("/");
     setTimeout(() => window.location.reload(), 10);
   }
 
