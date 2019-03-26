@@ -1,6 +1,7 @@
 .order-component {
   margin: 0;
   padding-top: 5px;
+  background-color: #eee;
 
   .content {
     display: flex;
@@ -8,8 +9,17 @@
     flex-wrap: wrap;
     flex: 1 1 100%;
     width: 100%;
-    min-height: 77vh;
+    min-height: 73vh;
     justify-content: center;
+
+    .menu-item {
+      .list-group-item {
+        cursor: pointer;
+        &:focus{
+          outline: none;
+        }
+      }
+    }
 
     .layout {
       flex: 1 1 100%;
@@ -20,6 +30,11 @@
       min-height: 10vh;
       display: flex;
       outline: 1px solid red;
+    }
+    .order-content{
+      .css-0{
+        text-align: center;
+      }
     }
   }
 }

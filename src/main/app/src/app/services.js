@@ -18,6 +18,9 @@ export const getServiceById = (id) => axios.get(`${Util.getAppUrl()}/v1/service/
  */
 export const getReviews = () => axios.get(`${Util.getAppUrl()}/v1/reviews`);
 
+
+export const getOrders = () => axios.get(`${Util.getAppUrl()}/v1/orders`);
+
 /**
  * Api to login.
  * @param {*} param0

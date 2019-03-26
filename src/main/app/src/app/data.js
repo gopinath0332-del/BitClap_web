@@ -99,3 +99,23 @@ export const reviews = [{
   comment: "his was nice in buy. this was nice in buy. this was nice in",
   refid: "3"
 }];
+
+export const orders = [{
+  id: 0,
+  placedOn: "20 March 2019",
+  total: "2000",
+  clientName: "RED",
+  orderId: "404-456-23",
+  status: "Arriving on the way",
+  deliveryAddres: "Lorem ipsum ",
+  isCancellable: true
+},{
+  id: 0,
+  placedOn: "2 January 2019",
+  total: "100",
+  clientName: "BLUE",
+  orderId: "404-456-23",
+  status: "Completed",
+  deliveryAddres: "Lorem ipsum ",
+  isCancellable: true
+}];
