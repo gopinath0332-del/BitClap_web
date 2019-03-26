@@ -1,31 +1,75 @@
 import React, { Component } from "react";
+import classnames from 'classnames';
 
 
 
 class Panel extends Component {
+
   render() {
     return (<div className="panel panel-default card">
       <div className="panel-heading">
         <div className="left-menu">
           <div className="item">
-            <div className="order-title">Date</div>
+            <div className="order-title">Placed Date</div>
             <div>{this.props.placedOn}</div>
           </div>
-          <div className="item">
+          {/* <div className="item">
             <div className="order-title">Total</div>
             <div>
               <span>&#8377;</span>{this.props.total}
             </div>
-          </div>
-          <div className="item">
+          </div> */}
+          {/* <div className="item">
             <div className="order-title">Order by</div>
             <div>{this.props.clientName}</div>
-          </div>
-        </div>
-        <div className="right-menu">
+          </div> */}
           <div className="item">
             <div className="order-title">Order # {this.props.orderId}</div>
             <button className="btn btn-link">Order Details</button>
+          </div>
+        </div>
+        <div className="right-menu">
+          <div className="stepper-item item">
+            <div className="bs-stepper" ref={c => this.stepperDom = c}>
+              <div className="bs-stepper-header">
+                <div className="step completed">
+                  <div className="step-trigger" >
+                    <span className="bs-stepper-circle">1</span>
+                    <span className="bs-stepper-label">Placed</span>
+                  </div>
+                </div>
+                <div className="line" />
+                <div className={classnames("step",
+                  {
+                    "active": this.props.status == "accepted",
+                    "completed": (this.props.status == "completed" || this.props.status == "processing")
+                  })}>
+                  <div className="step-trigger" >
+                    <span className="bs-stepper-circle">2</span>
+                    <span className="bs-stepper-label">Accepted</span>
+                  </div>
+                </div>
+                <div className="line" />
+                <div className={classnames("step",
+                  {
+                    "active": this.props.status == "processing",
+                    "completed": this.props.status == "completed"
+                  })}>
+                  <div className="step-trigger">
+                    <span className="bs-stepper-circle">3</span>
+                    <span className="bs-stepper-label">Processing</span>
+                  </div>
+                </div>
+                <div className="line" />
+                <div className={classnames("step",
+                  { "completed": this.props.status == "completed" })}>
+                  <div className="step-trigger">
+                    <span className="bs-stepper-circle">4</span>
+                    <span className="bs-stepper-label">Completed</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

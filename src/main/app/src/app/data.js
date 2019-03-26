@@ -111,11 +111,11 @@ export const orders = [{
   startDate: "21 March 2019",
   url: "electrical_700_400.jpg",
   orderId: "404-456-23",
-  status: "in-progress",
+  status: "processing",
   deliveryAddres: "Lorem ipsum ",
   isCancellable: true
 },{
-  id: 0,
+  id: 1,
   placedOn: "2 January 2019",
   total: "100",
   description: "Lorrem ipsum ",
@@ -125,7 +125,21 @@ export const orders = [{
   url: "electrical_700_400.jpg",
   clientName: "BLUE",
   orderId: "404-456-23",
-  status: "Completed",
+  status: "completed",
+  deliveryAddres: "Lorem ipsum ",
+  isCancellable: true
+},{
+  id: 2,
+  placedOn: "2 January 2019",
+  total: "100",
+  description: "Lorrem ipsum ",
+  supervisor: "Ragu - 00000",
+  confirmDate: "20 March 2019",
+  startDate: "21 March 2019",
+  url: "electrical_700_400.jpg",
+  clientName: "BLUE",
+  orderId: "404-456-23",
+  status: "accepted",
   deliveryAddres: "Lorem ipsum ",
   isCancellable: true
 }];

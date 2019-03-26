@@ -80,7 +80,7 @@ class Order extends Component {
               />
             }
             {
-              this.state.orders.map(item=>(<Panel {...item}/>))
+              this.state.orders.map(item=>(<Panel {...item} key={item.id}/>))
             }
 
           </div>

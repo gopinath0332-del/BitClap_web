@@ -15,7 +15,8 @@
     .menu-item {
       .list-group-item {
         cursor: pointer;
-        &:focus{
+
+        &:focus {
           outline: none;
         }
       }
@@ -31,61 +32,122 @@
       display: flex;
       outline: 1px solid red;
     }
-    .order-list{
-      .css-0{
+
+    .order-list {
+      .css-0 {
         text-align: center;
       }
-      .panel{
+
+      .panel {
         margin-top: 0.5rem;
         min-height: 13rem;
-        .panel-heading{
+
+        .panel-heading {
           border-bottom: 1px solid #ccc;
           height: 4rem;
           padding-left: 0.3rem;
           display: flex;
-          .left-menu{
+
+          .left-menu {
             display: flex;
             flex-direction: row;
           }
-          .right-menu{
+
+          .right-menu {
             margin-left: auto;
-            .item{
+
+            .item {
               margin-right: 1rem;
             }
           }
-          .item{
+
+          .item {
             height: 100%;
-            margin-right: 3.5rem;
+            margin-right: 1rem;
+            padding-top: 1rem;
+            padding-left: 0.5rem;
             color: #555;
-            .order-title{
+            min-width: 105px;
+            font-size: 12px;
+
+            .order-title {
               text-transform: uppercase;
+              font-size: 10px;
+              font-weight: 600;
             }
-            button.btn-link{
-              color: #4285f4!important;
+
+            button.btn-link {
+              color: #4285f4 !important;
               text-transform: none;
               padding: 0;
+              margin-top: 0px;
+            }
+          }
+
+          .stepper-item {
+            padding: 1px 0 0 0;
+            cursor: default;
+
+            .bs-stepper {
+              .bs-stepper-header {
+                .step {
+                  .step-trigger {
+                    padding: 0;
+                    cursor: default;
+
+                    .bs-stepper-circle {
+                      height: 1.5em;
+                      width: 1.5rem;
+                      line-height: 7px;
+                    }
+
+                    .bs-stepper-label {
+                      font-size: 10px;
+                      font-weight: 500;
+                    }
+
+                    &:hover {
+                      background-color: #fff;
+                    }
+                  }
+                }
+
+                .step.completed {
+                  .bs-stepper-circle {
+                    background-color: #2bbbad;
+                  }
+                }
+              }
             }
           }
         }
-        .panel-body{
+
+        .panel-body {
           padding-left: 0.3rem;
           display: flex;
-          .left-content{
+
+          .left-content {
             display: flex;
             flex-direction: row;
           }
-          .right-content{
+
+          .right-content {
             margin-left: auto;
           }
-          .item{
+
+          .item {
             padding: 0.5rem;
-            .order-img{
+            font-size: 12px;
+
+            .order-img {
               height: 7rem;
             }
-            button.btn-link{
-              color: #4285f4!important;
+
+            button.btn-link {
+              color: #4285f4 !important;
               text-transform: none;
               padding: 0;
+              margin-left: 0;
             }
           }
         }
