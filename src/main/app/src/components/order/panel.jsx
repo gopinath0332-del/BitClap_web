@@ -19,10 +19,10 @@ class Panel extends Component {
               <span>&#8377;</span>{this.props.total}
             </div>
           </div> */}
-          {/* <div className="item">
+          <div className="item">
             <div className="order-title">Order by</div>
             <div>{this.props.clientName}</div>
-          </div> */}
+          </div>
           <div className="item">
             <div className="order-title">Order # {this.props.orderId}</div>
             <button className="btn btn-link">Order Details</button>
@@ -34,7 +34,7 @@ class Panel extends Component {
               <div className="bs-stepper-header">
                 <div className="step completed">
                   <div className="step-trigger" >
-                    <span className="bs-stepper-circle">1</span>
+                    <span className="bs-stepper-circle"><i className="la la-info"/></span>
                     <span className="bs-stepper-label">Placed</span>
                   </div>
                 </div>
@@ -45,7 +45,7 @@ class Panel extends Component {
                     "completed": (this.props.status == "completed" || this.props.status == "processing")
                   })}>
                   <div className="step-trigger" >
-                    <span className="bs-stepper-circle">2</span>
+                    <span className="bs-stepper-circle"><i className="la la-rocket"/></span>
                     <span className="bs-stepper-label">Accepted</span>
                   </div>
                 </div>
@@ -56,7 +56,7 @@ class Panel extends Component {
                     "completed": this.props.status == "completed"
                   })}>
                   <div className="step-trigger">
-                    <span className="bs-stepper-circle">3</span>
+                    <span className="bs-stepper-circle"><i className="la la-hourglass-2"/></span>
                     <span className="bs-stepper-label">Processing</span>
                   </div>
                 </div>
@@ -64,7 +64,7 @@ class Panel extends Component {
                 <div className={classnames("step",
                   { "completed": this.props.status == "completed" })}>
                   <div className="step-trigger">
-                    <span className="bs-stepper-circle">4</span>
+                    <span className="bs-stepper-circle"><i className="la la-check"/></span>
                     <span className="bs-stepper-label">Completed</span>
                   </div>
                 </div>
@@ -81,15 +81,19 @@ class Panel extends Component {
           <div className="item">
             <div>{this.props.description}</div>
             <button className="btn-link btn">Final Quote</button>
-            <div>Supervisor Name: {this.props.supervisor}</div>
+            <div><span className="label">Supervisor Name: </span>
+              <span className="label-data">{this.props.supervisor}</span>
+            </div>
           </div>
         </div>
         <div className="right-content">
           <div className="item">
-            Confirmed Date: {this.props.confirmDate}
+            <span className="label"> Confirmed Date: </span>
+            <span className="label-data">{this.props.confirmDate}</span>
           </div>
           <div className="item">
-            Start Date: {this.props.startDate}
+            <span className="label"> Start Date: </span>
+            <span className="label-data"> {this.props.startDate}</span>
           </div>
 
           {

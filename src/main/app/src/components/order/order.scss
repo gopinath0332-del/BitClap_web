@@ -85,7 +85,7 @@
           }
 
           .stepper-item {
-            padding: 1px 0 0 0;
+            padding: 4px 0 0 0;
             cursor: default;
 
             .bs-stepper {
@@ -96,9 +96,13 @@
                     cursor: default;
 
                     .bs-stepper-circle {
-                      height: 1.5em;
-                      width: 1.5rem;
+                      height: 2em;
+                      width: 2rem;
                       line-height: 7px;
+                      padding-top: 6px;
+                      i{
+                        font-size: 20px;
+                      }
                     }
 
                     .bs-stepper-label {
@@ -148,6 +152,15 @@
               text-transform: none;
               padding: 0;
               margin-left: 0;
+            }
+
+            .label {
+              font-size: 11px;
+            }
+
+            .label-data {
+              font-size: 12px;
+              font-weight: 600;
             }
           }
         }
