@@ -31,9 +31,64 @@
       display: flex;
       outline: 1px solid red;
     }
-    .order-content{
+    .order-list{
       .css-0{
         text-align: center;
+      }
+      .panel{
+        margin-top: 0.5rem;
+        min-height: 13rem;
+        .panel-heading{
+          border-bottom: 1px solid #ccc;
+          height: 4rem;
+          padding-left: 0.3rem;
+          display: flex;
+          .left-menu{
+            display: flex;
+            flex-direction: row;
+          }
+          .right-menu{
+            margin-left: auto;
+            .item{
+              margin-right: 1rem;
+            }
+          }
+          .item{
+            height: 100%;
+            margin-right: 3.5rem;
+            color: #555;
+            .order-title{
+              text-transform: uppercase;
+            }
+            button.btn-link{
+              color: #4285f4!important;
+              text-transform: none;
+              padding: 0;
+            }
+          }
+        }
+        .panel-body{
+          padding-left: 0.3rem;
+          display: flex;
+          .left-content{
+            display: flex;
+            flex-direction: row;
+          }
+          .right-content{
+            margin-left: auto;
+          }
+          .item{
+            padding: 0.5rem;
+            .order-img{
+              height: 7rem;
+            }
+            button.btn-link{
+              color: #4285f4!important;
+              text-transform: none;
+              padding: 0;
+            }
+          }
+        }
       }
     }
   }

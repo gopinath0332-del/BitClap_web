@@ -3,8 +3,12 @@ import classNames from 'classnames';
 import { autobind } from "core-decorators";
 import { ScaleLoader } from "react-spinners";
 
+import * as data from "../../app/data.js";
+import Panel from "./panel";
+
 
 import "./order.scss";
+
 
 import * as services from "../../app/services";
 const CONSTANTS = {
@@ -19,15 +23,17 @@ class Order extends Component {
     super(args);
     this.state = {
       selectedMenu: CONSTANTS.new,
-      loader: true
+      loader: true,
+      orders: data.orders
     };
   }
-  componentDidMount(){
-    services.getOrders().then(({data})=>{
+  componentDidMount() {
+    services.getOrders().then(({ data }) => {
       this.setState({
-        loader: false
+        loader: false,
+        orders: data
       });
-    }).catch(e=>{
+    }).catch(e => {
       this.setState({
         loader: false
       });
@@ -63,13 +69,20 @@ class Order extends Component {
                 </button>
             </div>
           </div>
-          <div className="col col-md-9 order-content">
-            <ScaleLoader
-              sizeUnit={"px"}
-              size={150}
-              color={'#2bbbad'}
-              loading={this.state.loader}
-            />
+          <div className="col col-md-9 order-list">
+            {
+              this.state.loader &&
+              <ScaleLoader
+                sizeUnit={"px"}
+                size={150}
+                color={'#2bbbad'}
+                loading={this.state.loader}
+              />
+            }
+            {
+              this.state.orders.map(item=>(<Panel {...item}/>))
+            }
+
           </div>
         </div>
       </div >
