@@ -153,5 +153,26 @@ export const orderDetail ={
   supervisor: "Ragu - 00000",
   jobDesc: "Lorem ipsum job description",
   eta: "22 March 2019",
-  remarks: "Customer remarks about order"
+  remarks: "Customer remarks about order",
+  address: "Lorem ipsum",
+  details: [{
+    label: "Placed on 2 January 2019",
+    status: "completed"
+  },{
+    label: "Accepted on 3 January 2019",
+    status: "completed"
+  },
+  {
+    label: "Request expert visit",
+    status: "in-progress"
+  },{
+    label: "Review & confirm Booking",
+    status: null
+  },{
+    label: "Review & confirm Booking",
+    status: null
+  },{
+    label: "Order completed",
+    status: null
+  }]
 };

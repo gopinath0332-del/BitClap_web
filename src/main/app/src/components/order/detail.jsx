@@ -37,7 +37,7 @@ class OrderDetail extends Component {
                 color={'#2bbbad'}
                 loading={this.state.loader}
               /> :
-              <Fragment>
+              <div className="col col-md-12">
                 <div className="col col-md-7">
                   <div className="row col col-md-12">
                     <label className="col col-md-6">Booking ID:</label>
@@ -64,16 +64,20 @@ class OrderDetail extends Component {
                     <div>{this.state.detail.supervisor}</div>
                   </div>
                   <div className="row col col-md-12">
-                    <label className="col col-md-6">Expected Date Completion:</label>
-                    <div>{this.state.detail.confirmDate}</div>
-                  </div>
-                  <div className="row col col-md-12">
                     <label className="col col-md-6">Confirmed Date:</label>
                     <div>{this.state.detail.confirmDate}</div>
                   </div>
                   <div className="row col col-md-12">
+                    <label className="col col-md-6">Expected Date Completion:</label>
+                    <div>{this.state.detail.eta}</div>
+                  </div>
+                  <div className="row col col-md-12">
                     <label className="col col-md-6">Job Description:</label>
                     <div>{this.state.detail.jobDesc}</div>
+                  </div>
+                  <div className="row col col-md-12">
+                    <label className="col col-md-6">Address:</label>
+                    <div>{this.state.detail.address}</div>
                   </div>
                   <div className="row col col-md-12">
                     <label className="col col-md-6">Customer Remarks:</label>
@@ -81,7 +85,7 @@ class OrderDetail extends Component {
                   </div>
                 </div>
                 <div className="col col-md-5"></div>
-              </Fragment>
+              </div>
           }
         </div>
       </div>

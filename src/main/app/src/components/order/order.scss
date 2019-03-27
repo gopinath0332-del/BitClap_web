@@ -195,7 +195,7 @@
 
 .order-detail {
   position: relative;
-  display: flex;
+  // display: flex;
   flex-direction: row;
   flex-wrap: wrap;
   flex: 1 1 100%;
@@ -213,6 +213,8 @@
     min-height: 10vh;
     display: flex;
     padding: 1rem;
+    position: relative;
+    left: 12vw;
 
     .detail-title {
       border-bottom: 2px solid #eee;
