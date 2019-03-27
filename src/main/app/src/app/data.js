@@ -145,7 +145,7 @@ export const orders = [{
 }];
 
 export const orderDetail ={
-  id: 0,
+  id: "404-456-23",
   placedOn: "2 January 2019",
   status: "completed",
   confirmDate: "20 March 2019",

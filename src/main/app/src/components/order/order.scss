@@ -97,50 +97,6 @@
           .stepper-item {
             padding: 4px 0 0 0;
             cursor: default;
-
-            .bs-stepper {
-              .bs-stepper-header {
-                .step {
-                  .step-trigger {
-                    padding: 0;
-                    cursor: default;
-
-                    .bs-stepper-circle {
-                      height: 2em;
-                      width: 2rem;
-                      line-height: 7px;
-                      padding-top: 6px;
-
-                      i {
-                        font-size: 20px;
-                      }
-                    }
-
-                    .bs-stepper-label {
-                      font-size: 11px;
-                      font-weight: 500;
-                    }
-
-                    &:hover {
-                      background-color: #fff;
-                    }
-                  }
-                }
-
-                .line {
-                  flex: 1 0 45px;
-                  position: relative;
-                  bottom: 0.5rem;
-                  background-color: #d2d2d2;
-                }
-
-                .step.completed {
-                  .bs-stepper-circle {
-                    background-color: #2bbbad;
-                  }
-                }
-              }
-            }
           }
         }
 
@@ -216,25 +172,109 @@
     position: relative;
     left: 12vw;
 
-    .detail-title {
+    .order-title{
+      display: flex;
       border-bottom: 2px solid #eee;
+      i{
+        margin-right: 1rem;
+        font-size: 1.8rem;
+        cursor: pointer;
+      }
+    }
+
+    .detail-title {
       width: 100%;
       padding-bottom: 0.5rem;
     }
 
-    .row {
-      margin: 0.5rem 0;
-      label {
-        text-align: right;
-        font-size: 13px;
-      }
-      div{
-        font-size: 13px;
-        font-weight: 600;
+    .booking-detail {
+      display: flex;
+
+      .row {
+        margin: 0.5rem 0;
+
+        label {
+          text-align: right;
+          font-size: 13px;
+        }
+
+        div {
+          font-size: 13px;
+          font-weight: 600;
+        }
       }
     }
+
     .css-0 {
       text-align: center;
+    }
+  }
+
+  .bs-stepper-circle {
+    line-height: 1.2rem !important;
+    color: #6c757d;
+    background-color: #fff;
+    border-radius: 1em;
+    border: 1px solid #6c757d;
+  }
+
+  .step.completed {
+    .bs-stepper-circle {
+      background-color: #2bbbad;
+      color: #fff;
+      border-width: 0;
+    }
+  }
+  .step.active {
+    .bs-stepper-circle {
+      background-color: #007bff;
+      color: #fff;
+      border-width: 0;
+    }
+  }
+}
+
+
+.bs-stepper {
+  .bs-stepper-header {
+    .step {
+      .step-trigger {
+        padding: 0;
+        cursor: default;
+
+        .bs-stepper-circle {
+          height: 2em;
+          width: 2rem;
+          line-height: 7px;
+          padding-top: 6px;
+
+          i {
+            font-size: 20px;
+          }
+        }
+
+        .bs-stepper-label {
+          font-size: 11px;
+          font-weight: 500;
+        }
+
+        &:hover {
+          background-color: #fff;
+        }
+      }
+    }
+
+    .line {
+      flex: 1 0 45px;
+      position: relative;
+      bottom: 0.5rem;
+      background-color: #d2d2d2;
+    }
+
+    .step.completed {
+      .bs-stepper-circle {
+        background-color: #2bbbad;
+      }
     }
   }
 }

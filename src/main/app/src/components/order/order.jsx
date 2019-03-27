@@ -61,12 +61,16 @@ class Order extends Component {
     this.props.history.push("/order?id="+selectedOrderId);
   }
 
+  onBack(){
+    this.props.history.push("/orders");
+  }
+
   render() {
     return (
       <Fragment>
         {
           this.state.selectedOrderId != null ?
-            <OrderDetail orderId={this.state.selectedOrderId} />
+            <OrderDetail orderId={this.state.selectedOrderId} onBack={this.onBack}/>
             :
             <div className="order-component col col-md-12">
               <h4>Your Orders</h4>

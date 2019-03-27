@@ -1,5 +1,6 @@
 import React, { Component, Fragment } from "react";
 import { ScaleLoader } from "react-spinners";
+import classnames from 'classnames';
 
 
 import * as services from "../../app/services";
@@ -21,14 +22,17 @@ class OrderDetail extends Component {
       });
     }).catch(e => {
       console.error("Error in fetching order details ", e);
-      this.setState({loader: false});
+      this.setState({ loader: false });
     });
   }
   render() {
     return (
       <div className="order-detail">
         <div className="order-content card">
-          <h4 className="detail-title">Booking Detail</h4>
+          <div className="order-title">
+            <i className="la la-long-arrow-left" onClick={this.props.onBack}/>
+            <h4 className="detail-title">Booking Detail</h4>
+          </div>
           {
             this.state.loader ?
               <ScaleLoader
@@ -37,7 +41,7 @@ class OrderDetail extends Component {
                 color={'#2bbbad'}
                 loading={this.state.loader}
               /> :
-              <div className="col col-md-12">
+              <div className="col col-md-12 booking-detail">
                 <div className="col col-md-7">
                   <div className="row col col-md-12">
                     <label className="col col-md-6">Booking ID:</label>
@@ -84,7 +88,31 @@ class OrderDetail extends Component {
                     <div>{this.state.detail.remarks}</div>
                   </div>
                 </div>
-                <div className="col col-md-5"></div>
+                <div className="col col-md-5">
+                  <div className="bs-stepper vertical">
+                    <div className="bs-stepper-header">
+                      {
+                        this.state.detail.details.map((item, index) => (
+                          <Fragment key={index}>
+                            <div key={index} className={classnames("step", {
+                              "completed": (index === 0 || item.status === "completed"),
+                              "active": (item.status && item.status != "completed")
+                            })}>
+                              <div className="step-trigger">
+                                <span className="bs-stepper-circle">{(index + 1)}</span>
+                                <span className="bs-stepper-label">{item.label}</span>
+                              </div>
+                            </div>
+                            {
+                              (index + 1) != this.state.detail.details.length &&
+                              <div className="line" />
+                            }
+                          </Fragment>
+                        ))
+                      }
+                    </div>
+                  </div>
+                </div>
               </div>
           }
         </div>
