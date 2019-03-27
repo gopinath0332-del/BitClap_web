@@ -143,3 +143,15 @@ export const orders = [{
   deliveryAddres: "Lorem ipsum ",
   isCancellable: true
 }];
+
+export const orderDetail ={
+  id: 0,
+  placedOn: "2 January 2019",
+  status: "completed",
+  confirmDate: "20 March 2019",
+  startDate: "21 March 2019",
+  supervisor: "Ragu - 00000",
+  jobDesc: "Lorem ipsum job description",
+  eta: "22 March 2019",
+  remarks: "Customer remarks about order"
+};

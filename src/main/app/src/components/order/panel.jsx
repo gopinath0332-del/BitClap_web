@@ -17,17 +17,17 @@ class Panel extends Component {
         <div className="left-menu">
           <div className="item">
             <div className="order-title">Placed Date</div>
-            <div>{this.props.placedOn}</div>
+            <div className="order-label">{this.props.placedOn}</div>
           </div>
           <div className="item">
             <div className="order-title">Total</div>
-            <div>
+            <div className="order-label">
               <span>&#8377;</span>{this.props.total}
             </div>
           </div>
           <div className="item">
             <div className="order-title">Order by</div>
-            <div>{this.props.clientName}</div>
+            <div className="order-label">{this.props.clientName}</div>
           </div>
           <div className="item">
             <div className="order-title">Order # {this.props.orderId}</div>

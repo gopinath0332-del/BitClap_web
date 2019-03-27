@@ -41,7 +41,8 @@
       }
 
       .panel {
-        margin-top: 0.5rem;
+        margin-top: 0.2rem;
+        margin-bottom: 0.5rem;
         min-height: 13rem;
 
         &:first-child {
@@ -79,6 +80,9 @@
             .order-title {
               text-transform: uppercase;
               font-size: 10px;
+            }
+
+            .order-label {
               font-weight: 600;
             }
 
@@ -183,6 +187,48 @@
             }
           }
         }
+      }
+    }
+  }
+}
+
+
+.order-detail {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  flex: 1 1 100%;
+  width: 100%;
+  min-height: 60vh;
+  justify-content: center;
+  padding: 1rem 0;
+
+  .order-content {
+    flex: 1 1 100%;
+    box-sizing: border-box;
+    max-width: 75%;
+    max-height: 100%;
+    flex-wrap: wrap;
+    min-height: 10vh;
+    display: flex;
+    padding: 1rem;
+
+    .detail-title {
+      border-bottom: 2px solid #eee;
+      width: 100%;
+      padding-bottom: 0.5rem;
+    }
+
+    .row {
+      margin: 0.5rem 0;
+      label {
+        text-align: right;
+        font-size: 13px;
+      }
+      div{
+        font-size: 13px;
+        font-weight: 600;
       }
     }
   }

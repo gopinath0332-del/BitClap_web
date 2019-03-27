@@ -2,6 +2,7 @@ import React, { Component, Fragment } from "react";
 import classNames from 'classnames';
 import { autobind } from "core-decorators";
 import { ScaleLoader } from "react-spinners";
+import { withRouter } from "react-router-dom";
 import queryString from "query-string";
 
 import * as data from "../../app/data.js";
@@ -45,14 +46,19 @@ class Order extends Component {
     });
   }
 
+  UNSAFE_componentWillReceiveProps(nextProps){
+    const query = queryString.parse(nextProps.location.search);
+    this.setState({
+      selectedOrderId: Object.keys(query).length ? parseInt(query.id, 10) : null
+    });
+  }
+
   onMenuChange(selectedMenu) {
     this.setState({ selectedMenu });
   }
 
   onOrderDetail(selectedOrderId) {
-    this.setState({
-      selectedOrderId
-    });
+    this.props.history.push("/order?id="+selectedOrderId);
   }
 
   render() {
@@ -109,4 +115,4 @@ class Order extends Component {
   }
 }
 
-export default Order;
+export default withRouter(Order);
