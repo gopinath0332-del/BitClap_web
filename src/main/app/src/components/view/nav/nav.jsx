@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import React, { Component, Fragment } from "react";
 import { withRouter } from "react-router-dom";
 import { connect } from "react-redux";
 import { autobind } from 'core-decorators';
@@ -62,9 +62,15 @@ class Navigation extends Component {
               <li className="nav-item">
                 <a className="nav-link" onClick={this.onHome}>Home</a>
               </li>
-              <li className="nav-item">
-                <a className="nav-link" onClick={this.redirectServices}>Services</a>
-              </li>
+              {
+                this.props.username &&
+                <Fragment>
+                  <li className="nav-item">
+                    <a className="nav-link" onClick={this.redirectOrder}>Orders</a>
+                  </li>
+                </Fragment>
+              }
+
               {
                 this.props.username ?
                   <li className="nav-item dropdown">
@@ -73,7 +79,6 @@ class Navigation extends Component {
                       {this.props.username}
                     </a>
                     <div className="dropdown-menu dropdown-menu-right" aria-labelledby="navBarUsernameOptions">
-                      <a className="dropdown-item" onClick={this.redirectOrder}>Orders</a>
                       <a className="dropdown-item" onClick={this.logout}>Log Out</a>
                     </div>
 

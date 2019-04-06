@@ -66,7 +66,7 @@ class Service extends Component {
       email: "",
       phone: "",
       timeError: false,
-      selectedTab: "reviews"
+      selectedTab: "projects"
     };
   }
   UNSAFE_componentWillMount() {
@@ -167,7 +167,8 @@ class Service extends Component {
     this.setState({ selectedTab });
     const selector = `#${selectedTab}-pane`;
     $('html,body').animate({
-      scrollTop: ($(selector).offset().top - 105)},
+      scrollTop: ($(selector).offset().top - 105)
+    },
       'slow');
   }
 
@@ -338,10 +339,6 @@ class Service extends Component {
                 <div className="row-layout">
                   <div className="tabs">
                     <nav className="nav nav-tabs card">
-                      <a onClick={this.onTabSelect.bind(this, "reviews")}
-                        className={classNames("nav-item nav-link", {
-                          "active": this.state.selectedTab === "reviews"
-                        })}>Reviews</a>
                       <a onClick={this.onTabSelect.bind(this, "projects")}
                         className={classNames("nav-item nav-link", {
                           "active": this.state.selectedTab === "projects"
@@ -350,11 +347,12 @@ class Service extends Component {
                         className={classNames("nav-item nav-link", {
                           "active": this.state.selectedTab === "faq"
                         })}>FAQ</a>
+                      <a onClick={this.onTabSelect.bind(this, "reviews")}
+                        className={classNames("nav-item nav-link", {
+                          "active": this.state.selectedTab === "reviews"
+                        })}>Reviews</a>
                     </nav>
                     <div className="tab-content">
-                      <div className="tab-pane active show card" id="reviews-pane">
-                        <Review />
-                      </div>
                       <div className="tab-gap" />
                       <div className="tab-pane active show card" id="projects-pane">
                         <Projects />
@@ -362,6 +360,10 @@ class Service extends Component {
                       <div className="tab-gap" />
                       <div className="tab-pane active show card" id="faq-pane">
                         <FAQ />
+                      </div>
+                      <div className="tab-gap" />
+                      <div className="tab-pane active show card" id="reviews-pane">
+                        <Review />
                       </div>
                     </div>
                   </div>
