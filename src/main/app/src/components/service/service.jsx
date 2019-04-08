@@ -66,6 +66,7 @@ class Service extends Component {
       email: "",
       phone: "",
       timeError: false,
+      showDesc: false,
       selectedTab: "projects"
     };
   }
@@ -172,6 +173,12 @@ class Service extends Component {
       'slow');
   }
 
+  showDesc(){
+    this.setState({
+      showDesc: !this.state.showDesc
+    });
+  }
+
   render() {
     const dateStr = (this.state.selectedDate || this.defaultDate).format("DD-MM-YYYY");
     return (
@@ -194,7 +201,15 @@ class Service extends Component {
                     <div className="card service-desc">
                       <div className="card-body">
                         <h5 className="card-title"> How it works? / Description</h5>
-                        <p className="card-text">{this.props.service.desc}</p>
+                        <p className="card-text">
+                          {`${this.props.service.desc}`.substring(0, 200)}
+                          {
+                            !this.state.showDesc && <a onClick={this.showDesc}>more...</a>
+                          }
+                          {
+                            this.state.showDesc && <Fragment>{`${this.props.service.desc}`.substring(201)} <a onClick={this.showDesc}>less</a> </Fragment>
+                          }
+                          </p>
                       </div>
                     </div>
                     {/* <div className="serice-info">
