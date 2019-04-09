@@ -4,6 +4,7 @@ import queryString from 'query-string';
 import { connect } from "react-redux";
 import { autobind } from 'core-decorators';
 import classNames from 'classnames';
+import Stepper from 'bs-stepper'
 import Select from "react-select";
 import moment from "moment";
 import { Popover, Overlay, Form, Tabs, Tab } from "react-bootstrap";
@@ -74,6 +75,13 @@ class Service extends Component {
     if (Object.keys(this.pageParams).length) {
       this.props.dispatch(actions.fetchServiceById(this.pageParams.id));
     }
+  }
+
+  componentDidMount(){
+    this.stepper = new Stepper(document.querySelector('#stepper1'), {
+      linear: false,
+      animation: true
+    });
   }
 
   bookOrder() {
@@ -173,7 +181,7 @@ class Service extends Component {
       'slow');
   }
 
-  showDesc(){
+  showDesc() {
     this.setState({
       showDesc: !this.state.showDesc
     });
@@ -209,7 +217,7 @@ class Service extends Component {
                           {
                             this.state.showDesc && <Fragment>{`${this.props.service.desc}`.substring(201)} <a onClick={this.showDesc}>less</a> </Fragment>
                           }
-                          </p>
+                        </p>
                       </div>
                     </div>
                     {/* <div className="serice-info">
@@ -236,6 +244,54 @@ class Service extends Component {
                   </div>
                   <div className="booking-layout">
                     <div className="card booking-info">
+                      <h4>Book Appointment</h4>
+                      <div id="stepper1" class="bs-stepper">
+                        <div class="bs-stepper-header">
+                          <div class="step" data-target="#test-l-1">
+                            <button class="step-trigger">
+                              <span class="bs-stepper-circle">1</span>
+                              <span class="bs-stepper-label">Email</span>
+                            </button>
+                          </div>
+                          <div class="line"></div>
+                          <div class="step" data-target="#test-l-2">
+                            <button class="step-trigger">
+                              <span class="bs-stepper-circle">2</span>
+                              <span class="bs-stepper-label">Password</span>
+                            </button>
+                          </div>
+                          <div class="line"></div>
+                          <div class="step" data-target="#test-l-3">
+                            <button class="step-trigger">
+                              <span class="bs-stepper-circle">3</span>
+                              <span class="bs-stepper-label">Validate</span>
+                            </button>
+                          </div>
+                        </div>
+                        <div class="bs-stepper-content">
+                          <form onSubmit={this.onSubmit}>
+                            <div id="test-l-1" class="content">
+                              <div class="form-group">
+                                <label for="exampleInputEmail1">Email address</label>
+                                <input type="email" class="form-control" id="exampleInputEmail1" placeholder="Enter email" />
+                              </div>
+                              <button class="btn btn-primary" onClick={() => this.stepper.next()}>Next</button>
+                            </div>
+                            <div id="test-l-2" class="content">
+                              <div class="form-group">
+                                <label for="exampleInputPassword1">Password</label>
+                                <input type="password" class="form-control" id="exampleInputPassword1" placeholder="Password" />
+                              </div>
+                              <button class="btn btn-primary" onClick={() => this.stepper.next()}>Next</button>
+                            </div>
+                            <div id="test-l-3" class="content text-center">
+                              <button type="submit" class="btn btn-primary mt-5">Submit</button>
+                            </div>
+                          </form>
+                        </div>
+                      </div>
+                    </div>
+                    {/* <div className="card booking-info">
                       <div className={classNames("booking-contact", { "hide": this.state.view === "summary" })}>
                         <h4>Book Appointment</h4>
                         <div className="col col-md-12 appointment-details">
@@ -348,7 +404,7 @@ class Service extends Component {
                           <button className="btn btn-success waves-effect waves-light col col-9" onClick={this.bookOrder}>Confirm Booking</button>
                         </div>
                       </div>
-                    </div>
+                    </div> */}
                   </div>
                 </div>
                 <div className="row-layout">
