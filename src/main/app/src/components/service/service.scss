@@ -139,6 +139,15 @@ $tab-pane-padding: 1rem;
                 color: #007bff;
               }
             }
+
+            .step.completed{
+              .step-trigger{
+                opacity: 1;
+              }
+              .bs-stepper-label {
+                color: green;
+              }
+            }
           }
 
           .bs-stepper-content {
@@ -169,10 +178,6 @@ $tab-pane-padding: 1rem;
                     }
                   }
                 }
-
-                // label{
-                //   margin-top: 0.5rem;
-                // }
               }
 
               .button-bar {

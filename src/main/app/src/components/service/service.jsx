@@ -72,7 +72,8 @@ class Service extends Component {
       selectedTab: "projects",
       selectedRequirements: {},
       selectedDropDown: {},
-      workflowErrorMsg: ""
+      workflowErrorMsg: "",
+      step: 0
     };
   }
   UNSAFE_componentWillMount() {
@@ -82,13 +83,19 @@ class Service extends Component {
   }
 
   componentDidMount() {
+    const stepperEl = document.querySelector('#stepper1');
     this.stepper = new Stepper(document.querySelector('#stepper1'), {
-      linear: false,
+      linear: true,
       animation: true
+    });
+    stepperEl.addEventListener('show.bs-stepper', (event) => {
+      this.setState({
+        step: event.detail.indexStep
+      });
     });
   }
 
-  bookOrder() {
+  validateBookInfo() {
     const { fullname, address, email, phone, selectedTime } = this.state;
     let hasError = false;
 
@@ -126,9 +133,8 @@ class Service extends Component {
     if (hasError) {
       return true;
     }
-    this.setState({
-      view: "summary"
-    });
+
+    this.stepper.next();
   }
 
   changeReq() {
@@ -290,7 +296,7 @@ class Service extends Component {
                       <h4>Book Appointment</h4>
                       <div id="stepper1" className="bs-stepper">
                         <div className="bs-stepper-header">
-                          <div className="step" data-target="#booking-detail">
+                          <div className={classNames("step", { "completed": this.state.step > 0 })} data-target="#booking-detail">
                             <button className="step-trigger">
                               <span className="bs-stepper-circle">
                                 <i className="la la-cart-plus" />
@@ -299,7 +305,7 @@ class Service extends Component {
                             </button>
                           </div>
                           <div className="line" />
-                          <div className="step" data-target="#info-detail">
+                          <div className={classNames("step", { "completed": this.state.step > 2 })} data-target="#info-detail">
                             <button className="step-trigger">
                               <span className="bs-stepper-circle">
                                 <i className="la la-thumb-tack" />
@@ -308,7 +314,7 @@ class Service extends Component {
                             </button>
                           </div>
                           <div className="line" />
-                          <div className="step" data-target="#summary-detail">
+                          <div className={classNames("step", { "completed": this.state.step > 3})} data-target="#summary-detail">
                             <button className="step-trigger">
                               <span className="bs-stepper-circle">
                                 <i className="la la-book" />
@@ -352,19 +358,114 @@ class Service extends Component {
                                   this.state.workflowErrorMsg.length > 0 &&
                                   <span className="text-danger">{this.state.workflowErrorMsg}</span>
                                 }
-                                <button className="btn btn-primary" onClick={this.validateReq}>{`Next >`}</button>
+                                <button className="btn btn-primary" onClick={this.validateReq}>{`Next`}</button>
                               </div>
                             </div>
                           </div>
                           <div id="info-detail" className="content">
-                            <div className="form-group">
-                              <label>Password</label>
-                              <input type="password" className="form-control" id="exampleInputPassword1" placeholder="Password" />
+                            <div className="booking-info">
+                              <div className={classNames("booking-contact")}>
+                                <div className="col col-md-12 appointment-details">
+                                  <div className="col col-md-4 date-holder" ref={c => this.dateHolder = c}>
+                                    <label>Date: </label>
+                                    {dateStr} <i className="la la-calendar" onClick={this.toggleCalendar} />
+                                    <Overlay
+                                      show={this.state.show}
+                                      target={this.dateHolder}
+                                      placement="center"
+                                      rootClose
+                                      onHide={this.toggleCalendar}
+                                      container={this}>
+                                      <Popover>
+                                        <InputMoment moment={this.state.selectedDate || this.defaultDate}
+                                          showTime={false}
+                                          onChange={this.handleDateChange} />
+                                      </Popover>
+                                    </Overlay>
+                                  </div>
+                                  <div className="col col-md-7">
+                                    <Select options={this.timingOptions}
+                                      isSearchable={false}
+                                      className={classNames({ "red-outline": this.state.timeError })}
+                                      placeholder={"Timing.."}
+                                      onChange={this.onTimeChange}
+                                    />
+                                  </div>
+                                </div>
+                                <div className="contact-info">
+                                  <h5 className="">Contact Details</h5>
+                                  <div className="md-form">
+                                    <input type="text" className="form-control"
+                                      onChange={this.onChangeForm}
+                                      id="fullname"
+                                      ref={c => this.fullname = c} />
+                                    <label>Fullname</label>
+                                  </div>
+                                  <div className="md-form">
+                                    <input className="form-control" type="text"
+                                      onChange={this.onChangeForm}
+                                      id="address"
+                                      ref={c => this.address = c} />
+                                    <label>Address</label>
+                                  </div>
+                                  <div className="md-form">
+                                    <input className="form-control" type="text"
+                                      onChange={this.onChangeForm}
+                                      id="phone"
+                                      ref={c => this.phone = c} />
+                                    <label>Phone</label>
+                                  </div>
+                                  <div className="md-form">
+                                    <input className="form-control" type="email"
+                                      onChange={this.onChangeForm}
+                                      id="email"
+                                      ref={c => this.email = c} />
+                                    <label>Email</label>
+                                  </div>
+                                </div>
+                                {/* <div className="radio-btns text-center">
+                                  <Form.Check inline
+                                    checked={this.state.selectedType === Type.enquiry}
+                                    label="Enquiry"
+                                    type="radio"
+                                    value="Enquiry"
+                                    id="enquiry-radio"
+                                    onChange={this.handleTypeChange}
+                                  />
+                                  <Form.Check inline
+                                    label="Order"
+                                    type="radio"
+                                    value="Order"
+                                    id="order-radio"
+                                    checked={this.state.selectedType === Type.order}
+                                    onChange={this.handleTypeChange}
+                                  />
+                                </div>
+                                <div className="button-bar text-center">
+                                  <button className="btn btn-blue waves-effect waves-light col col-9" onClick={this.bookOrder}>{
+                                    this.state.selectedType === Type.enquiry ? "Enquire Order" : "Book Order"
+                                  }</button>
+                                </div> */}
+                              </div>
                             </div>
-                            <button className="btn btn-primary" onClick={() => this.stepper.previous()}>Next</button>
+                            <div className="col col-md-12 button-bar">
+                              {
+                                this.state.workflowErrorMsg.length > 0 &&
+                                <span className="text-danger">{this.state.workflowErrorMsg}</span>
+                              }
+                              <button className="btn btn-link" onClick={() => this.stepper.previous()}>{`Previous`}</button>
+                              <button className="btn btn-primary" onClick={this.validateBookInfo}>{`Next`}</button>
+                            </div>
                           </div>
                           <div id="summary-detail" className="content text-center">
-                            <button type="submit" className="btn btn-primary mt-5">Submit</button>
+                            <div className="col col-md-12 button-bar">
+                              {
+                                this.state.workflowErrorMsg.length > 0 &&
+                                <span className="text-danger">{this.state.workflowErrorMsg}</span>
+                              }
+                              <button className="btn btn-link" onClick={() => this.stepper.previous()}>{`Previous`}</button>
+                              <button className="btn btn-success">{`Next`}</button>
+                            </div>
                           </div>
                         </div>
                       </div>
