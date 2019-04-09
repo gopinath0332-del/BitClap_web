@@ -4,7 +4,7 @@ import queryString from 'query-string';
 import { connect } from "react-redux";
 import { autobind } from 'core-decorators';
 import classNames from 'classnames';
-import Stepper from 'bs-stepper'
+import Stepper from 'bs-stepper';
 import Select from "react-select";
 import moment from "moment";
 import { Popover, Overlay, Form, Tabs, Tab } from "react-bootstrap";
@@ -17,6 +17,7 @@ import InputMoment from '../datePicker/input-moment';
 import FAQ from "./faq";
 import Projects from "./projects";
 import Review from "./review";
+import DropDown from '../view/dropdown/Dropdown';
 
 const Type = {
   "order": "Order",
@@ -68,7 +69,9 @@ class Service extends Component {
       phone: "",
       timeError: false,
       showDesc: false,
-      selectedTab: "projects"
+      selectedTab: "projects",
+      selectedRequirements: {},
+      selectedDropDown: {}
     };
   }
   UNSAFE_componentWillMount() {
@@ -77,7 +80,7 @@ class Service extends Component {
     }
   }
 
-  componentDidMount(){
+  componentDidMount() {
     this.stepper = new Stepper(document.querySelector('#stepper1'), {
       linear: false,
       animation: true
@@ -187,6 +190,28 @@ class Service extends Component {
     });
   }
 
+  handleReqChange({ target }) {
+    let { selectedRequirements } = this.state;
+    const value = target.value;
+    if (target.checked) {
+      selectedRequirements[value] = "";
+    } else {
+      delete selectedRequirements[target.value];
+    }
+    this.setState({ selectedRequirements });
+  }
+
+  handleReqOptions(selectedValue) {
+    let { selectedDropDown = {}, selectedRequirements } = this.state;
+    let [label, value] = selectedValue.value.split("-");
+    selectedRequirements[label] = value;
+    selectedDropDown[selectedValue.value] = selectedValue;
+    this.setState({
+      selectedDropDown,
+      selectedRequirements
+    });
+  }
+
   render() {
     const dateStr = (this.state.selectedDate || this.defaultDate).format("DD-MM-YYYY");
     return (
@@ -245,49 +270,94 @@ class Service extends Component {
                   <div className="booking-layout">
                     <div className="card booking-info">
                       <h4>Book Appointment</h4>
-                      <div id="stepper1" class="bs-stepper">
-                        <div class="bs-stepper-header">
-                          <div class="step" data-target="#test-l-1">
-                            <button class="step-trigger">
-                              <span class="bs-stepper-circle">1</span>
-                              <span class="bs-stepper-label">Email</span>
+                      <div id="stepper1" className="bs-stepper">
+                        <div className="bs-stepper-header">
+                          <div className="step" data-target="#booking-detail">
+                            <button className="step-trigger">
+                              <span className="bs-stepper-circle">
+                                <i className="la la-cart-plus" />
+                              </span>
+                              <span className="bs-stepper-label">Requirement</span>
                             </button>
                           </div>
-                          <div class="line"></div>
-                          <div class="step" data-target="#test-l-2">
-                            <button class="step-trigger">
-                              <span class="bs-stepper-circle">2</span>
-                              <span class="bs-stepper-label">Password</span>
+                          <div className="line" />
+                          <div className="step" data-target="#info-detail">
+                            <button className="step-trigger">
+                              <span className="bs-stepper-circle">
+                                <i className="la la-thumb-tack" />
+                              </span>
+                              <span className="bs-stepper-label">Contact</span>
                             </button>
                           </div>
-                          <div class="line"></div>
-                          <div class="step" data-target="#test-l-3">
-                            <button class="step-trigger">
-                              <span class="bs-stepper-circle">3</span>
-                              <span class="bs-stepper-label">Validate</span>
+                          <div className="line" />
+                          <div className="step" data-target="#summary-detail">
+                            <button className="step-trigger">
+                              <span className="bs-stepper-circle">
+                                <i className="la la-book" />
+                              </span>
+                              <span className="bs-stepper-label">Summary</span>
                             </button>
                           </div>
                         </div>
-                        <div class="bs-stepper-content">
-                          <form onSubmit={this.onSubmit}>
-                            <div id="test-l-1" class="content">
-                              <div class="form-group">
-                                <label for="exampleInputEmail1">Email address</label>
-                                <input type="email" class="form-control" id="exampleInputEmail1" placeholder="Enter email" />
-                              </div>
-                              <button class="btn btn-primary" onClick={() => this.stepper.next()}>Next</button>
+                        <div className="bs-stepper-content">
+                          <div id="booking-detail" className="content">
+                            <div className="req-content">
+                              {
+                                Object.keys(this.props.service).length > 0 && this.props.service.requirements.map(item => (
+                                  <div key={item.id} className="col col-md-4 item">
+                                    <Form.Check inline
+                                      label={item.label}
+                                      value={item.label}
+                                      onChange={this.handleReqChange}
+                                    />
+                                    {
+                                      (item.options && item.options.length > 0) &&
+                                      <DropDown options={item.options.map(val=>{
+                                        return{
+                                          label: val,
+                                          value: `${item.label}-${val}`
+                                        };
+                                      })}
+                                        isSearchable={false}
+                                        isClearable
+                                        isDisabled={this.state.selectedRequirements[item.label] == undefined}
+                                        className={classNames("req-option")}
+                                        placeholder={item.label}
+                                        onChange={this.handleReqOptions}
+                                    />
+                                    }
+                                  </div>
+                                ))
+                              }
+                              {/* <div className="col col-md-4 item">
+                                <Form.Check inline
+                                  label="Indoor"
+                                  value="indoor"
+                                  onChange={this.handleReqChange}
+                                />
+                                <div className="col col-md-9">
+                                  <DropDown options={this.timingOptions}
+                                    isSearchable={false}
+                                    isClearable
+                                    isDisabled={this.state.selectedRequirements["indoor"]}
+                                    className={classNames("req-option", { "red-outline": this.state.timeError })}
+                                    placeholder={"Timing.."}
+                                    onChange={this.onTimeChange}
+                                  />
+                                </div>
+                              </div> */}
                             </div>
-                            <div id="test-l-2" class="content">
-                              <div class="form-group">
-                                <label for="exampleInputPassword1">Password</label>
-                                <input type="password" class="form-control" id="exampleInputPassword1" placeholder="Password" />
-                              </div>
-                              <button class="btn btn-primary" onClick={() => this.stepper.next()}>Next</button>
+                          </div>
+                          <div id="info-detail" className="content">
+                            <div className="form-group">
+                              <label for="exampleInputPassword1">Password</label>
+                              <input type="password" className="form-control" id="exampleInputPassword1" placeholder="Password" />
                             </div>
-                            <div id="test-l-3" class="content text-center">
-                              <button type="submit" class="btn btn-primary mt-5">Submit</button>
-                            </div>
-                          </form>
+                            <button className="btn btn-primary" onClick={() => this.stepper.previous()}>Next</button>
+                          </div>
+                          <div id="summary-detail" className="content text-center">
+                            <button type="submit" className="btn btn-primary mt-5">Submit</button>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -295,7 +365,7 @@ class Service extends Component {
                       <div className={classNames("booking-contact", { "hide": this.state.view === "summary" })}>
                         <h4>Book Appointment</h4>
                         <div className="col col-md-12 appointment-details">
-                          <div className="col col-md-5 date-holder" ref={c => this.dateHolder = c}>
+                          <div className="col col-md-4 date-holder" ref={c => this.dateHolder = c}>
                             {dateStr} <i className="la la-calendar" onClick={this.toggleCalendar} />
                             <Overlay
                               show={this.state.show}

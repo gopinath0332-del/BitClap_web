@@ -73,7 +73,8 @@ $tab-pane-padding: 1rem;
             font-size: 1.4rem;
             line-height: 32px;
           }
-          a{
+
+          a {
             color: #007bff;
           }
         }
@@ -126,6 +127,56 @@ $tab-pane-padding: 1rem;
 
       .booking-layout {
         width: 100%;
+
+        .bs-stepper {
+          .bs-stepper-header {
+            .line {
+              bottom: 0;
+            }
+
+            .step.active {
+              .bs-stepper-label {
+                color: #007bff;
+              }
+            }
+          }
+
+          .bs-stepper-content {
+            .content {
+              min-height: 10rem;
+              margin-top: 1rem;
+
+              .req-content {
+                display: flex;
+                flex-wrap: wrap;
+
+                .item {
+                  margin-bottom: 2.5rem;
+
+                  .form-check {
+                    margin-bottom: 0.5rem;
+                  }
+                  .col{
+                    padding-left: 0;
+                  }
+
+                  .req-option {
+                    >div {
+                      >div{
+                        background-color: white;
+                      }
+                    }
+                  }
+                }
+
+                // label{
+                //   margin-top: 0.5rem;
+                // }
+              }
+            }
+          }
+        }
+
         // margin-left: 10px;
 
         .booking-info {

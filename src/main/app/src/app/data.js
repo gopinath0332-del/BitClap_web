@@ -70,7 +70,23 @@ export const service = {
   sdesc: "Carpenting Short description",
   desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Volutpat lacus laoreet non curabitur gravida arcu ac tortor. Etiam sit amet nisl purus in mollis nunc sed. Eget felis eget nunc lobortis mattis aliquam. Id faucibus nisl tincidunt eget nullam non nisi est sit. Condimentum id venenatis a condimentum vitae sapien. Faucibus purus in massa tempor. Mattis aliquam faucibus purus in massa tempor nec feugiat. Arcu dui vivamus arcu felis bibendum ut. Commodo quis imperdiet massa tincidunt. Mauris augue neque gravida in fermentum. Nulla facilisi nullam vehicula ipsum a arcu. Eu feugiat pretium nibh ipsum consequat nisl. Duis tristique .",
   wflow: true,
-  imglarge: "painting_large.jpg"
+  imglarge: "painting_large.jpg",
+  requirements: [{
+    "id": 11,
+    "label": "Doors / Windows",
+    "options":["Replacement"]
+  },{
+    "id": 12,
+    "label": "Lock's",
+    "options":["Service","Installation","Replacement"]
+  }
+  ,{
+    "id": 13,
+    "label": "Interiors"
+  },{
+    "id": 14,
+    "label": "Others"
+  }]
 };
 
 
