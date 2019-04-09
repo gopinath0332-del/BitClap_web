@@ -71,7 +71,8 @@ class Service extends Component {
       showDesc: false,
       selectedTab: "projects",
       selectedRequirements: {},
-      selectedDropDown: {}
+      selectedDropDown: {},
+      workflowErrorMsg: ""
     };
   }
   UNSAFE_componentWillMount() {
@@ -198,7 +199,10 @@ class Service extends Component {
     } else {
       delete selectedRequirements[target.value];
     }
-    this.setState({ selectedRequirements });
+    this.setState({
+      selectedRequirements,
+      workflowErrorMsg: ""
+    });
   }
 
   handleReqOptions(selectedValue) {
@@ -208,8 +212,22 @@ class Service extends Component {
     selectedDropDown[selectedValue.value] = selectedValue;
     this.setState({
       selectedDropDown,
-      selectedRequirements
+      selectedRequirements,
+      workflowErrorMsg: ""
     });
+  }
+
+  validateReq() {
+    if (Object.keys(this.state.selectedRequirements).length > 0) {
+      this.setState({
+        workflowErrorMsg: ""
+      });
+      this.stepper.next();
+    } else {
+      this.setState({
+        workflowErrorMsg: "Select a service"
+      });
+    }
   }
 
   render() {
@@ -312,8 +330,8 @@ class Service extends Component {
                                     />
                                     {
                                       (item.options && item.options.length > 0) &&
-                                      <DropDown options={item.options.map(val=>{
-                                        return{
+                                      <DropDown options={item.options.map(val => {
+                                        return {
                                           label: val,
                                           value: `${item.label}-${val}`
                                         };
@@ -324,33 +342,23 @@ class Service extends Component {
                                         className={classNames("req-option")}
                                         placeholder={item.label}
                                         onChange={this.handleReqOptions}
-                                    />
+                                      />
                                     }
                                   </div>
                                 ))
                               }
-                              {/* <div className="col col-md-4 item">
-                                <Form.Check inline
-                                  label="Indoor"
-                                  value="indoor"
-                                  onChange={this.handleReqChange}
-                                />
-                                <div className="col col-md-9">
-                                  <DropDown options={this.timingOptions}
-                                    isSearchable={false}
-                                    isClearable
-                                    isDisabled={this.state.selectedRequirements["indoor"]}
-                                    className={classNames("req-option", { "red-outline": this.state.timeError })}
-                                    placeholder={"Timing.."}
-                                    onChange={this.onTimeChange}
-                                  />
-                                </div>
-                              </div> */}
+                              <div className="col col-md-12 button-bar">
+                                {
+                                  this.state.workflowErrorMsg.length > 0 &&
+                                  <span className="text-danger">{this.state.workflowErrorMsg}</span>
+                                }
+                                <button className="btn btn-primary" onClick={this.validateReq}>{`Next >`}</button>
+                              </div>
                             </div>
                           </div>
                           <div id="info-detail" className="content">
                             <div className="form-group">
-                              <label for="exampleInputPassword1">Password</label>
+                              <label>Password</label>
                               <input type="password" className="form-control" id="exampleInputPassword1" placeholder="Password" />
                             </div>
                             <button className="btn btn-primary" onClick={() => this.stepper.previous()}>Next</button>

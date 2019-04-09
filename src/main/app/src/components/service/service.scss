@@ -156,13 +156,14 @@ $tab-pane-padding: 1rem;
                   .form-check {
                     margin-bottom: 0.5rem;
                   }
-                  .col{
+
+                  .col {
                     padding-left: 0;
                   }
 
                   .req-option {
                     >div {
-                      >div{
+                      >div {
                         background-color: white;
                       }
                     }
@@ -172,6 +173,14 @@ $tab-pane-padding: 1rem;
                 // label{
                 //   margin-top: 0.5rem;
                 // }
+              }
+
+              .button-bar {
+                position: absolute;
+                bottom: 0;
+                width: 96%;
+                padding-bottom: 0.5rem;
+                text-align: right;
               }
             }
           }
