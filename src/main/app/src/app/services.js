@@ -20,6 +20,8 @@ export const getReviews = () => axios.get(`${Util.getAppUrl()}/v1/reviews`);
 
 export const getOrders = () => axios.get(`${Util.getAppUrl()}/v1/orders`);
 
+export const placeOrder = () => axios.post(`${Util.getAppUrl()}/v1/place-order`, {});
+
 export const getOrderById = (id) => axios.get(`${Util.getAppUrl()}/v1/order/${id}`);
 
 /**

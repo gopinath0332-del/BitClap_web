@@ -19,6 +19,8 @@ import Projects from "./projects";
 import Review from "./review";
 import DropDown from '../view/dropdown/Dropdown';
 
+import * as apiService from "../../app/services";
+
 const Type = {
   "order": "Order",
   "enquiry": "Enquiry"
@@ -73,6 +75,7 @@ class Service extends Component {
       selectedRequirements: {},
       selectedDropDown: {},
       workflowErrorMsg: "",
+      workflowSuccessMsg: "",
       step: 0
     };
   }
@@ -90,7 +93,9 @@ class Service extends Component {
     });
     stepperEl.addEventListener('show.bs-stepper', (event) => {
       this.setState({
-        step: event.detail.indexStep
+        step: event.detail.indexStep,
+        workflowErrorMsg: "",
+        workflowSuccessMsg: "",
       });
     });
   }
@@ -234,6 +239,20 @@ class Service extends Component {
         workflowErrorMsg: "Select a service"
       });
     }
+  }
+
+  placeOrder() {
+    apiService.placeOrder().then(response => {
+      this.setState({
+        workflowErrorMsg: "",
+        workflowSuccessMsg: "Order place successfully",
+      });
+    }).catch(error => {
+      this.setState({
+        workflowErrorMsg: "Failed to place order. Try again later.",
+        workflowSuccessMsg: "",
+      });
+    });
   }
 
   render() {
@@ -435,29 +454,6 @@ class Service extends Component {
                                   </div>
 
                                 </div>
-                                {/* <div className="radio-btns text-center">
-                                  <Form.Check inline
-                                    checked={this.state.selectedType === Type.enquiry}
-                                    label="Enquiry"
-                                    type="radio"
-                                    value="Enquiry"
-                                    id="enquiry-radio"
-                                    onChange={this.handleTypeChange}
-                                  />
-                                  <Form.Check inline
-                                    label="Order"
-                                    type="radio"
-                                    value="Order"
-                                    id="order-radio"
-                                    checked={this.state.selectedType === Type.order}
-                                    onChange={this.handleTypeChange}
-                                  />
-                                </div>
-                                <div className="button-bar text-center">
-                                  <button className="btn btn-blue waves-effect waves-light col col-9" onClick={this.bookOrder}>{
-                                    this.state.selectedType === Type.enquiry ? "Enquire Order" : "Book Order"
-                                  }</button>
-                                </div> */}
                               </div>
                             </div>
                             <div className="col col-md-12 button-bar">
@@ -505,127 +501,17 @@ class Service extends Component {
                                 this.state.workflowErrorMsg.length > 0 &&
                                 <span className="text-danger">{this.state.workflowErrorMsg}</span>
                               }
+                              {
+                                this.state.workflowSuccessMsg.length > 0 &&
+                                <span className="text-success">{this.state.workflowSuccessMsg}</span>
+                              }
                               <button className="btn btn-link" onClick={() => this.stepper.previous()}>{`Previous`}</button>
-                              <button className="btn btn-success">{`Confirm Enquiry`}</button>
+                              <button className="btn btn-success" onClick={this.placeOrder}>{`Confirm Enquiry`}</button>
                             </div>
                           </div>
                         </div>
                       </div>
                     </div>
-                    {/* <div className="card booking-info">
-                      <div className={classNames("booking-contact", { "hide": this.state.view === "summary" })}>
-                        <h4>Book Appointment</h4>
-                        <div className="col col-md-12 appointment-details">
-                          <div className="col col-md-4 date-holder" ref={c => this.dateHolder = c}>
-                            {dateStr} <i className="la la-calendar" onClick={this.toggleCalendar} />
-                            <Overlay
-                              show={this.state.show}
-                              target={this.dateHolder}
-                              placement="bottom"
-                              rootClose
-                              onHide={this.toggleCalendar}
-                              container={this}>
-                              <Popover>
-                                <InputMoment moment={this.state.selectedDate || this.defaultDate}
-                                  showTime={false}
-                                  onChange={this.handleDateChange} />
-                              </Popover>
-                            </Overlay>
-                          </div>
-                          <div className="col col-md-7">
-                            <Select options={this.timingOptions}
-                              isSearchable={false}
-                              className={classNames({ "red-outline": this.state.timeError })}
-                              placeholder={"Timing.."}
-                              onChange={this.onTimeChange}
-                            />
-                          </div>
-                        </div>
-                        <div className="contact-info">
-                          <h5 className="">Contact Details</h5>
-                          <div className="md-form">
-                            <input type="text" className="form-control"
-                              onChange={this.onChangeForm}
-                              id="fullname"
-                              ref={c => this.fullname = c} />
-                            <label>Fullname</label>
-                          </div>
-                          <div className="md-form">
-                            <input className="form-control" type="text"
-                              onChange={this.onChangeForm}
-                              id="address"
-                              ref={c => this.address = c} />
-                            <label>Address</label>
-                          </div>
-                          <div className="md-form">
-                            <input className="form-control" type="text"
-                              onChange={this.onChangeForm}
-                              id="phone"
-                              ref={c => this.phone = c} />
-                            <label>Phone</label>
-                          </div>
-                          <div className="md-form">
-                            <input className="form-control" type="email"
-                              onChange={this.onChangeForm}
-                              id="email"
-                              ref={c => this.email = c} />
-                            <label>Email</label>
-                          </div>
-                        </div>
-                        <div className="radio-btns text-center">
-                          <Form.Check inline
-                            checked={this.state.selectedType === Type.enquiry}
-                            label="Enquiry"
-                            type="radio"
-                            value="Enquiry"
-                            id="enquiry-radio"
-                            onChange={this.handleTypeChange}
-                          />
-                          <Form.Check inline
-                            label="Order"
-                            type="radio"
-                            value="Order"
-                            id="order-radio"
-                            checked={this.state.selectedType === Type.order}
-                            onChange={this.handleTypeChange}
-                          />
-                        </div>
-                        <div className="button-bar text-center">
-                          <button className="btn btn-blue waves-effect waves-light col col-9" onClick={this.bookOrder}>{
-                            this.state.selectedType === Type.enquiry ? "Enquire Order" : "Book Order"
-                          }</button>
-                        </div>
-                      </div>
-                      <div className={classNames("booking-summary", { "hide": this.state.view === "contact" })}>
-                        <h4>Review Your Request</h4>
-                        <div className="card book-timing summary-cards">
-                          <div className="card-body">
-                            <h4 className="card-title">Service Details</h4>
-                            <p className="card-text desc-text"> {this.state.selectedType} at {dateStr} between {this.state.selectedTime ? this.state.selectedTime.label : ""}</p>
-                          </div>
-                        </div>
-                        <div className="card book-info summary-cards">
-                          <div className="card-body">
-                            <h4 className="card-title">Contact Details</h4>
-                            <p className="card-text"> {this.state.fullname}</p>
-                            <p className="card-text"> {this.state.email}</p>
-                            <p className="card-text"> {this.state.phone}</p>
-                            <p className="card-text"> {this.state.address}</p>
-                          </div>
-                        </div>
-                        <div className="text-center">
-                          <a href="#" onClick={this.changeReq}>Change Requirement</a>
-                        </div>
-                        <Form.Group controlId="bookingForm.textArea">
-                          <Form.Label>Comment</Form.Label>
-                          <Form.Control as="textarea" rows="2" resize={false} />
-                        </Form.Group>
-
-                        <div className="button-bar text-center">
-                          <button className="btn btn-success waves-effect waves-light col col-9" onClick={this.bookOrder}>Confirm Booking</button>
-                        </div>
-                      </div>
-                    </div> */}
                   </div>
                 </div>
                 <div className="row-layout">
