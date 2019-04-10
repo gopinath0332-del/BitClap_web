@@ -305,7 +305,7 @@ class Service extends Component {
                             </button>
                           </div>
                           <div className="line" />
-                          <div className={classNames("step", { "completed": this.state.step > 2 })} data-target="#info-detail">
+                          <div className={classNames("step", { "completed": this.state.step > 1 })} data-target="#info-detail">
                             <button className="step-trigger">
                               <span className="bs-stepper-circle">
                                 <i className="la la-thumb-tack" />
@@ -470,13 +470,43 @@ class Service extends Component {
                             </div>
                           </div>
                           <div id="summary-detail" className="content text-center">
+                            <div className="col col-md-12 booking-summary ">
+                              <div className="card book-timing summary-cards col co-md-8">
+                                <div className="card-body">
+                                  <h4 className="card-title">Service Details</h4>
+                                  <p className="card-text desc-text"> {this.state.selectedType} at {dateStr} between {this.state.selectedTime ? this.state.selectedTime.label : ""}</p>
+                                  <h5>Service:</h5>
+                                  <ul className="req-items">
+                                    {
+                                      Object.keys(this.state.selectedRequirements).map((item, index) => (
+                                        <li key={index}>
+                                          {item}
+                                          {this.state.selectedRequirements[item] &&
+                                            <span> - {this.state.selectedRequirements[item]}
+                                            </span>}
+                                        </li>
+                                      ))
+                                    }
+                                  </ul>
+                                </div>
+                              </div>
+                              <div className="card book-info summary-cards col co-md-4">
+                                <div className="card-body">
+                                  <h4 className="card-title">Contact Details</h4>
+                                  <p className="card-text"> {this.state.fullname}</p>
+                                  <p className="card-text"> {this.state.email}</p>
+                                  <p className="card-text"> {this.state.phone}</p>
+                                  <p className="card-text"> {this.state.address}</p>
+                                </div>
+                              </div>
+                            </div>
                             <div className="col col-md-12 button-bar">
                               {
                                 this.state.workflowErrorMsg.length > 0 &&
                                 <span className="text-danger">{this.state.workflowErrorMsg}</span>
                               }
                               <button className="btn btn-link" onClick={() => this.stepper.previous()}>{`Previous`}</button>
-                              <button className="btn btn-success">{`Next`}</button>
+                              <button className="btn btn-success">{`Confirm Enquiry`}</button>
                             </div>
                           </div>
                         </div>
