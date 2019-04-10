@@ -4,13 +4,15 @@ import { withRouter } from "react-router-dom";
 import { autobind } from 'core-decorators';
 
 import * as apiService from "../../app/services";
+import Feedback from './Feedback';
 
 
 @autobind
 class Panel extends Component {
   state = {
     orderMsg: "",
-    orderStatus: "text-success"
+    orderStatus: "text-success",
+    showFeedback: false
   };
 
   onOrder() {
@@ -29,6 +31,12 @@ class Panel extends Component {
         orderMsg: "Order failed. Experts will reach you shortly",
         orderStatus: "text-danger"
       });
+    });
+  }
+
+  onReview() {
+    this.setState({
+      showFeedback: !this.state.showFeedback
     });
   }
 
@@ -132,7 +140,7 @@ class Panel extends Component {
           {
             (this.props.status === "completed" && this.props.rating == 0) &&
             <div className="item">
-              <button className="btn btn-link">Write Review</button>
+              <button className="btn btn-link" onClick={this.onReview}>Write Review</button>
             </div>
           }
           {
@@ -140,7 +148,7 @@ class Panel extends Component {
             <div className="item">
               {
                 this.state.orderMsg && <span className={this.state.orderStatus}>
-                  <i className={classnames("la",{
+                  <i className={classnames("la", {
                     "la-check-circle-o": this.state.orderStatus == "text-success",
                     "la-times-circle": this.state.orderStatus != "text-success"
                   })} /> {this.state.orderMsg}
@@ -148,6 +156,13 @@ class Panel extends Component {
               }
               <button className="btn btn-info" onClick={this.confirmBooking}>Confirm Booking</button>
             </div>
+          }
+
+          {
+            this.state.showFeedback &&
+            <Feedback {...this.props}
+              refreshOrders={this.props.refreshOrders}
+              onClose={this.onReview} />
           }
 
         </div>

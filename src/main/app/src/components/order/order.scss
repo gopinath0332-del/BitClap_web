@@ -279,3 +279,20 @@
     }
   }
 }
+
+.feedback-content{
+  .modal-body{
+    text-align: left;
+    .item{
+      display: flex;
+      .overall{
+        font-size: 1.6rem;
+        margin: 0;
+      }
+      label{
+        text-align: right;
+        margin-top: 3px;
+      }
+    }
+  }
+}

@@ -10,6 +10,7 @@ import Panel from "./panel";
 import OrderDetail from './detail';
 
 
+
 import "./order.scss";
 
 
@@ -39,15 +40,15 @@ class Order extends Component {
 
 
 
-  UNSAFE_componentWillReceiveProps(nextProps){
+  UNSAFE_componentWillReceiveProps(nextProps) {
     const query = queryString.parse(nextProps.location.search);
     this.setState({
       selectedOrderId: Object.keys(query).length ? parseInt(query.id, 10) : null
     });
   }
 
-  fetchOrders(){
-    this.setState({loader: true},()=>{
+  fetchOrders() {
+    this.setState({ loader: true }, () => {
       services.getOrders().then(({ data }) => {
         this.setState({
           loader: false,
@@ -66,10 +67,10 @@ class Order extends Component {
   }
 
   onOrderDetail(selectedOrderId) {
-    this.props.history.push("/order?id="+selectedOrderId);
+    this.props.history.push("/order?id=" + selectedOrderId);
   }
 
-  onBack(){
+  onBack() {
     this.props.history.push("/orders");
   }
 
@@ -78,7 +79,7 @@ class Order extends Component {
       <Fragment>
         {
           this.state.selectedOrderId != null ?
-            <OrderDetail orderId={this.state.selectedOrderId} onBack={this.onBack}/>
+            <OrderDetail orderId={this.state.selectedOrderId} onBack={this.onBack} />
             :
             <div className="order-component col col-md-12">
               <h4>Your Orders</h4>
