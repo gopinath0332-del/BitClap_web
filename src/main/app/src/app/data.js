@@ -142,6 +142,7 @@ export const orders = [{
   clientName: "Red",
   orderId: "404-456-23",
   status: "completed",
+  rating: 0,
   deliveryAddres: "Lorem ipsum ",
   isCancellable: true
 },{
@@ -155,7 +156,7 @@ export const orders = [{
   url: "painting_700_400.jpg",
   clientName: "Blue",
   orderId: "404-456-23",
-  status: "accepted",
+  status: "placed",
   deliveryAddres: "Lorem ipsum ",
   isCancellable: true
 }];

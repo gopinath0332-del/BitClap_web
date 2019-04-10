@@ -3,12 +3,33 @@ import classnames from 'classnames';
 import { withRouter } from "react-router-dom";
 import { autobind } from 'core-decorators';
 
+import * as apiService from "../../app/services";
+
 
 @autobind
 class Panel extends Component {
+  state = {
+    orderMsg: "",
+    orderStatus: "text-success"
+  };
 
-  onOrder(){
+  onOrder() {
     this.props.onOrderDetail(this.props.id);
+  }
+
+  confirmBooking() {
+    apiService.confirmOrder().then(response => {
+      this.setState({
+        orderMsg: "Order confirmed.",
+        orderStatus: "text-success"
+      });
+      this.props.refreshOrders();
+    }).catch(error => {
+      this.setState({
+        orderMsg: "Order failed. Experts will reach you shortly",
+        orderStatus: "text-danger"
+      });
+    });
   }
 
   render() {
@@ -38,7 +59,11 @@ class Panel extends Component {
           <div className="stepper-item item">
             <div className="bs-stepper" ref={c => this.stepperDom = c}>
               <div className="bs-stepper-header">
-                <div className="step completed">
+                <div className={classnames("step",
+                  {
+                    "active": this.props.status == "placed",
+                    "completed": (this.props.status == "completed" || this.props.status == "processing")
+                  })}>
                   <div className="step-trigger" >
                     <span className="bs-stepper-circle"><i className="la la-info" /></span>
                     <span className="bs-stepper-label">Placed</span>
@@ -105,9 +130,23 @@ class Panel extends Component {
           </div>
 
           {
-            this.props.status === "completed" &&
+            (this.props.status === "completed" && this.props.rating == 0) &&
             <div className="item">
-              <button className="btn btn-primary">Write Review</button>
+              <button className="btn btn-link">Write Review</button>
+            </div>
+          }
+          {
+            this.props.status === "placed" &&
+            <div className="item">
+              {
+                this.state.orderMsg && <span className={this.state.orderStatus}>
+                  <i className={classnames("la",{
+                    "la-check-circle-o": this.state.orderStatus == "text-success",
+                    "la-times-circle": this.state.orderStatus != "text-success"
+                  })} /> {this.state.orderMsg}
+                </span>
+              }
+              <button className="btn btn-info" onClick={this.confirmBooking}>Confirm Booking</button>
             </div>
           }
 

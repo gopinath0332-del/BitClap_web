@@ -22,6 +22,8 @@ export const getOrders = () => axios.get(`${Util.getAppUrl()}/v1/orders`);
 
 export const placeOrder = () => axios.post(`${Util.getAppUrl()}/v1/place-order`, {});
 
+export const confirmOrder = () => axios.post(`${Util.getAppUrl()}/v1/confirm-order`, {});
+
 export const getOrderById = (id) => axios.get(`${Util.getAppUrl()}/v1/order/${id}`);
 
 /**

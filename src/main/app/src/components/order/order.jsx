@@ -34,22 +34,30 @@ class Order extends Component {
     };
   }
   componentDidMount() {
-    services.getOrders().then(({ data }) => {
-      this.setState({
-        loader: false,
-        orders: data
-      });
-    }).catch(e => {
-      this.setState({
-        loader: false
-      });
-    });
+    this.fetchOrders();
   }
+
+
 
   UNSAFE_componentWillReceiveProps(nextProps){
     const query = queryString.parse(nextProps.location.search);
     this.setState({
       selectedOrderId: Object.keys(query).length ? parseInt(query.id, 10) : null
+    });
+  }
+
+  fetchOrders(){
+    this.setState({loader: true},()=>{
+      services.getOrders().then(({ data }) => {
+        this.setState({
+          loader: false,
+          orders: data
+        });
+      }).catch(e => {
+        this.setState({
+          loader: false
+        });
+      });
     });
   }
 
@@ -107,6 +115,7 @@ class Order extends Component {
                   {
                     this.state.orders.map(item => (<Panel {...item}
                       onOrderDetail={this.onOrderDetail}
+                      refreshOrders={this.fetchOrders}
                       key={item.id} />))
                   }
 
