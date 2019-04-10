@@ -314,7 +314,7 @@ class Service extends Component {
                             </button>
                           </div>
                           <div className="line" />
-                          <div className={classNames("step", { "completed": this.state.step > 3})} data-target="#summary-detail">
+                          <div className={classNames("step", { "completed": this.state.step > 3 })} data-target="#summary-detail">
                             <button className="step-trigger">
                               <span className="bs-stepper-circle">
                                 <i className="la la-book" />
@@ -383,23 +383,48 @@ class Service extends Component {
                                       </Popover>
                                     </Overlay>
                                   </div>
-                                  <div className="col col-md-7">
-                                    <Select options={this.timingOptions}
-                                      isSearchable={false}
-                                      className={classNames({ "red-outline": this.state.timeError })}
-                                      placeholder={"Timing.."}
-                                      onChange={this.onTimeChange}
-                                    />
+                                  <div className="col col-md-7 time-clm">
+                                    <label>Time:</label>
+                                    <div className="col col-md-8">
+                                      <Select options={this.timingOptions}
+                                        isSearchable={false}
+                                        className={classNames({ "red-outline": this.state.timeError })}
+                                        placeholder={"Timing.."}
+                                        onChange={this.onTimeChange}
+                                      />
+                                    </div>
                                   </div>
                                 </div>
-                                <div className="contact-info">
+                                <div className="contact-info col col-md-12">
                                   <h5 className="">Contact Details</h5>
-                                  <div className="md-form">
-                                    <input type="text" className="form-control"
-                                      onChange={this.onChangeForm}
-                                      id="fullname"
-                                      ref={c => this.fullname = c} />
-                                    <label>Fullname</label>
+                                  <div className="col col-md-12">
+                                    <div className="col col-md-4">
+                                      <div className="md-form">
+                                        <input type="text" className="form-control"
+                                          onChange={this.onChangeForm}
+                                          id="fullname"
+                                          ref={c => this.fullname = c} />
+                                        <label>Fullname</label>
+                                      </div>
+                                    </div>
+                                    <div className="col col-md-4">
+                                      <div className="md-form">
+                                        <input className="form-control" type="text"
+                                          onChange={this.onChangeForm}
+                                          id="phone"
+                                          ref={c => this.phone = c} />
+                                        <label>Phone</label>
+                                      </div>
+                                    </div>
+                                    <div className="col col-md-4">
+                                      <div className="md-form">
+                                        <input className="form-control" type="email"
+                                          onChange={this.onChangeForm}
+                                          id="email"
+                                          ref={c => this.email = c} />
+                                        <label>Email</label>
+                                      </div>
+                                    </div>
                                   </div>
                                   <div className="md-form">
                                     <input className="form-control" type="text"
@@ -408,20 +433,7 @@ class Service extends Component {
                                       ref={c => this.address = c} />
                                     <label>Address</label>
                                   </div>
-                                  <div className="md-form">
-                                    <input className="form-control" type="text"
-                                      onChange={this.onChangeForm}
-                                      id="phone"
-                                      ref={c => this.phone = c} />
-                                    <label>Phone</label>
-                                  </div>
-                                  <div className="md-form">
-                                    <input className="form-control" type="email"
-                                      onChange={this.onChangeForm}
-                                      id="email"
-                                      ref={c => this.email = c} />
-                                    <label>Email</label>
-                                  </div>
+
                                 </div>
                                 {/* <div className="radio-btns text-center">
                                   <Form.Check inline
