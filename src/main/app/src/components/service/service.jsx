@@ -43,6 +43,8 @@ class Service extends Component {
 
   pageParams = queryString.parse(this.props.location.search);
 
+  descCharLength = 550;
+
   timingOptions = [{
     value: "1", label: "9AM - 11AM"
   }, {
@@ -228,6 +230,14 @@ class Service extends Component {
     });
   }
 
+  onOtherComments(prop, evt) {
+    let { selectedRequirements } = this.state;
+    selectedRequirements[prop] = evt.target.value;
+    this.setState({
+      selectedRequirements
+    });
+  }
+
   validateReq() {
     if (Object.keys(this.state.selectedRequirements).length > 0) {
       this.setState({
@@ -278,12 +288,12 @@ class Service extends Component {
                       <div className="card-body">
                         <h5 className="card-title"> How it works? / Description</h5>
                         <p className="card-text">
-                          {`${this.props.service.desc}`.substring(0, 200)}
+                          {`${this.props.service.desc}`.substring(0, this.descCharLength)}
                           {
                             !this.state.showDesc && <a onClick={this.showDesc}>more...</a>
                           }
                           {
-                            this.state.showDesc && <Fragment>{`${this.props.service.desc}`.substring(201)} <a onClick={this.showDesc}>less</a> </Fragment>
+                            this.state.showDesc && <Fragment>{`${this.props.service.desc}`.substring((this.descCharLength + 1))} <a onClick={this.showDesc}>less</a> </Fragment>
                           }
                         </p>
                       </div>
@@ -368,6 +378,16 @@ class Service extends Component {
                                         placeholder={item.label}
                                         onChange={this.handleReqOptions}
                                       />
+                                    }
+                                    {
+                                      (item.label.toLowerCase() == "others" && item.label in this.state.selectedRequirements) &&
+                                      <div className="md-form">
+                                        <input type="text"
+                                          onChange={this.onOtherComments.bind(this, item.label)}
+                                          placeholder={item.label}
+                                          value={this.state.selectedRequirements[item.label] || ""}
+                                          className="form-control other-comments" />
+                                      </div>
                                     }
                                   </div>
                                 ))
