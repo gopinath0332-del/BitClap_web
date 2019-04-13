@@ -1,8 +1,6 @@
 import React, { Component, Fragment } from "react";
 import Rating from "react-star-review";
 
-import * as data from "../../app/data";
-
 class Review extends Component {
   render() {
     return (
@@ -10,7 +8,7 @@ class Review extends Component {
         <h4 className="pane-title">Reviews</h4>
         <div className="row review-row">
           {
-            data.reviews.map((item, index) => (
+            this.props.items.map((item, index) => (
               <div key={index} className="col-lg-4 col-sm-6 portfolio-item review-item">
                 <div className="col col-sm-12 review-user">
                   {/* <i className="fa fa-user user-icon"/> */}

@@ -537,18 +537,22 @@ class Service extends Component {
                 <div className="row-layout">
                   <div className="tabs">
                     <nav className="nav nav-tabs card">
-                      <a onClick={this.onTabSelect.bind(this, "projects")}
-                        className={classNames("nav-item nav-link", {
-                          "active": this.state.selectedTab === "projects"
-                        })}>Projects</a>
+                      {(this.props.service.projects && this.props.service.projects.length > 0) &&
+                        <a onClick={this.onTabSelect.bind(this, "projects")}
+                          className={classNames("nav-item nav-link", {
+                            "active": this.state.selectedTab === "projects"
+                          })}>Projects</a>
+                      }
                       <a onClick={this.onTabSelect.bind(this, "faq")}
                         className={classNames("nav-item nav-link", {
                           "active": this.state.selectedTab === "faq"
                         })}>FAQ</a>
-                      <a onClick={this.onTabSelect.bind(this, "reviews")}
-                        className={classNames("nav-item nav-link", {
-                          "active": this.state.selectedTab === "reviews"
-                        })}>Reviews</a>
+                      {(this.props.service.reviews && this.props.service.reviews.length > 0) &&
+                        <a onClick={this.onTabSelect.bind(this, "reviews")}
+                          className={classNames("nav-item nav-link", {
+                            "active": this.state.selectedTab === "reviews"
+                          })}>Reviews</a>
+                      }
                     </nav>
                     <div className="tab-content">
                       <div className="tab-gap" />
@@ -557,11 +561,11 @@ class Service extends Component {
                       </div>
                       <div className="tab-gap" />
                       <div className="tab-pane active show card" id="faq-pane">
-                        <FAQ items={this.props.service.faqs || []}/>
+                        <FAQ items={this.props.service.faqs || []} />
                       </div>
                       <div className="tab-gap" />
                       <div className="tab-pane active show card" id="reviews-pane">
-                        <Review />
+                        <Review items={this.props.service.reviews || []}/>
                       </div>
                     </div>
                   </div>

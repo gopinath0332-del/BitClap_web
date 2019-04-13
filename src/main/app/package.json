@@ -53,6 +53,7 @@
     "react-bootstrap": "^1.0.0-beta.5",
     "react-dev-utils": "^7.0.0",
     "react-dom": "^16.7.0",
+    "react-images-viewer": "^1.6.2",
     "react-input-slider": "^4.0.1",
     "react-redux": "^6.0.0",
     "react-router-dom": "^4.3.1",
