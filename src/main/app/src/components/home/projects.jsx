@@ -1,41 +1,144 @@
 import React, { Component } from "react";
 import classnames from "classnames";
+import { autobind } from 'core-decorators';
+import { css, StyleSheet } from 'aphrodite/no-important';
+import ImgsViewer from 'react-images-viewer';
 
+@autobind
 class Projects extends Component {
+  state = {
+    isOpen: false,
+    currImg: 0,
+  }
+
+  openImgsViewer(index, event) {
+    event.preventDefault()
+    this.setState({
+      currImg: index,
+      isOpen: true,
+    });
+  }
+  closeImgsViewer() {
+    this.setState({
+      currImg: 0,
+      isOpen: false,
+    });
+  }
+  gotoPrev() {
+    this.setState({
+      currImg: this.state.currImg - 1
+    });
+  }
+  gotoNext() {
+    this.setState({
+      currImg: this.state.currImg + 1
+    });
+  }
+  gotoImg(index) {
+    this.setState({
+      currImg: index
+    });
+  }
+  handleClickImg() {
+    if (this.state.currImg === this.props.projects.length - 1) return
+    this.gotoNext();
+  }
+  renderGallery(imgs) {
+    if (!imgs) return
+    const gallery = imgs.map((obj, i) => {
+      return (
+        <a
+          href={obj.src}
+          className={css(classes.thumbnail, classes[obj.orientation])}
+          key={i}
+          onClick={(e) => this.openImgsViewer(i, e)}
+        >
+          <img src={obj.src} className={css(classes.source)} />
+        </a>
+      );
+    });
+
+    return (
+      <div className={css(classes.gallery)}>
+        {gallery}
+      </div>
+    );
+  }
+
   render() {
+    const imgs = this.props.projects.map(item => ({ "src": item.imgUrl }));
     return (<div className="projects-home row">
       <h2>Projects</h2>
-      <div id="projectCarousel" className="carousel slide" data-ride="carousel">
-        <ol className="carousel-indicators">
-          {
-            this.props.projects.map((item, index) => (
-              <li key={index} data-target="#projectCarousel" data-slide-to={`${index}`}
-                className={classnames({ active: index === 0 })} />))
-          }
-        </ol>
-        <div className="carousel-inner" role="listbox">
-          {
-            this.props.projects.map((item, index) => (
-              <div key={index} className={classnames("carousel-item", { active: index === 0 })}
-                style={{ backgroundImage: `url('./images/${item.imgUrl}')` }}>
-                <div className="carousel-caption d-none d-md-block">
-                  <h3 className="title">{item.sname}</h3>
-                </div>
-              </div>
-            ))
-          }
-        </div>
-        <a className="carousel-control-prev" href="#projectCarousel" role="button" data-slide="prev">
-          <span className="carousel-control-prev-icon" aria-hidden="true" />
-          <span className="sr-only">Previous</span>
-        </a>
-        <a className="carousel-control-next" href="#projectCarousel" role="button" data-slide="next">
-          <span className="carousel-control-next-icon" aria-hidden="true" />
-          <span className="sr-only">Next</span>
-        </a>
-      </div>
+      {this.renderGallery(imgs)}
+      <ImgsViewer
+        backdropCloseable
+        currImg={this.state.currImg}
+        imgs={this.props.projects.map(item => ({ "src": item.imgUrl }))}
+        isOpen={this.state.isOpen}
+        onClickImg={this.handleClickImg}
+        onClickNext={this.gotoNext}
+        onClickPrev={this.gotoPrev}
+        onClickThumbnail={this.gotoImg}
+        onClose={this.closeImgsViewer}
+      />
     </div>);
   }
 }
+
+
+const gutter = {
+  small: 2,
+  large: 4,
+};
+const classes = StyleSheet.create({
+  gallery: {
+    marginRight: -gutter.small,
+    overflow: 'auto',
+    maxHeight: "20rem",
+    '@media (min-width: 500px)': {
+      marginRight: -gutter.large,
+    }
+  },
+
+  // anchor
+  thumbnail: {
+    boxSizing: 'border-box',
+    display: 'block',
+    float: 'left',
+    height: "10rem",
+    width: "10rem",
+    lineHeight: 0,
+    paddingRight: gutter.small,
+    paddingBottom: gutter.small,
+    overflow: 'hidden',
+
+    '@media (min-width: 500px)': {
+      paddingRight: gutter.large,
+      paddingBottom: gutter.large,
+    }
+  },
+
+  // orientation
+  landscape: {
+    width: '30%',
+  },
+  square: {
+    paddingBottom: gutter.large,
+    width: '40%',
+
+    '@media (min-width: 500px)': {
+      paddingBottom: gutter.large,
+    }
+  },
+
+  // actual <img />
+  source: {
+    border: 0,
+    display: 'block',
+    height: 'auto',
+    maxWidth: '100%',
+    width: 'auto'
+  },
+});
 
 export default Projects;

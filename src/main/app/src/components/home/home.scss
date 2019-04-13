@@ -97,18 +97,4 @@ header {
 .projects-home{
   display: flex;
   flex-direction: column;
-  .carousel-item {
-    height: 60vh;
-    min-height: 300px;
-    background: no-repeat center center scroll;
-    -webkit-background-size: cover;
-    -moz-background-size: cover;
-    -o-background-size: cover;
-    background-size: cover;
-    .carousel-caption {
-      .title {
-        color: $carousel-text-color;
-      }
-    }
-  }
 }

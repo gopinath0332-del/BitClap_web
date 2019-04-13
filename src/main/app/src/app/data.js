@@ -253,15 +253,15 @@ export const orderDetail ={
 
 
 export const homeProjects = [{
-  imgUrl: "700x450.png",
+  imgUrl: "./images/painting_700_400.jpg",
   sid: 1,
   sname: "Carpenting"
 },{
-  imgUrl: "700x450.png",
+  imgUrl: "./images/cctv_700_400.jpg",
   sid: 2,
   sname: "Plumbing"
 },{
-  imgUrl: "700x450.png",
+  imgUrl: "./images/700x450.png",
   sid: 3,
   sname: "Carpenting"
 }];
