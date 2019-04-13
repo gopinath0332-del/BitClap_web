@@ -86,6 +86,38 @@ export const service = {
   },{
     "id": 14,
     "label": "Others"
+  }],
+  projects:[{
+    customer: "sundeep",
+    bookedOn: "Jan 30, 2019",
+    expert: "Ram"
+  }, {
+    customer: "Kulkurani",
+    bookedOn: "Jan 10, 2019",
+    expert: "Vivek"
+  }, {
+    customer: "Kulkurani",
+    bookedOn: "Jan 10, 2019",
+    expert: "Vivek"
+  }],
+  faqs: [{
+    question: "Why Bitclap?",
+    answer: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam"
+  },{
+    question: "How to schedule?",
+    answer: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam"
+  },{
+    question: "Why Bitclap?",
+    answer: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam"
+  },{
+    question: "How to schedule?",
+    answer: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam"
+  },{
+    question: "Why Bitclap?",
+    answer: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam"
+  },{
+    question: "How to schedule?",
+    answer: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam"
   }]
 };
 

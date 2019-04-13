@@ -553,11 +553,11 @@ class Service extends Component {
                     <div className="tab-content">
                       <div className="tab-gap" />
                       <div className="tab-pane active show card" id="projects-pane">
-                        <Projects />
+                        <Projects items={this.props.service.projects || []} />
                       </div>
                       <div className="tab-gap" />
                       <div className="tab-pane active show card" id="faq-pane">
-                        <FAQ />
+                        <FAQ items={this.props.service.faqs || []}/>
                       </div>
                       <div className="tab-gap" />
                       <div className="tab-pane active show card" id="reviews-pane">

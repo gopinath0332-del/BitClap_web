@@ -1,16 +1,5 @@
 import React, { Component } from "react";
 
-
-const projects = [{
-  customer: "sundeep",
-  bookedOn: "Jan 30, 2019",
-  expert: "Ram"
-}, {
-  customer: "Kulkurani",
-  bookedOn: "Jan 10, 2019",
-  expert: "Vivek"
-}];
-
 class Projects extends Component {
   render() {
     return (
@@ -18,7 +7,7 @@ class Projects extends Component {
         <h4 className="pane-title">Projects</h4>
         <div className="projects col col-md-12">
           {
-            projects.map((item, index) => (
+            this.props.items.map((item, index) => (
               <div className="col col-md-6 project-item" key={index}>
                 <div>
                   <h5>Customer Name</h5>

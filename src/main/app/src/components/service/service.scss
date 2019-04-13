@@ -190,6 +190,9 @@ $tab-pane-padding: 1rem;
                 width: 96%;
                 padding-bottom: 0.5rem;
                 text-align: right;
+                button{
+                  text-transform: none;
+                }
               }
             }
           }
@@ -355,7 +358,9 @@ $tab-pane-padding: 1rem;
 
           .nav-link.active {
             border-color: white;
-            border-bottom: 0.2rem solid #dddddd;
+            border-bottom: 0.2rem solid #069e46;
+            font-weight: 600;
+            color: #069e46;
             font-size: 1.2rem;
           }
         }
