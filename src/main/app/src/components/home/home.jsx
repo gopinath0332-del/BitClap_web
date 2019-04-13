@@ -12,7 +12,8 @@ import * as actions from "../../app/actions";
 
 @connect((store) => {
   return {
-    services: store.services
+    services: store.services,
+    reviews: store.app.reviews
   };
 })
 @autobind
@@ -21,7 +22,7 @@ class Home extends Component {
     super(args);
   }
 
-  UNSAFE_componentWillMount(){
+  UNSAFE_componentWillMount() {
     this.props.dispatch(actions.fetchServices());
   }
 
@@ -32,7 +33,10 @@ class Home extends Component {
         <div className="container">
           <h1 className="my-4">Welcome to Bitclap</h1>
           <Portfolios services={this.props.services} />
-          <Review />
+          {
+            this.props.reviews.length > 0 && <Review />
+          }
+
         </div>
       </Fragment>
     );

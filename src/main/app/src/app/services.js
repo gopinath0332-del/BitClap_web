@@ -17,6 +17,8 @@ export const getServiceById = (id) => axios.get(`${Util.getAppUrl()}/v1/service/
  */
 export const getReviews = () => axios.get(`${Util.getAppUrl()}/v1/reviews`);
 
+export const getProjects = () => axios.get(`${Util.getAppUrl()}/v1/projects`);
+
 
 export const getOrders = () => axios.get(`${Util.getAppUrl()}/v1/orders`);
 

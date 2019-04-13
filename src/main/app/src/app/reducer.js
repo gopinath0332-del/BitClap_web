@@ -7,7 +7,8 @@ const defaultState = {
   app: {
     username: sessionStorage.getItem("username") || null,
     showLogin: false,
-    reviews: []
+    reviews: [],
+    projects: []
   },
   currentService: {},
   services: []
@@ -20,6 +21,16 @@ export default function reducer(state = defaultState, action) {
         return {
           ...state,
           services: action.payload
+        };
+      }
+      case actionTypes.UPDATE_PROJECTS:
+      {
+        return {
+          ...state,
+          app: {
+            ...state.app,
+            projects: action.payload
+          }
         };
       }
     case actionTypes.SET_LOGIN_NAME:

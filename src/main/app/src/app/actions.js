@@ -2,7 +2,8 @@ import * as actionTypes from "./actionTypes";
 import {
   getServices,
   getServiceById,
-  getReviews
+  getReviews,
+  getProjects
 } from './services';
 
 import * as data from "./data";
@@ -77,12 +78,19 @@ export const setCurrentService = (payload) => ({
   payload
 });
 
+
+export const updateProjects = (payload) => ({
+  type: actionTypes.UPDATE_PROJECTS,
+  payload
+});
+
 /**
  * Method to fetch services
  */
 export const fetchServices = () => {
   return (dispatch) => {
     dispatch(fetchReviews());
+    dispatch(fetchProjects());
     return getServices().then(({
       data
     }) => {
@@ -125,6 +133,19 @@ export const fetchReviews = () => {
       console.error("Error in fetching reviews ", error);
       // dispatch(updateReviews([])); TODO: enable this line once integrated with back-end
       dispatch(updateReviews(data.reviews));
+    });
+  };
+};
+export const fetchProjects = () => {
+  return (dispatch) => {
+    return getProjects().then(({
+      data
+    }) => {
+      dispatch(updateProjects(data));
+    }).catch(error => {
+      console.error("Error in fetching reviews ", error);
+      // dispatch(updateProjects([])); TODO: enable this line once integrated with back-end
+      dispatch(updateProjects(data.homeProjects));
     });
   };
 };

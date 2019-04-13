@@ -193,3 +193,18 @@ export const orderDetail ={
     status: null
   }]
 };
+
+
+export const homeProjects = [{
+  imgUrl: "700x450.png",
+  sid: 1,
+  sname: "Carpenting"
+},{
+  imgUrl: "700x450.png",
+  sid: 2,
+  sname: "Plumbing"
+},{
+  imgUrl: "700x450.png",
+  sid: 3,
+  sname: "Carpenting"
+}];
