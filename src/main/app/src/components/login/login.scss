@@ -24,6 +24,9 @@ $modal-background : #4a5ab9;
           font-size: 26px;
           margin: 30px 0 -15px;
         }
+        h5, h3{
+          color: white;
+        }
 
         .close-btn {
           color: white;
@@ -66,6 +69,7 @@ $modal-background : #4a5ab9;
       }
 
       .modal-body {
+        padding: 0 1rem;
         .login {
           display: flex;
 
@@ -118,6 +122,12 @@ $modal-background : #4a5ab9;
           background-color: white;
           height: 100%;
           padding: 1rem;
+          .md-form{
+            margin: 1rem;
+          }
+          .button-bar{
+            text-align: right;
+          }
         }
       }
 

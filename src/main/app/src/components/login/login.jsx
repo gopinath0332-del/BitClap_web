@@ -101,16 +101,19 @@ class Login extends Component {
       <div className="modal fade" id="loginWindow">
         <div className="modal-dialog modal-login">
           <div className="modal-content">
-            {
-              this.state.view === LOGIN &&
-              <div className="modal-header">
+            <div className="modal-header">
+              {
+                this.state.view === LOGIN &&
                 <div className="avatar shadow">
                   <i className="la la-user" />
                 </div>
-                <button type="button" className="close close-btn" data-dismiss="modal">&times;</button>
-              </div>
-            }
-
+              }
+              {
+                this.state.view === SIGNUP &&
+                <h3>Register</h3>
+              }
+              <button type="button" className="close close-btn" data-dismiss="modal">&times;</button>
+            </div>
             <div className="modal-body">
               {
                 this.state.view === LOGIN &&
