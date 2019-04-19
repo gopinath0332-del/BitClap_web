@@ -30,7 +30,7 @@ class List extends Component {
       }
       {
         this.props.items.length > this.props.itemsPerPage
-        && <div className="col col-md-12">
+        && <div className="col col-md-12 page-bar">
           <Pagination
             prevPageText='prev'
             nextPageText='next'

@@ -32,7 +32,7 @@ class Review extends Component {
       </div>
     ));
     return (
-      <div className="review-home">
+      <div className="review-home row">
         <h2>Customer Review</h2>
         <div className="row review-row">
           <List items={items} />

@@ -41,6 +41,7 @@ header {
 
   .review-row {
     padding-bottom: 0.7rem;
+    padding-left: 1rem;
 
     .review-item {
       margin-bottom: 0.5rem;
@@ -97,4 +98,7 @@ header {
 .projects-home{
   display: flex;
   flex-direction: column;
+  .page-bar{
+    padding-left: 0;
+  }
 }

@@ -3,6 +3,7 @@ import classnames from "classnames";
 import { autobind } from 'core-decorators';
 import { css, StyleSheet } from 'aphrodite/no-important';
 import ImgsViewer from 'react-images-viewer';
+import List from "../view/list/List";
 
 @autobind
 class Projects extends Component {
@@ -60,7 +61,7 @@ class Projects extends Component {
 
     return (
       <div className={css(classes.gallery)}>
-        {gallery}
+        <List items={gallery}/>
       </div>
     );
   }
@@ -94,7 +95,10 @@ const classes = StyleSheet.create({
   gallery: {
     marginRight: -gutter.small,
     overflow: 'auto',
-    maxHeight: "20rem",
+    display: "flex",
+    flexWrap:"wrap",
+    paddingLeft:"1rem",
+    maxHeight: "18rem",
     '@media (min-width: 500px)': {
       marginRight: -gutter.large,
     }
@@ -103,10 +107,10 @@ const classes = StyleSheet.create({
   // anchor
   thumbnail: {
     boxSizing: 'border-box',
-    display: 'block',
-    float: 'left',
+    display: 'flex',
+    flexDirection: "row",
     height: "10rem",
-    width: "10rem",
+    width: "12rem",
     lineHeight: 0,
     paddingRight: gutter.small,
     paddingBottom: gutter.small,

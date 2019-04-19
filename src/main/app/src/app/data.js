@@ -360,4 +360,28 @@ export const homeProjects = [{
   imgUrl: "./images/700x450.png",
   sid: 3,
   sname: "Carpenting"
+},{
+  imgUrl: "./images/700x450.png",
+  sid: 3,
+  sname: "Carpenting"
+},{
+  imgUrl: "./images/700x450.png",
+  sid: 3,
+  sname: "Carpenting"
+},{
+  imgUrl: "./images/700x450.png",
+  sid: 3,
+  sname: "Carpenting"
+},{
+  imgUrl: "./images/700x450.png",
+  sid: 3,
+  sname: "Carpenting"
+},{
+  imgUrl: "./images/700x450.png",
+  sid: 3,
+  sname: "Carpenting"
+},{
+  imgUrl: "./images/700x450.png",
+  sid: 3,
+  sname: "Carpenting"
 }];
