@@ -43,7 +43,6 @@ class Home extends Component {
             this.props.reviews.length > 0 &&
             <Review />
           }
-
         </div>
       </Fragment>
     );
