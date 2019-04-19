@@ -90,15 +90,18 @@ export const service = {
   projects:[{
     customer: "sundeep",
     bookedOn: "Jan 30, 2019",
-    expert: "Ram"
+    expert: "Ram",
+    imgUrl: "700x450.png"
   }, {
     customer: "Kulkurani",
     bookedOn: "Jan 10, 2019",
-    expert: "Vivek"
+    expert: "Vivek",
+    imgUrl: "700x450.png"
   }, {
     customer: "Kulkurani",
     bookedOn: "Jan 10, 2019",
-    expert: "Vivek"
+    expert: "Vivek",
+    imgUrl: "700x450.png"
   }],
   faqs: [{
     question: "Why Bitclap?",

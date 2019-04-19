@@ -405,11 +405,18 @@ $tab-pane-padding: 1rem;
             .projects {
               display: flex;
               padding-left: 0;
+              flex-wrap: wrap;
 
               .project-item {
                 outline: 1px solid #ddd;
                 padding: 15px;
                 margin-right: 0.5rem;
+                display: flex;
+
+                .projectImg{
+                  height: auto;
+                  width: auto;
+                }
 
                 h5 {
                   font-weight: 400;
