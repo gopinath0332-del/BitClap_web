@@ -2,6 +2,7 @@ import React, { Component } from "react"
 import "./login.scss";
 import { autobind } from 'core-decorators';
 import { connect } from "react-redux";
+import * as validator from "validator";
 import { withRouter } from "react-router-dom";
 
 import * as service from "../../app/services";
@@ -69,12 +70,17 @@ class Login extends Component {
       loginValidtion: ""
     };
     if (!username) {
-      obj.usernameError = "Enter Username";
-    } else if (username.length < 3 || username.length > 40) {
-      obj.usernameError = "Username length should be 3 - 40 characters";
-    } else if (!specialChars.test(username)) {
-      obj.usernameError = "Special characters not allowed in Username";
+      obj.usernameError = "Enter Mobile Number";
+    } else if (!validator.isNumeric(username) || username.length > 10 || username.length < 10) {
+      obj.usernameError = "Invalid Mobile Number";
     }
+    // if (!username) {
+    //   obj.usernameError = "Enter Mobile Number";
+    // } else if (username.length < 3 || username.length > 40) {
+    //   obj.usernameError = "Username length should be 3 - 40 characters";
+    // } else if (!specialChars.test(username)) {
+    //   obj.usernameError = "Special characters not allowed in Username";
+    // }
 
     if (!password) {
       obj.passwordError = "Enter Password";
@@ -90,7 +96,7 @@ class Login extends Component {
       console.log("data -- ", data);
       const redirectUrl = $("#loginWindow").attr("redirect");
       this.props.dispatch(actions.setLoginName({ name: username }));
-      if(redirectUrl){
+      if (redirectUrl) {
         $("#loginWindow").removeAttr("redirect");
         this.props.history.push(redirectUrl);
       }
@@ -131,7 +137,7 @@ class Login extends Component {
                       <input type="text" ref={c => this.username = c}
                         className="form-control"
                         onChange={this.onUsername} />
-                      <label>Username</label>
+                      <label>Mobile No.</label>
                       {
                         this.state.usernameError.length > 0 &&
                         <span className="error-msg">{this.state.usernameError}</span>
@@ -141,10 +147,11 @@ class Login extends Component {
                       <input type="password" ref={c => this.password = c}
                         className="form-control"
                         onChange={this.onPassword} />
-                      <label>Password</label>
+                      <label>Password / OTP</label>
+                      <button className="btn btn-link otp-btn">Click to get One Time Password (OTP)</button>
                       {
                         this.state.passwordError.length > 0 &&
-                        <span className="error-msg">{this.state.passwordError}</span>
+                        <div className="error-msg">{this.state.passwordError}</div>
                       }
                     </div>
                     <div className="login-holder">

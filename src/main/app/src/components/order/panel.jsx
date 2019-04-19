@@ -1,10 +1,11 @@
-import React, { Component } from "react";
+import React, { Component, Fragment } from "react";
 import classnames from 'classnames';
 import { withRouter } from "react-router-dom";
 import { autobind } from 'core-decorators';
 
 import * as apiService from "../../app/services";
 import Feedback from './Feedback';
+import "./order.scss";
 
 
 @autobind
@@ -58,10 +59,14 @@ class Panel extends Component {
             <div className="order-title">Order by</div>
             <div className="order-label">{this.props.clientName}</div>
           </div>
-          <div className="item">
-            <div className="order-title">Order # {this.props.orderId}</div>
-            <button className="btn btn-link" onClick={this.onOrder}>Order Details</button>
-          </div>
+          {
+            this.props.orderId &&
+            <div className="item">
+              <div className="order-title">Order # {this.props.orderId}</div>
+              <button className="btn btn-link" onClick={this.onOrder}>Order Details</button>
+            </div>
+          }
+
         </div>
         <div className="right-menu">
           <div className="stepper-item item">
@@ -118,13 +123,24 @@ class Panel extends Component {
             <img src={`./images/${this.props.url}`} className="order-img" />
           </div>
           <div className="item">
-            <div>{this.props.description}</div>
-            <button className="btn-link btn">Final Quote
-              <i className="la la-file-pdf-o file-icon" />
-            </button>
-            <div><span className="label">Expert Name: </span>
-              <span className="label-data">{this.props.supervisor}</span>
+            <div>
+              <ul>
+                {this.props.description.split("##").map(item => (<li>{item}</li>))}
+              </ul>
             </div>
+            {
+              this.props.orderId &&
+              <Fragment>
+                <button className="btn-link btn">Final Quote
+                <i className="la la-file-pdf-o file-icon" />
+                </button>
+                <div><span className="label">Expert Name: </span>
+                  <span className="label-data">{this.props.supervisor}</span>
+                </div>
+              </Fragment>
+            }
+
+
           </div>
         </div>
         <div className="right-content">
@@ -135,12 +151,12 @@ class Panel extends Component {
               <span className="label-data">{this.props.confirmDate}</span>
             </div>
           }
-
-          <div className="item">
-            <span className="label"> Start Date: </span>
-            <span className="label-data"> {this.props.startDate}</span>
-          </div>
-
+          {
+            this.props.orderId && <div className="item">
+              <span className="label"> Start Date: </span>
+              <span className="label-data"> {this.props.startDate}</span>
+            </div>
+          }
           {
             (this.props.status === "completed" && this.props.rating == 0) &&
             <div className="item">
@@ -158,7 +174,10 @@ class Panel extends Component {
                   })} /> {this.state.orderMsg}
                 </span>
               }
-              <button className="btn btn-info" onClick={this.confirmBooking}>Confirm Booking</button>
+              <div className="button-bar">
+                <button className="btn btn-link">Cancel</button>
+                <button className="btn btn-info" onClick={this.confirmBooking}>Confirm Booking</button>
+              </div>
             </div>
           }
 

@@ -31,6 +31,9 @@ class Navigation extends Component {
   redirectOrder() {
     this.props.history.push("/order");
   }
+  redirectCart(){
+    this.props.history.push("/cart");
+  }
 
   openLoginModal() {
     $("#loginWindow").modal("show");
@@ -75,7 +78,7 @@ class Navigation extends Component {
                   onClick={this.openOrders}>Orders</a>
               </li>
               <li className="nav-item">
-                <a className="nav-link cart-link">
+                <a className="nav-link cart-link" onClick={this.redirectCart}>
                   <span>{Util.getEnquiryCount()}</span>
                   <i className="fa fa-shopping-cart cart-icon" />
                 </a>

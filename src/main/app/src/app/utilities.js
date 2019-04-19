@@ -9,7 +9,7 @@ export default class Util {
 
   static updateEnquiryStorage(payload) {
     let items = [payload];
-    if (sessionStorage.enuqiry) {
+    if (sessionStorage.enquiry) {
       items = JSON.parse(sessionStorage.enquiry);
       items.push(payload);
     }
@@ -21,6 +21,6 @@ export default class Util {
     return localStorage.enqCount || 0;
   }
   static getEnquiryStorage() {
-    return sessionStorage.enuqiry ? JSON.parse(sessionStorage.enuqiry) : []
+    return sessionStorage.enquiry ? JSON.parse(sessionStorage.enquiry) : []
   }
 }

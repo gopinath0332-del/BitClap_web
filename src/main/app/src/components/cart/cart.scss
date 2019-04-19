@@ -1,0 +1,23 @@
+.cart {
+  min-height: 70vh;
+  background-color: #eee;
+
+  .loader-card{
+    margin-top: 1rem;
+  }
+  .card{
+    padding: 1rem;
+  }
+  .phone-content {
+    display: flex;
+    flex-direction: row;
+
+    p {
+      margin-right: 0.5rem;
+    }
+
+    .md-form {
+      margin: 0;
+    }
+  }
+}

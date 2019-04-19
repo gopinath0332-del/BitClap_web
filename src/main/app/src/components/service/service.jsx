@@ -256,9 +256,11 @@ class Service extends Component {
     const payload = {
       placedOn: (this.state.selectedDate || this.defaultDate).format("DD-MM-YYYY"),
       clientName: this.state.fullname,
-      description: Object.keys(this.state.selectedRequirements).map(item => `${item} - ${this.state.selectedRequirements[item]}`).join("\n"),
+      description: Object.keys(this.state.selectedRequirements).map(item => `${item} - ${this.state.selectedRequirements[item]}`).join("##"),
       status: "placed",
-      deliveryAddres: ""
+      deliveryAddres: "",
+      url: "electrical_700_400.jpg",
+      isCancellable: true
     };
     apiService.placeOrder(payload).then(response => {
       this.setState({

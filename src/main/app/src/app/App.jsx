@@ -11,6 +11,7 @@ import PageNotFound from "../components/view/404/pageNotFound";
 import Footer from "../components/view/footer/footer";
 import ScrollTop from "../components/view/nav/scrollTop";
 import Order from '../components/order/order';
+import Cart from "../components/cart/Cart";
 
 import store from "./store";
 
@@ -26,6 +27,7 @@ const AppRouter = () => (
             <Route path="/" exact component={Home} />
             <Route path="/service:id?" component={Service} />
             <Route path="/order:id?" component={Order} />
+            <Route path="/cart" component={Cart} />
             <Route path='*' exact component={PageNotFound} />
           </Switch>
         <Footer />

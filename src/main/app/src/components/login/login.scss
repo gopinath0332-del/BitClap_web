@@ -81,9 +81,12 @@ $modal-background : #4a5ab9;
               font-weight: 500;
               margin-top: 3.5rem;
             }
-
-            .form-control {
-              margin-bottom: 0.5rem;
+            .md-form{
+              margin-bottom: 1rem;
+              .otp-btn{
+                margin: 0;
+                padding: 0;
+              }
             }
 
             .error-msg {
@@ -92,8 +95,8 @@ $modal-background : #4a5ab9;
             }
 
             .login-holder {
-              position: absolute;
-              bottom: 0.5rem;
+              // position: absolute;
+              // bottom: 0.5rem;
               display: flex;
               width: 100%;
 

@@ -30,6 +30,8 @@ export const confirmOrder = () => axios.post(`${Util.getAppUrl()}/v1/confirm-ord
 
 export const getOrderById = (id) => axios.get(`${Util.getAppUrl()}/v1/order/${id}`);
 
+export const getquery = (num) => axios.get(`${Util.getAppUrl()}/v1/query/${num}`);
+
 
 /**
  * Api to login.
