@@ -22,7 +22,7 @@ export const getProjects = () => axios.get(`${Util.getAppUrl()}/v1/projects`);
 
 export const getOrders = () => axios.get(`${Util.getAppUrl()}/v1/orders`);
 
-export const placeOrder = () => axios.post(`${Util.getAppUrl()}/v1/place-order`, {});
+export const placeOrder = (payload={}) => axios.post(`${Util.getAppUrl()}/v1/place-order`, {...payload});
 
 export const sendFeedback = () => axios.post(`${Util.getAppUrl()}/v1/feedback`, {});
 

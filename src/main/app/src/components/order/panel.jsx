@@ -48,12 +48,12 @@ class Panel extends Component {
             <div className="order-title">Placed Date</div>
             <div className="order-label">{this.props.placedOn}</div>
           </div>
-          <div className="item">
+          {/* <div className="item">
             <div className="order-title">Total</div>
             <div className="order-label">
               <span>&#8377;</span>{this.props.total}
             </div>
-          </div>
+          </div> */}
           <div className="item">
             <div className="order-title">Order by</div>
             <div className="order-label">{this.props.clientName}</div>
@@ -128,10 +128,14 @@ class Panel extends Component {
           </div>
         </div>
         <div className="right-content">
-          <div className="item">
-            <span className="label"> Confirmed Date: </span>
-            <span className="label-data">{this.props.confirmDate}</span>
-          </div>
+          {
+            this.props.status !== "placed" &&
+            <div className="item">
+              <span className="label"> Confirmed Date: </span>
+              <span className="label-data">{this.props.confirmDate}</span>
+            </div>
+          }
+
           <div className="item">
             <span className="label"> Start Date: </span>
             <span className="label-data"> {this.props.startDate}</span>

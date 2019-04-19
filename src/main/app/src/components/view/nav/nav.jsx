@@ -6,6 +6,7 @@ import "./nav.scss";
 
 import * as actions from "../../../app/actions";
 import Login from "../../login/login";
+import Util from "../../../app/utilities";
 
 @connect((store) => {
   return {
@@ -75,7 +76,7 @@ class Navigation extends Component {
               </li>
               <li className="nav-item">
                 <a className="nav-link cart-link">
-                  <span>0</span>
+                  <span>{Util.getEnquiryCount()}</span>
                   <i className="fa fa-shopping-cart cart-icon" />
                 </a>
               </li>

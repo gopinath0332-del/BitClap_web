@@ -20,6 +20,7 @@ import Review from "./review";
 import DropDown from '../view/dropdown/Dropdown';
 
 import * as apiService from "../../app/services";
+import Util from '../../app/utilities';
 
 const Type = {
   "order": "Order",
@@ -252,7 +253,14 @@ class Service extends Component {
   }
 
   placeOrder() {
-    apiService.placeOrder().then(response => {
+    const payload = {
+      placedOn: (this.state.selectedDate || this.defaultDate).format("DD-MM-YYYY"),
+      clientName: this.state.fullname,
+      description: Object.keys(this.state.selectedRequirements).map(item => `${item} - ${this.state.selectedRequirements[item]}`).join("\n"),
+      status: "placed",
+      deliveryAddres: ""
+    };
+    apiService.placeOrder(payload).then(response => {
       this.setState({
         workflowErrorMsg: "",
         workflowSuccessMsg: "Order place successfully",
@@ -263,6 +271,7 @@ class Service extends Component {
         workflowSuccessMsg: "",
       });
     });
+    Util.updateEnquiryStorage(payload);
   }
 
   render() {
