@@ -34,6 +34,13 @@ class Navigation extends Component {
   openLoginModal() {
     $("#loginWindow").modal("show");
   }
+  openOrders() {
+    if (this.props.username) {
+      this.redirectOrder();
+    } else {
+      $("#loginWindow").modal("show").attr("redirect", "/order");
+    }
+  }
 
   logout() {
     this.props.dispatch(actions.clearLogin());
@@ -62,15 +69,10 @@ class Navigation extends Component {
               <li className="nav-item">
                 <a className="nav-link" onClick={this.onHome}>Home</a>
               </li>
-              {
-                this.props.username &&
-                <Fragment>
-                  <li className="nav-item">
-                    <a className="nav-link" onClick={this.redirectOrder}>Orders</a>
-                  </li>
-                </Fragment>
-              }
-
+              <li className="nav-item">
+                <a className="nav-link" data-toggle="modal"
+                  onClick={this.openOrders}>Orders</a>
+              </li>
               {
                 this.props.username ?
                   <li className="nav-item dropdown">

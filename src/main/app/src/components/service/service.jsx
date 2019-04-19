@@ -122,12 +122,12 @@ class Service extends Component {
       hasError = true;
     }
 
-    if (!address) {
+    /*if (!address) {
       $(this.address).addClass("invalid");
       hasError = true;
-    }
+    }*/
 
-    if (!validator.isEmail(email)) {
+    if (email && !validator.isEmail(email)) {
       $(this.email).addClass("invalid");
       hasError = true;
     }
@@ -565,7 +565,7 @@ class Service extends Component {
                       </div>
                       <div className="tab-gap" />
                       <div className="tab-pane active show card" id="reviews-pane">
-                        <Review items={this.props.service.reviews || []}/>
+                        <Review items={this.props.service.reviews || []} />
                       </div>
                     </div>
                   </div>

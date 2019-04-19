@@ -2,6 +2,7 @@ import React, { Component } from "react"
 import "./login.scss";
 import { autobind } from 'core-decorators';
 import { connect } from "react-redux";
+import { withRouter } from "react-router-dom";
 
 import * as service from "../../app/services";
 import * as actions from "../../app/actions";
@@ -87,6 +88,12 @@ class Login extends Component {
     }
     service.doLogin({ username, password }).then(({ data }) => {
       console.log("data -- ", data);
+      const redirectUrl = $("#loginWindow").attr("redirect");
+      this.props.dispatch(actions.setLoginName({ name: username }));
+      if(redirectUrl){
+        $("#loginWindow").removeAttr("redirect");
+        this.props.history.push(redirectUrl);
+      }
     }).catch(e => {
       this.setState({
         loginValidtion: "Server Error. Please Try Again!"
@@ -183,4 +190,4 @@ class Login extends Component {
   }
 }
 
-export default Login;
+export default withRouter(Login);
