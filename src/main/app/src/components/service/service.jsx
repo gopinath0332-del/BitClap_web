@@ -271,7 +271,7 @@ class Service extends Component {
         workflowSuccessMsg: "",
       });
     });
-    Util.updateEnquiryStorage(payload);
+    this.props.dispatch(actions.updateEnqCount(payload));
   }
 
   render() {

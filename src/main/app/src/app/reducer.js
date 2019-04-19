@@ -8,7 +8,8 @@ const defaultState = {
     username: sessionStorage.getItem("username") || null,
     showLogin: false,
     reviews: [],
-    projects: []
+    projects: [],
+    enquiry: []
   },
   currentService: {},
   services: []
@@ -23,13 +24,23 @@ export default function reducer(state = defaultState, action) {
           services: action.payload
         };
       }
-      case actionTypes.UPDATE_PROJECTS:
+    case actionTypes.UPDATE_PROJECTS:
       {
         return {
           ...state,
           app: {
             ...state.app,
             projects: action.payload
+          }
+        };
+      }
+    case actionTypes.UPDATE_ENQUIRY_COUNT:
+      {
+        return {
+          ...state,
+          app: {
+            ...state.app,
+            enquiry: [...state.app.enquiry, action.payload]
           }
         };
       }
@@ -63,7 +74,7 @@ export default function reducer(state = defaultState, action) {
           }
         };
       }
-      case actionTypes.HIDE_LOGIN:
+    case actionTypes.HIDE_LOGIN:
       {
         return {
           ...state,

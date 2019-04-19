@@ -7,6 +7,7 @@ import {
 } from './services';
 
 import * as data from "./data";
+import Util from "./utilities";
 
 /**
  * Method to set login/user name
@@ -83,6 +84,14 @@ export const updateProjects = (payload) => ({
   type: actionTypes.UPDATE_PROJECTS,
   payload
 });
+
+export const updateEnqCount = (payload) => {
+  Util.updateEnquiryStorage(payload);
+  return {
+    type: actionTypes.UPDATE_ENQUIRY_COUNT,
+    payload
+  };
+};
 
 /**
  * Method to fetch services
