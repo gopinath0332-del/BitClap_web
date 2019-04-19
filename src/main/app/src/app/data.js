@@ -143,6 +143,30 @@ export const service = {
     rdate: "29-12-2018",
     comment: "his was nice in buy. this was nice in buy. this was nice in",
     refid: "3"
+  },{
+    userid: 1,
+    userimg: "image",
+    orating: 4.5,
+    sname: "nktailor",
+    rdate: "29-12-2018",
+    comment: "his was nice in buy. this was nice in buy. this was nice in",
+    refid: "2"
+  },{
+    userid: 2,
+    userimg: "image",
+    orating: 3,
+    sname: "Sasi",
+    rdate: "29-12-2018",
+    comment: "his was nice in buy. this was nice in buy. this was nice in",
+    refid: "3"
+  },{
+    userid: 2,
+    userimg: "image",
+    orating: 3.5,
+    sname: "Ball",
+    rdate: "29-12-2018",
+    comment: "his was nice in buy. this was nice in buy. this was nice in",
+    refid: "3"
   }]
 };
 
