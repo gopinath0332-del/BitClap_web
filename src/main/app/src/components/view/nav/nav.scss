@@ -1,20 +1,41 @@
-.navbar-dark{
-  .navbar-brand{
+.navbar-dark {
+  .navbar-brand {
     color: #fff !important;
     cursor: pointer;
   }
-  .navbar-nav{
-    .nav-item.dropdown{
-      .dropdown-menu{
-        .dropdown-item{
-          &:hover{
+
+  .navbar-nav {
+    .nav-item.dropdown {
+      .dropdown-menu {
+        .dropdown-item {
+          &:hover {
             background-color: #bed1f1;
           }
         }
       }
     }
-    #navBarUsernameOptions{
-        text-transform: capitalize;
+
+    .cart-link {
+      padding: 0;
+      padding-right: 0.5rem;
+
+      span {
+        position: relative;
+        bottom: 11px;
+        left: 28px;
+        color: black;
+        font-weight: 700;
+      }
+
+      .cart-icon {
+        font-size: 2.5rem;
+      }
+    }
+
+    #navBarUsernameOptions {
+      text-transform: capitalize;
     }
   }
+
+
 }

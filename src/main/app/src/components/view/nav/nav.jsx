@@ -73,6 +73,12 @@ class Navigation extends Component {
                 <a className="nav-link" data-toggle="modal"
                   onClick={this.openOrders}>Orders</a>
               </li>
+              <li className="nav-item">
+                <a className="nav-link cart-link">
+                  <span>0</span>
+                  <i className="fa fa-shopping-cart cart-icon" />
+                </a>
+              </li>
               {
                 this.props.username ?
                   <li className="nav-item dropdown">
@@ -90,9 +96,6 @@ class Navigation extends Component {
                       onClick={this.openLoginModal}>Login/Signup</a>
                   </li>
               }
-              <li className="nav-item">
-                <a className="nav-link" onClick={this.redirectUser}>Help</a>
-              </li>
             </ul>
           </div>
           <Login />
