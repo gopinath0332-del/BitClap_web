@@ -1,10 +1,17 @@
 import React, { Component } from "react";
 import { autobind } from 'core-decorators';
+import { connect } from "react-redux";
+
 import * as service from "../../../app/services";
-
-
+import * as actions from "../../../app/actions";
 import "./login.scss";
+import Util from '../../../app/utilities';
 
+@connect((store) => {
+  return {
+    ...store.app,
+  };
+})
 @autobind
 class Login extends Component {
   login() {
@@ -18,7 +25,11 @@ class Login extends Component {
       $(this.password).addClass("invalid");
       return;
     }
-    service.doAdminLogin({username, password}).then().catch();
+    service.doAdminLogin({username, password}).then(({data})=>{
+      this.props.dispatch(actions.setAdminName(username));
+    }).catch(e=>{
+      this.props.dispatch(actions.setAdminName(username));
+    });
   }
   render() {
     return (

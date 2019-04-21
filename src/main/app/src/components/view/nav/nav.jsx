@@ -10,7 +10,10 @@ import Util from "../../../app/utilities";
 
 @connect((store) => {
   return {
-    ...store.app
+    ...store.app,
+    admin: {
+      ...store.admin
+    }
   };
 })
 @autobind
@@ -18,7 +21,7 @@ class Navigation extends Component {
   constructor(args) {
     super(args);
     this.state = {
-      isLogin: this.props.location.pathname === "/admin"
+      isAdmin: this.props.location.pathname === "/admin"
     };
   }
 
@@ -27,7 +30,7 @@ class Navigation extends Component {
   }
 
   onHome() {
-    this.props.history.push("/");
+    !this.state.isAdmin && this.props.history.push("/");
   }
 
   redirectServices() {
@@ -63,6 +66,10 @@ class Navigation extends Component {
       this.props.dispatch(actions.hideLogin());
     });
   }
+  adminLogOut(){
+    this.props.dispatch(actions.clearLogin());
+    setTimeout(() => window.location.reload(), 10);
+  }
 
   render() {
     return (
@@ -74,44 +81,64 @@ class Navigation extends Component {
             aria-label="Toggle navigation">
             <span className="navbar-toggler-icon" />
           </button>
-          {
-            !this.state.isLogin &&
 
-            <div className="collapse navbar-collapse" id="navbarResponsive">
-              <ul className="navbar-nav ml-auto">
-                <li className="nav-item">
-                  <a className="nav-link" onClick={this.onHome}>Home</a>
-                </li>
-                <li className="nav-item">
-                  <a className="nav-link" data-toggle="modal"
-                    onClick={this.openOrders}>Orders</a>
-                </li>
-                <li className="nav-item">
-                  <a className="nav-link cart-link" onClick={this.redirectCart}>
-                    <span>{Util.getEnquiryCount()}</span>
-                    <i className="fa fa-shopping-cart cart-icon" />
-                  </a>
-                </li>
-                {
-                  this.props.username ?
-                    <li className="nav-item dropdown">
-                      <a className="nav-link dropdown-toggle" href="#" id="navBarUsernameOptions" data-toggle="dropdown"
-                        aria-haspopup="true" aria-expanded="false">
-                        {this.props.username}
-                      </a>
-                      <div className="dropdown-menu dropdown-menu-right" aria-labelledby="navBarUsernameOptions">
-                        <a className="dropdown-item" onClick={this.logout}>Log Out</a>
-                      </div>
-
-                    </li> :
+          <div className="collapse navbar-collapse" id="navbarResponsive">
+            <ul className="navbar-nav ml-auto">
+              {
+                !this.state.isAdmin ?
+                  <Fragment>
+                    <li className="nav-item">
+                      <a className="nav-link" onClick={this.onHome}>Home</a>
+                    </li>
                     <li className="nav-item">
                       <a className="nav-link" data-toggle="modal"
-                        onClick={this.openLoginModal}>Login/Signup</a>
+                        onClick={this.openOrders}>Orders</a>
                     </li>
-                }
-              </ul>
-            </div>
-          }
+                    <li className="nav-item">
+                      <a className="nav-link cart-link" onClick={this.redirectCart}>
+                        <span>{Util.getEnquiryCount()}</span>
+                        <i className="fa fa-shopping-cart cart-icon" />
+                      </a>
+                    </li>
+                    {
+                      this.props.username ?
+                        <li className="nav-item dropdown">
+                          <a className="nav-link dropdown-toggle" href="#" id="navBarUsernameOptions" data-toggle="dropdown"
+                            aria-haspopup="true" aria-expanded="false">
+                            {this.props.username}
+                          </a>
+                          <div className="dropdown-menu dropdown-menu-right" aria-labelledby="navBarUsernameOptions">
+                            <a className="dropdown-item" onClick={this.logout}>Log Out</a>
+                          </div>
+
+                        </li> :
+                        <li className="nav-item">
+                          <a className="nav-link" data-toggle="modal"
+                            onClick={this.openLoginModal}>Login/Signup</a>
+                        </li>
+                    }
+                  </Fragment> :
+                  <Fragment>
+                    {
+                      this.props.admin.logged &&
+                      <Fragment>
+                        <li className="nav-item">
+                          <span className="nav-link">
+                            {this.props.admin.logged}
+                          </span>
+                        </li>
+                        <li className="nav-item">
+                          <a className="nav-link" onClick={this.adminLogOut}>
+                            Logout
+                          </a>
+                        </li>
+                      </Fragment>
+
+                    }
+                  </Fragment>
+              }
+            </ul>
+          </div>
           <Login />
         </div>
       </nav>

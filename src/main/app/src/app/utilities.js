@@ -23,4 +23,13 @@ export default class Util {
   static getEnquiryStorage() {
     return sessionStorage.enquiry ? JSON.parse(sessionStorage.enquiry) : []
   }
+  static setAdminLogin(name) {
+    sessionStorage.setItem("adminLogin", name);
+  }
+  static getAdminLogin() {
+    return sessionStorage.adminLogin || null;
+  }
+  static cleanAdminLogin(){
+    sessionStorage.removeItem("adminLogin");
+  }
 }

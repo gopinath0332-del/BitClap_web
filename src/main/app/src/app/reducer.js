@@ -1,7 +1,9 @@
 import * as actionTypes from "./actionTypes";
+import Util from "./utilities";
 import {
   reviews
 } from './data';
+
 
 const defaultState = {
   app: {
@@ -12,7 +14,10 @@ const defaultState = {
     enquiry: []
   },
   currentService: {},
-  services: []
+  services: [],
+  admin:{
+    logged: Util.getAdminLogin()
+  }
 };
 
 export default function reducer(state = defaultState, action) {
@@ -54,6 +59,16 @@ export default function reducer(state = defaultState, action) {
           }
         };
       }
+      case actionTypes.SET_ADMIN_NAME:
+      {
+        return {
+          ...state,
+          admin: {
+            ...state.admin,
+            logged: action.payload
+          }
+        };
+      }
     case actionTypes.CLEAR_LOGIN_NAME:
       {
         return {
@@ -61,6 +76,10 @@ export default function reducer(state = defaultState, action) {
           app: {
             ...state.app,
             username: null
+          },
+          admin: {
+            ...state.admin,
+            logged: null
           }
         };
       }

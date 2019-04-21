@@ -22,12 +22,22 @@ export const setLoginName = payload => {
   };
 };
 
+export const setAdminName = payload => {
+  Util.setAdminLogin(payload);
+  return {
+    type: actionTypes.SET_ADMIN_NAME,
+    payload
+  };
+};
+
+
 /**
  * Method to clear login name and other details
  * @returns {{type: string}}
  */
 export const clearLogin = () => {
   sessionStorage.removeItem("username");
+  Util.cleanAdminLogin();
   return {
     type: actionTypes.CLEAR_LOGIN_NAME
   };
