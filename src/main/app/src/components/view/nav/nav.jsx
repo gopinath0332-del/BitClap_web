@@ -25,6 +25,12 @@ class Navigation extends Component {
     };
   }
 
+  componentDidMount() {
+    $("#loginWindow").on('hidden.bs.modal', () => {
+      this.props.dispatch(actions.hideLogin());
+    });
+  }
+
   UNSAFE_componentWillReceiveProps(nextProps) {
     nextProps.showLogin && this.openLoginModal();
   }
@@ -60,13 +66,8 @@ class Navigation extends Component {
     this.props.history.push("/");
     setTimeout(() => window.location.reload(), 10);
   }
-
-  componentDidMount() {
-    $("#loginWindow").on('hidden.bs.modal', () => {
-      this.props.dispatch(actions.hideLogin());
-    });
-  }
-  adminLogOut(){
+  
+  adminLogOut() {
     this.props.dispatch(actions.clearLogin());
     setTimeout(() => window.location.reload(), 10);
   }

@@ -115,8 +115,10 @@ class Order extends Component {
                   }
                   {
                     this.state.orders.map(item => (<Panel {...item}
+                      isAdmin={this.props.isAdmin}
                       onOrderDetail={this.onOrderDetail}
                       refreshOrders={this.fetchOrders}
+                      updateOrder={this.props.updateOrder}
                       key={item.id} />))
                   }
 
@@ -128,5 +130,9 @@ class Order extends Component {
     );
   }
 }
+
+Order.defaultProps = {
+  isAdmin: false
+};
 
 export default withRouter(Order);

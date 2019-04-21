@@ -35,6 +35,10 @@ class Panel extends Component {
     });
   }
 
+  redirectUpdateOrder() {
+    this.props.updateOrder && this.props.updateOrder(this.props.id);
+  }
+
   onReview() {
     this.setState({
       showFeedback: !this.state.showFeedback
@@ -176,6 +180,10 @@ class Panel extends Component {
               }
               <div className="button-bar">
                 <button className="btn btn-link">Cancel</button>
+                {
+                  this.props.isAdmin && <button className="btn btn-primary" onClick={this.redirectUpdateOrder}>Update Order</button>
+                }
+
                 <button className="btn btn-info" onClick={this.confirmBooking}>Confirm Booking</button>
               </div>
             </div>
