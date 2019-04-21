@@ -162,6 +162,12 @@ class Panel extends Component {
             </div>
           }
           {
+            (this.props.status !== "completed" && this.props.status !== "placed" && this.props.isAdmin) &&
+            <div className="item">
+              <button className="btn btn-primary" onClick={this.redirectUpdateOrder}>Update Order</button>
+            </div>
+          }
+          {
             (this.props.status === "completed" && this.props.rating == 0) &&
             <div className="item">
               <button className="btn btn-link" onClick={this.onReview}>Write Review</button>
