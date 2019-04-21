@@ -24,13 +24,15 @@ export const getOrders = () => axios.get(`${Util.getAppUrl()}/v1/orders`);
 
 export const placeOrder = (payload={}) => axios.post(`${Util.getAppUrl()}/v1/place-order`, {...payload});
 
-export const sendFeedback = () => axios.post(`${Util.getAppUrl()}/v1/feedback`, {});
+export const sendFeedback = (payload) => axios.post(`${Util.getAppUrl()}/v1/feedback`, payload);
 
-export const confirmOrder = () => axios.post(`${Util.getAppUrl()}/v1/confirm-order`, {});
+export const confirmOrder = (payload) => axios.post(`${Util.getAppUrl()}/v1/confirm-order`, payload);
 
 export const getOrderById = (id) => axios.get(`${Util.getAppUrl()}/v1/order/${id}`);
 
 export const getquery = (num) => axios.get(`${Util.getAppUrl()}/v1/query/${num}`);
+
+export const doAdminLogin = (payload) => axios.post(`${Util.getAppUrl()}/v1/admin/login`, payload);
 
 
 /**

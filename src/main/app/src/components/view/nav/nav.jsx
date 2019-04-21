@@ -15,6 +15,12 @@ import Util from "../../../app/utilities";
 })
 @autobind
 class Navigation extends Component {
+  constructor(args) {
+    super(args);
+    this.state = {
+      isLogin: this.props.location.pathname === "/admin"
+    };
+  }
 
   UNSAFE_componentWillReceiveProps(nextProps) {
     nextProps.showLogin && this.openLoginModal();
@@ -31,7 +37,7 @@ class Navigation extends Component {
   redirectOrder() {
     this.props.history.push("/order");
   }
-  redirectCart(){
+  redirectCart() {
     this.props.history.push("/cart");
   }
 
@@ -68,40 +74,44 @@ class Navigation extends Component {
             aria-label="Toggle navigation">
             <span className="navbar-toggler-icon" />
           </button>
-          <div className="collapse navbar-collapse" id="navbarResponsive">
-            <ul className="navbar-nav ml-auto">
-              <li className="nav-item">
-                <a className="nav-link" onClick={this.onHome}>Home</a>
-              </li>
-              <li className="nav-item">
-                <a className="nav-link" data-toggle="modal"
-                  onClick={this.openOrders}>Orders</a>
-              </li>
-              <li className="nav-item">
-                <a className="nav-link cart-link" onClick={this.redirectCart}>
-                  <span>{Util.getEnquiryCount()}</span>
-                  <i className="fa fa-shopping-cart cart-icon" />
-                </a>
-              </li>
-              {
-                this.props.username ?
-                  <li className="nav-item dropdown">
-                    <a className="nav-link dropdown-toggle" href="#" id="navBarUsernameOptions" data-toggle="dropdown"
-                      aria-haspopup="true" aria-expanded="false">
-                      {this.props.username}
-                    </a>
-                    <div className="dropdown-menu dropdown-menu-right" aria-labelledby="navBarUsernameOptions">
-                      <a className="dropdown-item" onClick={this.logout}>Log Out</a>
-                    </div>
+          {
+            !this.state.isLogin &&
 
-                  </li> :
-                  <li className="nav-item">
-                    <a className="nav-link" data-toggle="modal"
-                      onClick={this.openLoginModal}>Login/Signup</a>
-                  </li>
-              }
-            </ul>
-          </div>
+            <div className="collapse navbar-collapse" id="navbarResponsive">
+              <ul className="navbar-nav ml-auto">
+                <li className="nav-item">
+                  <a className="nav-link" onClick={this.onHome}>Home</a>
+                </li>
+                <li className="nav-item">
+                  <a className="nav-link" data-toggle="modal"
+                    onClick={this.openOrders}>Orders</a>
+                </li>
+                <li className="nav-item">
+                  <a className="nav-link cart-link" onClick={this.redirectCart}>
+                    <span>{Util.getEnquiryCount()}</span>
+                    <i className="fa fa-shopping-cart cart-icon" />
+                  </a>
+                </li>
+                {
+                  this.props.username ?
+                    <li className="nav-item dropdown">
+                      <a className="nav-link dropdown-toggle" href="#" id="navBarUsernameOptions" data-toggle="dropdown"
+                        aria-haspopup="true" aria-expanded="false">
+                        {this.props.username}
+                      </a>
+                      <div className="dropdown-menu dropdown-menu-right" aria-labelledby="navBarUsernameOptions">
+                        <a className="dropdown-item" onClick={this.logout}>Log Out</a>
+                      </div>
+
+                    </li> :
+                    <li className="nav-item">
+                      <a className="nav-link" data-toggle="modal"
+                        onClick={this.openLoginModal}>Login/Signup</a>
+                    </li>
+                }
+              </ul>
+            </div>
+          }
           <Login />
         </div>
       </nav>

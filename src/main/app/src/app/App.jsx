@@ -12,8 +12,10 @@ import Footer from "../components/view/footer/footer";
 import ScrollTop from "../components/view/nav/scrollTop";
 import Order from '../components/order/order';
 import Cart from "../components/cart/Cart";
+import AdminLogin from "../components/admin/login/Login";
 
 import store from "./store";
+import Util from './utilities';
 
 
 
@@ -28,6 +30,7 @@ const AppRouter = () => (
             <Route path="/service:id?" component={Service} />
             <Route path="/order:id?" component={Order} />
             <Route path="/cart" component={Cart} />
+            <Route path="/admin" component={AdminLogin} />
             <Route path='*' exact component={PageNotFound} />
           </Switch>
         <Footer />
