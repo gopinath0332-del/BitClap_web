@@ -1,5 +1,5 @@
 import React, { Component, Fragment } from "react";
-import { ScaleLoader } from "react-spinners";
+import { PulseLoader } from "react-spinners";
 import classnames from 'classnames';
 
 
@@ -35,9 +35,9 @@ class OrderDetail extends Component {
           </div>
           {
             this.state.loader ?
-              <ScaleLoader
+              <PulseLoader
                 sizeUnit={"px"}
-                size={150}
+                size={15}
                 color={'#2bbbad'}
                 loading={this.state.loader}
               /> :

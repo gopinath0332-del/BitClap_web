@@ -74,20 +74,19 @@ export const service = {
   requirements: [{
     "id": 11,
     "label": "Doors / Windows",
-    "options":["Replacement"]
-  },{
+    "options": ["Replacement"]
+  }, {
     "id": 12,
     "label": "Lock's",
-    "options":["Service","Installation","Replacement"]
-  }
-  ,{
+    "options": ["Service", "Installation", "Replacement"]
+  }, {
     "id": 13,
     "label": "Interiors"
-  },{
+  }, {
     "id": 14,
     "label": "Others"
   }],
-  projects:[{
+  projects: [{
     customer: "sundeep",
     bookedOn: "Jan 30, 2019",
     expert: "Ram",
@@ -106,19 +105,19 @@ export const service = {
   faqs: [{
     question: "Why Bitclap?",
     answer: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam"
-  },{
+  }, {
     question: "How to schedule?",
     answer: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam"
-  },{
+  }, {
     question: "Why Bitclap?",
     answer: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam"
-  },{
+  }, {
     question: "How to schedule?",
     answer: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam"
-  },{
+  }, {
     question: "Why Bitclap?",
     answer: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam"
-  },{
+  }, {
     question: "How to schedule?",
     answer: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam"
   }],
@@ -130,7 +129,7 @@ export const service = {
     rdate: "29-12-2018",
     comment: "his was nice in buy. this was nice in buy. this was nice in",
     refid: "2"
-  },{
+  }, {
     userid: 2,
     userimg: "image",
     orating: 3,
@@ -138,7 +137,7 @@ export const service = {
     rdate: "29-12-2018",
     comment: "his was nice in buy. this was nice in buy. this was nice in",
     refid: "3"
-  },{
+  }, {
     userid: 2,
     userimg: "image",
     orating: 3.5,
@@ -146,7 +145,7 @@ export const service = {
     rdate: "29-12-2018",
     comment: "his was nice in buy. this was nice in buy. this was nice in",
     refid: "3"
-  },{
+  }, {
     userid: 1,
     userimg: "image",
     orating: 4.5,
@@ -154,7 +153,7 @@ export const service = {
     rdate: "29-12-2018",
     comment: "his was nice in buy. this was nice in buy. this was nice in",
     refid: "2"
-  },{
+  }, {
     userid: 2,
     userimg: "image",
     orating: 3,
@@ -162,7 +161,7 @@ export const service = {
     rdate: "29-12-2018",
     comment: "his was nice in buy. this was nice in buy. this was nice in",
     refid: "3"
-  },{
+  }, {
     userid: 2,
     userimg: "image",
     orating: 3.5,
@@ -182,7 +181,7 @@ export const reviews = [{
   rdate: "29-12-2018",
   comment: "his was nice in buy. this was nice in buy. this was nice in",
   refid: "2"
-},{
+}, {
   userid: 2,
   userimg: "image",
   orating: 3,
@@ -190,7 +189,7 @@ export const reviews = [{
   rdate: "29-12-2018",
   comment: "his was nice in buy. this was nice in buy. this was nice in",
   refid: "3"
-},{
+}, {
   userid: 2,
   userimg: "image",
   orating: 3.5,
@@ -198,7 +197,7 @@ export const reviews = [{
   rdate: "29-12-2018",
   comment: "his was nice in buy. this was nice in buy. this was nice in",
   refid: "3"
-},{
+}, {
   userid: 1,
   userimg: "image",
   orating: 4.5,
@@ -206,7 +205,7 @@ export const reviews = [{
   rdate: "29-12-2018",
   comment: "his was nice in buy. this was nice in buy. this was nice in",
   refid: "2"
-},{
+}, {
   userid: 2,
   userimg: "image",
   orating: 3,
@@ -214,7 +213,7 @@ export const reviews = [{
   rdate: "29-12-2018",
   comment: "his was nice in buy. this was nice in buy. this was nice in",
   refid: "3"
-},{
+}, {
   userid: 2,
   userimg: "image",
   orating: 3.5,
@@ -222,7 +221,7 @@ export const reviews = [{
   rdate: "29-12-2018",
   comment: "his was nice in buy. this was nice in buy. this was nice in",
   refid: "3"
-},{
+}, {
   userid: 1,
   userimg: "image",
   orating: 4.5,
@@ -230,7 +229,7 @@ export const reviews = [{
   rdate: "29-12-2018",
   comment: "his was nice in buy. this was nice in buy. this was nice in",
   refid: "2"
-},{
+}, {
   userid: 2,
   userimg: "image",
   orating: 3,
@@ -238,7 +237,7 @@ export const reviews = [{
   rdate: "29-12-2018",
   comment: "his was nice in buy. this was nice in buy. this was nice in",
   refid: "3"
-},{
+}, {
   userid: 2,
   userimg: "image",
   orating: 3.5,
@@ -246,7 +245,7 @@ export const reviews = [{
   rdate: "29-12-2018",
   comment: "his was nice in buy. this was nice in buy. this was nice in",
   refid: "3"
-},{
+}, {
   userid: 1,
   userimg: "image",
   orating: 4.5,
@@ -254,7 +253,7 @@ export const reviews = [{
   rdate: "29-12-2018",
   comment: "his was nice in buy. this was nice in buy. this was nice in",
   refid: "2"
-},{
+}, {
   userid: 2,
   userimg: "image",
   orating: 3,
@@ -262,7 +261,7 @@ export const reviews = [{
   rdate: "29-12-2018",
   comment: "his was nice in buy. this was nice in buy. this was nice in",
   refid: "3"
-},{
+}, {
   userid: 2,
   userimg: "image",
   orating: 3.5,
@@ -270,7 +269,7 @@ export const reviews = [{
   rdate: "29-12-2018",
   comment: "his was nice in buy. this was nice in buy. this was nice in",
   refid: "3"
-},{
+}, {
   userid: 1,
   userimg: "image",
   orating: 4.5,
@@ -278,7 +277,7 @@ export const reviews = [{
   rdate: "29-12-2018",
   comment: "his was nice in buy. this was nice in buy. this was nice in",
   refid: "2"
-},{
+}, {
   userid: 2,
   userimg: "image",
   orating: 3,
@@ -286,7 +285,7 @@ export const reviews = [{
   rdate: "29-12-2018",
   comment: "his was nice in buy. this was nice in buy. this was nice in",
   refid: "3"
-},{
+}, {
   userid: 2,
   userimg: "image",
   orating: 3.5,
@@ -310,7 +309,7 @@ export const orders = [{
   status: "processing",
   deliveryAddres: "Lorem ipsum ",
   isCancellable: true
-},{
+}, {
   id: 1,
   placedOn: "2 January 2019",
   total: "100",
@@ -325,7 +324,7 @@ export const orders = [{
   rating: 0,
   deliveryAddres: "Lorem ipsum ",
   isCancellable: true
-},{
+}, {
   id: 2,
   placedOn: "2 January 2019",
   total: "100",
@@ -341,7 +340,7 @@ export const orders = [{
   isCancellable: true
 }];
 
-export const orderDetail ={
+export const orderDetail = {
   id: "404-456-23",
   placedOn: "2 January 2019",
   status: "completed",
@@ -353,25 +352,26 @@ export const orderDetail ={
   remarks: "Customer remarks about order",
   address: "Lorem ipsum",
   details: [{
-    label: "Placed on 2 January 2019",
-    status: "completed"
-  },{
-    label: "Accepted on 3 January 2019",
-    status: "completed"
-  },
-  {
-    label: "Request expert visit",
-    status: "in-progress"
-  },{
-    label: "Review & confirm Booking",
-    status: null
-  },{
-    label: "Review & confirm Booking",
-    status: null
-  },{
-    label: "Order completed",
-    status: null
-  }]
+      label: "Placed on 2 January 2019",
+      status: "completed"
+    }, {
+      label: "Accepted on 3 January 2019",
+      status: "completed"
+    },
+    {
+      label: "Request expert visit",
+      status: "in-progress"
+    }, {
+      label: "Review & confirm Booking",
+      status: null
+    }, {
+      label: "Review & confirm Booking",
+      status: null
+    }, {
+      label: "Order completed",
+      status: null
+    }
+  ]
 };
 
 
@@ -379,36 +379,72 @@ export const homeProjects = [{
   imgUrl: "./images/painting_700_400.jpg",
   sid: 1,
   sname: "Carpenting"
-},{
+}, {
   imgUrl: "./images/cctv_700_400.jpg",
   sid: 2,
   sname: "Plumbing"
-},{
+}, {
   imgUrl: "./images/700x450.png",
   sid: 3,
   sname: "Carpenting"
-},{
+}, {
   imgUrl: "./images/700x450.png",
   sid: 3,
   sname: "Carpenting"
-},{
+}, {
   imgUrl: "./images/700x450.png",
   sid: 3,
   sname: "Carpenting"
-},{
+}, {
   imgUrl: "./images/700x450.png",
   sid: 3,
   sname: "Carpenting"
-},{
+}, {
   imgUrl: "./images/700x450.png",
   sid: 3,
   sname: "Carpenting"
-},{
+}, {
   imgUrl: "./images/700x450.png",
   sid: 3,
   sname: "Carpenting"
-},{
+}, {
   imgUrl: "./images/700x450.png",
   sid: 3,
   sname: "Carpenting"
 }];
+
+
+export const adminOrderDetail = {
+  id: "404-456-23",
+  placedOn: "2 January 2019",
+  name: "customer-name",
+  status: "completed",
+  confirmDate: "20 March 2019",
+  startDate: "21 March 2019",
+  supervisor: "Ragu - 00000",
+  jobDesc: "Lorem ipsum job description",
+  eta: "22 March 2019",
+  remarks: "Customer remarks about order",
+  address: "Lorem ipsum",
+  details: [{
+      label: "Placed on 2 January 2019",
+      status: "completed"
+    }, {
+      label: "Accepted on 3 January 2019",
+      status: "completed"
+    },
+    {
+      label: "Request expert visit",
+      status: "in-progress"
+    }, {
+      label: "Review & confirm Booking",
+      status: null
+    }, {
+      label: "Review & confirm Booking",
+      status: null
+    }, {
+      label: "Order completed",
+      status: null
+    }
+  ]
+};

@@ -1,0 +1,46 @@
+import React, { Component, Fragment } from "react";
+import { autobind } from 'core-decorators';
+import * as services from "../../../app/services";
+
+
+class Info extends Component {
+  render() {
+    return (<div className="order-info card">
+      <div className="order-title card-title">
+        <i className="la la-long-arrow-left" onClick={this.props.onBack} />
+        <h4 className="detail-title">Order Info {`- #${this.props.id}`}</h4>
+      </div>
+      <div className="card-body">
+        <div className="col col-md-12">
+          <div className="row">
+            <div className="col col-md-6">
+              <label> Customer Name: </label>
+              <div>{this.props.name}</div>
+            </div>
+            <div className="col col-md-6">
+              <label> Booking Date: </label>
+              <div>{this.props.startDate}</div>
+            </div>
+          </div>
+          <div className="row">
+            <div className="col col-md-6">
+              <label> Job Description: </label>
+              <div>{this.props.jobDesc}</div>
+            </div>
+            <div className="col col-md-6">
+              <label> Customer Remarks: </label>
+              <div>{this.props.remarks}</div>
+            </div>
+          </div>
+          <div className="row">
+            <div className="col col-md-12">
+              {this.props.address}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>);
+  }
+}
+
+export default Info;

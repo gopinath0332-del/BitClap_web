@@ -1,7 +1,7 @@
 import React, { Component, Fragment } from "react";
 import classNames from 'classnames';
 import { autobind } from "core-decorators";
-import { ScaleLoader } from "react-spinners";
+import { PulseLoader } from "react-spinners";
 import { withRouter } from "react-router-dom";
 import queryString from "query-string";
 
@@ -106,9 +106,9 @@ class Order extends Component {
                 <div className="col col-md-10 order-list">
                   {
                     this.state.loader &&
-                    <ScaleLoader
+                    <PulseLoader
                       sizeUnit={"px"}
-                      size={150}
+                      size={15}
                       color={'#2bbbad'}
                       loading={this.state.loader}
                     />

@@ -36,6 +36,8 @@ export const doAdminLogin = (payload) => axios.post(`${Util.getAppUrl()}/v1/admi
 
 export const getAdminOrders = () => axios.get(`${Util.getAppUrl()}/v1/admin/orders`);
 
+export const getAdminOrderbyId = (id) => axios.get(`${Util.getAppUrl()}/v1/admin/order/${id}`);
+
 
 /**
  * Api to login.

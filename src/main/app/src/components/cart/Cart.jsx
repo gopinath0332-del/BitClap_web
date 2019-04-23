@@ -1,7 +1,7 @@
 import React, { Component, Fragment } from "react";
 import { autobind } from 'core-decorators';
 import * as validator from "validator";
-import { ScaleLoader } from "react-spinners";
+import { PulseLoader } from "react-spinners";
 
 
 import "./cart.scss";
@@ -62,9 +62,9 @@ class Enquiry extends Component {
 
       {
         this.state.loader && <div className="card loader-card">
-          <ScaleLoader
+          <PulseLoader
             sizeUnit={"px"}
-            size={150}
+            size={15}
             color={'#2bbbad'}
             loading={this.state.loader}
           />

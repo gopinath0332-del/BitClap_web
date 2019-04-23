@@ -6,6 +6,8 @@ import { autobind } from 'core-decorators';
 
 import * as services from "../../../app/services";
 import Order from "../../order/order";
+import Detail from "../details/Details";
+
 
 @autobind
 class AdminOrders extends Component {
@@ -20,17 +22,21 @@ class AdminOrders extends Component {
   componentDidMount() {
     services.getAdminOrders();
   }
-  updateOrder(selectedOrderId){
-    this.setState({selectedOrderId});
+  updateOrder(selectedOrderId) {
+    this.setState({ selectedOrderId });
+  }
+  onBack() {
+    this.setState({ selectedOrderId: null });
   }
   render() {
     return (
       <Fragment>
         {
           this.state.selectedOrderId != null ?
-            <div>Order detail</div> :
+            <Detail id={this.state.selectedOrderId}
+              onBack={this.onBack} /> :
             <Order isAdmin
-            updateOrder={this.updateOrder} />
+              updateOrder={this.updateOrder} />
         }
 
       </Fragment>
