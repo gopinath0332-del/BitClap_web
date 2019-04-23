@@ -89,7 +89,6 @@
 
     .bs-stepper {
       .bs-stepper-header {
-
         .step {
           .step-trigger {
             padding: 0;
@@ -129,6 +128,24 @@
             background-color: #2bbbad;
           }
         }
+      }
+      .bs-stepper-content{
+        width: 100%;
+      }
+    }
+
+    .workflow-info{
+      .col{
+        padding: 0;
+      }
+      .update{
+        cursor: pointer !important;
+      }
+      .md-form{
+        margin-top: 1rem;
+      }
+      .button-bar{
+        text-align: right;
       }
     }
   }

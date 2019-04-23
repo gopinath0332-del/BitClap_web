@@ -37,13 +37,38 @@ class Workflow extends Component {
                     </div>
                     <div className="line" />
                     <div className="step active">
-                      <div className="step-trigger">
+                      <div className="step-trigger update">
                         <div className="bs-stepper-circle">+</div>
+                        <div className="bs-stepper-label">Update Order</div>
                       </div>
                     </div>
                   </Fragment> :
                   <div>Show workflow</div>
               }
+            </div>
+            <div class="bs-stepper-content">
+              <div id="experts">
+                <div className="col col-md-5">
+                  <DropDown options={this.props.experts.map(val => {
+                    return {
+                      label: val.name,
+                      value: val.name
+                    };
+                  })}
+                    isClearable
+                    isDisabled={false}
+                    placeholder="Experts"
+                    onChange={this.assignExpert}
+                  />
+                </div>
+                <div className="col col-md-6 md-form">
+                  <textarea className="md-textarea form-control" rows="3"/>
+                  <label>Comments</label>
+                </div>
+                <div className="button-bar">
+                  <buttob className="btn btn-primary">Update</buttob>
+                </div>
+              </div>
             </div>
           </div>
         </div>
