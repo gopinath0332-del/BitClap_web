@@ -418,7 +418,7 @@ export const adminOrderDetail = {
   id: "404-456-23",
   placedOn: "2 January 2019",
   name: "customer-name",
-  status: "completed",
+  status: "placed",
   confirmDate: "20 March 2019",
   startDate: "21 March 2019",
   supervisor: "Ragu - 00000",
@@ -428,23 +428,37 @@ export const adminOrderDetail = {
   address: "Lorem ipsum",
   details: [{
       label: "Placed on 2 January 2019",
+      comments: "Comment sabout action",
       status: "completed"
     }, {
       label: "Accepted on 3 January 2019",
+      comments: "Comment sabout action",
       status: "completed"
     },
     {
       label: "Request expert visit",
+      comments: "Comment sabout action",
       status: "in-progress"
     }, {
       label: "Review & confirm Booking",
+      comments: "Comment sabout action",
       status: null
     }, {
       label: "Review & confirm Booking",
+      comments: "Comment sabout action",
       status: null
     }, {
       label: "Order completed",
+      comments: "Comment sabout action",
       status: null
     }
   ]
 };
+
+export const experts = [{
+  name: "expert1",
+  phone: "9999999999"
+},{
+  name: "expert2",
+  phone: "8888888888"
+}];

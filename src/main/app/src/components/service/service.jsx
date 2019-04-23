@@ -20,7 +20,6 @@ import Review from "./review";
 import DropDown from '../view/dropdown/Dropdown';
 
 import * as apiService from "../../app/services";
-import Util from '../../app/utilities';
 
 const Type = {
   "order": "Order",

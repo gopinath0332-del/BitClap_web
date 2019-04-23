@@ -1,6 +1,4 @@
-import React, { Component, Fragment } from "react";
-import { autobind } from 'core-decorators';
-import * as services from "../../../app/services";
+import React, { Component } from "react";
 
 
 class Info extends Component {
@@ -35,6 +33,12 @@ class Info extends Component {
           <div className="row">
             <div className="col col-md-12">
               {this.props.address}
+            </div>
+          </div>
+          <div className="row">
+            <div className="col col-md-12">
+              <button className="btn btn-info">Complete Order</button>
+              <button className="btn btn-danger">Cancel Order</button>
             </div>
           </div>
         </div>

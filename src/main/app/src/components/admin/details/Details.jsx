@@ -8,6 +8,7 @@ import * as data from "../../../app/data";
 import * as services from "../../../app/services";
 import "./detail.scss";
 import Info from './Info';
+import Workflow from './Workflow';
 
 
 
@@ -18,7 +19,8 @@ class Detail extends Component {
     super(args);
     this.state = {
       loader: true,
-      order: {}
+      order: {},
+      experts: []
     };
   }
 
@@ -26,7 +28,11 @@ class Detail extends Component {
     services.getAdminOrderbyId(this.props.id).then(({ data }) => {
       this.setState({ loader: false, order: data });
     }).catch(error => {
-      this.setState({ loader: false , order: data.adminOrderDetail});
+      this.setState({ loader: false, order: data.adminOrderDetail });
+    });
+
+    services.getExperts().then().catch(e => {
+      this.setState({ experts: data.experts })
     });
   }
 
@@ -43,7 +49,12 @@ class Detail extends Component {
                 loading={this.state.loader}
               /> :
               <Fragment>
-                <Info {...this.state.order} id={this.props.id} onBack={this.props.onBack} />
+                <Info {...this.state.order} id={this.props.id}
+                  onBack={this.props.onBack} />
+
+                <Workflow {...this.state.order}
+                  experts={this.state.experts}
+                  id={this.props.id} />
               </Fragment>
           }
 
