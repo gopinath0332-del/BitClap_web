@@ -27,7 +27,6 @@ class Feedback extends Component {
   }
 
   sendFeeback() {
-    console.log("this.state.overall --",this.state.overall);
     if (this.state.overall > 0) {
       const { overall,
         superVisor,
