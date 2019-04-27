@@ -106,10 +106,13 @@ class Workflow extends Component {
                     <div className="bs-stepper-label">Update Order</div>
                   </div>
                 </div>
-                <div className="divider-line" />
+                {
+                  (this.state.details.length > 0 && !this.state.showForm) && <div className="divider-line" />
+                }
                 {
                   this.state.showForm &&
                   <Fragment>
+                    <div className="divider-line" />
                     <div className="card update-form">
                       <div className="card-header">
                         <span className="bs-stepper-circle active">{this.state.details.length + 1}</span>
