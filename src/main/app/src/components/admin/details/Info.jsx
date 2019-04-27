@@ -36,7 +36,7 @@ class Info extends Component {
             </div>
           </div>
           <div className="row">
-            <div className="col col-md-12">
+            <div className="col col-md-12 button-bar">
               <button className="btn btn-info">Complete Order</button>
               <button className="btn btn-danger">Cancel Order</button>
             </div>

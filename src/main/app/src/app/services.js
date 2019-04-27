@@ -53,3 +53,5 @@ export const doLogin = ({
 
 
 export const doSignup = (payload) => axios.post(`${Util.getAppUrl()}/register`, payload);
+
+export const updateOrderDetail = (payload) => axios.post(`${Util.getAppUrl()}/order-detail`, payload);

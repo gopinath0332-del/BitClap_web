@@ -3,6 +3,7 @@ import classnames from 'classnames';
 import { autobind } from 'core-decorators';
 
 import DropDown from '../../view/dropdown/Dropdown';
+import * as services from "../../../app/services";
 
 @autobind
 class Workflow extends Component {
@@ -14,9 +15,18 @@ class Workflow extends Component {
     };
   }
 
-  assignExpert(selectedExpert) {
+  handleExpert(selectedExpert) {
     this.setState({ selectedExpert });
   }
+
+  assignExpert() {
+    services.updateOrderDetail({
+      id: this.props.id,
+      expert: this.state.selectedExpert.value,
+      comment: $("#expertComment").val()
+    });
+  }
+
   render() {
     return (
       <div className="workflow-info card">
@@ -35,40 +45,45 @@ class Workflow extends Component {
                         <div className="bs-stepper-label">Assign Expert</div>
                       </div>
                     </div>
+
+                    {/*
                     <div className="line" />
                     <div className="step active">
                       <div className="step-trigger update">
                         <div className="bs-stepper-circle">+</div>
                         <div className="bs-stepper-label">Update Order</div>
                       </div>
-                    </div>
+                    </div> */}
                   </Fragment> :
                   <div>Show workflow</div>
               }
             </div>
-            <div class="bs-stepper-content">
-              <div id="experts">
-                <div className="col col-md-5">
-                  <DropDown options={this.props.experts.map(val => {
-                    return {
-                      label: val.name,
-                      value: val.name
-                    };
-                  })}
-                    isClearable
-                    isDisabled={false}
-                    placeholder="Experts"
-                    onChange={this.assignExpert}
-                  />
+            <div className="bs-stepper-content">
+              {
+                this.props.status === "placed" &&
+                <div id="experts">
+                  <div className="col col-md-5">
+                    <DropDown options={this.props.experts.map(val => {
+                      return {
+                        label: val.name,
+                        value: val.name
+                      };
+                    })}
+                      isClearable
+                      isDisabled={false}
+                      placeholder="Experts"
+                      onChange={this.handleExpert}
+                    />
+                  </div>
+                  <div className="col col-md-6 md-form">
+                    <textarea className="md-textarea form-control" rows="3" id="expertComment" />
+                    <label>Comments</label>
+                  </div>
+                  <div className="button-bar">
+                    <button className="btn btn-primary" onClick={this.assignExpert}>Assign</button>
+                  </div>
                 </div>
-                <div className="col col-md-6 md-form">
-                  <textarea className="md-textarea form-control" rows="3"/>
-                  <label>Comments</label>
-                </div>
-                <div className="button-bar">
-                  <buttob className="btn btn-primary">Update</buttob>
-                </div>
-              </div>
+              }
             </div>
           </div>
         </div>
