@@ -27,9 +27,10 @@
     }
 
     .order-info {
-      .button-bar{
+      .button-bar {
         text-align: right;
       }
+
       .row {
         min-height: 2.5rem;
 
@@ -135,26 +136,70 @@
           }
         }
       }
-      .bs-stepper-content{
+
+      .bs-stepper-content {
         width: 100%;
-        .card{
+
+        .update-card {
+          width: 20%;
+          position: relative;
+          left: 33%;
+          min-height: 4rem !important;
+        }
+
+        .bs-stepper-circle {
+          height: 2em;
+          width: 2rem;
+          line-height: 7px;
+          padding-top: 6px;
+
+          &.completed {
+            background-color: #2bbbad;
+            color: #fff;
+            border-width: 0;
+          }
+
+          i {
+            font-size: 20px;
+          }
+        }
+
+        .card {
           min-height: 10rem;
+          padding: 0;
+        }
+
+        .line {
+          flex: 1 0 45px;
+          position: relative;
+          bottom: 0.5rem;
+          background-color: #d2d2d2;
+          margin-top: 1rem;
+        }
+
+        .btn-link {
+          color: #007bff !important;
+          padding-left: 0;
         }
       }
     }
 
-    .workflow-info{
+    .workflow-info {
       width: 100%;
-      .col{
+
+      .col {
         padding: 0;
       }
-      .update{
+
+      .update {
         cursor: pointer !important;
       }
-      .md-form{
+
+      .md-form {
         margin-top: 1rem;
       }
-      .button-bar{
+
+      .button-bar {
         // text-align: right;
       }
     }

@@ -69,7 +69,7 @@ class Workflow extends Component {
                     </div> */}
                   </Fragment> :
                   <Fragment>
-                    {
+                    {/*{
                       this.state.details.map((item, index) => (
                         <Fragment key={index}>
                           <div className={
@@ -92,6 +92,7 @@ class Workflow extends Component {
                         <div className="bs-stepper-label">Update Order</div>
                       </div>
                     </div>
+                  */}
                   </Fragment>
               }
             </div>
@@ -121,10 +122,40 @@ class Workflow extends Component {
                     </div>
                   </div> :
                   <Fragment>
+                    <div className="step active card update-card">
+                      <div className="step-trigger update">
+                        <div className="bs-stepper-circle">+</div>
+                        <div className="bs-stepper-label">Update Order</div>
+                      </div>
+                    </div>
                     {
-                      this.state.details.map((item, index) => (<div className="card">
-
-                      </div>))
+                      this.state.details.reverse().map((item, index) => (
+                        <Fragment key={index}>
+                          <div className="card">
+                            <div className="card-header">
+                              <span className={classnames("bs-stepper-circle",{
+                                "completed": item.status == "completed",
+                                "active": item.status != "completed"
+                              })}>{this.state.details.length - index}</span>
+                              {item.label}
+                            </div>
+                            <div className="card-body">
+                              <div className="comments">
+                                {item.comments}
+                              </div>
+                              {
+                                item.attachmentLink &&
+                                <div>
+                                  <button className="btn btn-link"
+                                    onClick={() => window.open(item.attachmentLink, "_blank")}>
+                                    Download Attachment
+                                </button>
+                                </div>
+                              }
+                            </div>
+                          </div>
+                          <div className="line" />
+                        </Fragment>))
                     }
                   </Fragment>
               }

@@ -418,7 +418,7 @@ export let adminOrderDetail = {
   id: "404-456-23",
   placedOn: "2 January 2019",
   name: "customer-name",
-  status: "placed",
+  status: "in-progress",
   confirmDate: "20 March 2019",
   startDate: "21 March 2019",
   supervisor: "Ragu - 00000",
@@ -427,36 +427,28 @@ export let adminOrderDetail = {
   remarks: "Customer remarks about order",
   address: "Lorem ipsum",
   details: [{
-      label: "Placed on 2 January 2019",
+      label: "Review & confirm Booking",
       comments: "Comment sabout action",
-      attachmentLink: "www.google.com",
-      status: "completed"
-    }, {
-      label: "Accepted on 3 January 2019",
-      comments: "Comment sabout action",
-      attachmentLink: "www.google.com",
+      attachmentLink: "",
       status: "completed"
     },
     {
       label: "Request expert visit",
       comments: "Comment sabout action",
       attachmentLink: "",
-      status: "in-progress"
-    }, {
-      label: "Review & confirm Booking",
+      status: "completed"
+    },
+    {
+      label: "Accepted on 3 January 2019",
       comments: "Comment sabout action",
-      attachmentLink: "",
-      status: null
-    }, {
-      label: "Review & confirm Booking",
+      attachmentLink: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+      status: "completed"
+    },
+    {
+      label: "Placed on 2 January 2019",
       comments: "Comment sabout action",
-      attachmentLink: "",
-      status: null
-    }, {
-      label: "Order completed",
-      comments: "Comment sabout action",
-      attachmentLink: "",
-      status: null
+      attachmentLink: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+      status: "completed"
     }
   ]
 };
@@ -464,7 +456,7 @@ export let adminOrderDetail = {
 export const experts = [{
   name: "expert1",
   phone: "9999999999"
-},{
+}, {
   name: "expert2",
   phone: "8888888888"
 }];
