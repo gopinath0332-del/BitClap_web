@@ -431,30 +431,7 @@ export let adminOrderDetail = {
   eta: "22 March 2019",
   remarks: "Customer remarks about order",
   address: "Lorem ipsum",
-  details: [{
-      label: "Review & confirm Booking",
-      comments: "Comment sabout action",
-      attachmentLink: "",
-      status: "completed"
-    },
-    {
-      label: "Request expert visit",
-      comments: "Comment sabout action",
-      attachmentLink: "",
-      status: "completed"
-    },
-    {
-      label: "Accepted on 3 January 2019",
-      comments: "Comment sabout action",
-      attachmentLink: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
-      status: "completed"
-    },
-    {
-      label: "Placed on 2 January 2019",
-      comments: "Comment sabout action",
-      attachmentLink: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
-      status: "completed"
-    }
+  details: [
   ]
 };
 
