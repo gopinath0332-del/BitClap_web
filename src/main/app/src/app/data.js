@@ -352,24 +352,28 @@ export const orderDetail = {
   remarks: "Customer remarks about order",
   address: "Lorem ipsum",
   details: [{
-      label: "Placed on 2 January 2019",
-      status: "completed"
-    }, {
-      label: "Accepted on 3 January 2019",
+      label: "Review & confirm Booking",
+      comments: "Comment sabout action",
+      attachmentLink: "",
       status: "completed"
     },
     {
       label: "Request expert visit",
-      status: "in-progress"
-    }, {
-      label: "Review & confirm Booking",
-      status: null
-    }, {
-      label: "Review & confirm Booking",
-      status: null
-    }, {
-      label: "Order completed",
-      status: null
+      comments: "Comment sabout action",
+      attachmentLink: "",
+      status: "completed"
+    },
+    {
+      label: "Accepted on 3 January 2019",
+      comments: "Comment sabout action",
+      attachmentLink: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+      status: "completed"
+    },
+    {
+      label: "Placed on 2 January 2019",
+      comments: "Comment sabout action",
+      attachmentLink: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+      status: "completed"
     }
   ]
 };

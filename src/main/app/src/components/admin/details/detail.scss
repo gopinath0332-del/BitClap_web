@@ -155,6 +155,18 @@
           left: 35%;
           min-height: 4rem !important;
         }
+        .update-form{
+          .zone-container{
+            padding-left: 18%;
+            padding-top: 1rem;
+          }
+          .col{
+            padding: 1rem;
+          }
+          .attachment{
+            margin-right: 0.5rem;
+          }
+        }
 
         .bs-stepper-circle {
           height: 2em;
@@ -164,6 +176,12 @@
 
           &.completed {
             background-color: #2bbbad;
+            color: #fff;
+            border-width: 0;
+          }
+
+          &.active {
+            background-color: #007bff;
             color: #fff;
             border-width: 0;
           }
@@ -213,4 +231,30 @@
       }
     }
   }
+}
+
+.Dropzone {
+  height: 200px;
+  width: 200px;
+  background-color: #fff;
+  border: 2px dashed rgb(187, 186, 186);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-size: 16px;
+  &.Highlight{
+    border: 2px dashed #00c851;
+  }
+}
+
+.Icon {
+  opacity: 0.3;
+  height: 64px;
+  width: 64px;
+}
+
+.FileInput {
+  display: none;
 }

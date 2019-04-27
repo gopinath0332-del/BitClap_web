@@ -1,8 +1,9 @@
-import React, { Component, Fragment } from "react";
+import React, { Component, Fragment, useCallback } from "react";
 import classnames from 'classnames';
 import { autobind } from 'core-decorators';
 
 import DropDown from '../../view/dropdown/Dropdown';
+import Dropzone from "./Dropzone";
 import * as services from "../../../app/services";
 import * as data from "../../../app/data";
 
@@ -13,7 +14,9 @@ class Workflow extends Component {
     this.state = {
       details: this.props.details,
       selectedExpert: null,
-      status: this.props.status
+      status: this.props.status,
+      showForm: false,
+      showAttachment: false
     };
   }
 
@@ -38,6 +41,33 @@ class Workflow extends Component {
         status: "in-progress"
       });
     });
+  }
+
+  showForm() {
+    this.setState({
+      showForm: true
+    });
+  }
+
+  handleAttachment(evt) {
+    this.setState({
+      showAttachment: evt.target.checked
+    });
+  }
+
+  onFilesAdded(files){
+    const [file] = files;
+  }
+
+  handleUpdateOrder(){
+    const title = $("#updateTitle");
+    if(!title.val()){
+      title.addClass("invalid");
+      return;
+    }
+  }
+  handleTitle(){
+    $("#updateTitle").removeClass("invalid");
   }
 
   render() {
@@ -122,7 +152,7 @@ class Workflow extends Component {
                     </div>
                   </div> :
                   <Fragment>
-                    <div className="step active card update-card">
+                    <div className="step active card update-card" onClick={this.showForm}>
                       <div className="step-trigger update">
                         <div className="bs-stepper-circle">+</div>
                         <div className="bs-stepper-label">Update Order</div>
@@ -130,7 +160,53 @@ class Workflow extends Component {
                     </div>
                     <div className="divider-line" />
                     {
-                      this.state.details.reverse().map((item, index) => (
+                      this.state.showForm &&
+                      <Fragment>
+                        <div className="card update-form">
+                          <div className="card-header">
+                            <span className="bs-stepper-circle active">{this.state.details.length + 1}</span>
+                            Update Order
+                      </div>
+                          <div className="card-body">
+                            <div className="row">
+                              <div className="col col-md-6">
+                                <div className="md-form">
+                                  <input type="text" className="form-control"
+                                  onChange={this.handleTitle} id="updateTitle" />
+                                  <label>Title</label>
+                                </div>
+                                <div className="md-form">
+                                  <textarea className="md-textarea form-control" rows="3" />
+                                  <label>Comments</label>
+                                </div>
+                              </div>
+                              <div className="col col-md-6">
+                                <div className="md-form">
+                                  <input type="checkbox"
+                                    onChange={this.handleAttachment}
+                                    className="attachment" />
+                                  <span>Add Attachment</span>
+                                </div>
+                                {
+                                  this.state.showAttachment &&
+                                  <div className="zone-container">
+                                    <Dropzone onFilesAdded={this.onFilesAdded} />
+                                  </div>
+                                }
+
+                              </div>
+                            </div>
+                            <div className="button-bar">
+                              <button className="btn btn-primary" onClick={this.handleUpdateOrder}>Update</button>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="divider-line" />
+                      </Fragment>
+                    }
+
+                    {
+                      this.state.details.map((item, index) => (
                         <Fragment key={index}>
                           <div className="card">
                             <div className="card-header">
@@ -171,7 +247,4 @@ class Workflow extends Component {
     );
   }
 }
-
-
-
 export default Workflow;
