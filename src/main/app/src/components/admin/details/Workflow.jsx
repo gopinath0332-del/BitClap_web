@@ -12,11 +12,13 @@ class Workflow extends Component {
   constructor(args) {
     super(args);
     this.state = {
-      details: this.props.details,
+      // details: this.props.details,
+      details: [],
       selectedExpert: null,
       status: this.props.status,
       showForm: false,
-      showAttachment: false
+      showAttachment: false,
+      showExpertError: false
     };
   }
 
@@ -55,18 +57,18 @@ class Workflow extends Component {
     });
   }
 
-  onFilesAdded(files){
+  onFilesAdded(files) {
     const [file] = files;
   }
 
-  handleUpdateOrder(){
+  handleUpdateOrder() {
     const title = $("#updateTitle");
-    if(!title.val()){
+    if (!title.val()) {
       title.addClass("invalid");
       return;
     }
   }
-  handleTitle(){
+  handleTitle() {
     $("#updateTitle").removeClass("invalid");
   }
 
@@ -172,7 +174,7 @@ class Workflow extends Component {
                               <div className="col col-md-6">
                                 <div className="md-form">
                                   <input type="text" className="form-control"
-                                  onChange={this.handleTitle} id="updateTitle" />
+                                    onChange={this.handleTitle} id="updateTitle" />
                                   <label>Title</label>
                                 </div>
                                 <div className="md-form">
@@ -181,6 +183,23 @@ class Workflow extends Component {
                                 </div>
                               </div>
                               <div className="col col-md-6">
+                                {
+                                  !this.props.supervisor &&
+                                  <div className="assign-expert">
+                                    <label>Assign Supervisor</label>
+                                    <DropDown options={this.props.experts.map(val => {
+                                      return {
+                                        label: val.name,
+                                        value: val.name
+                                      };
+                                    })}
+                                      isClearable
+                                      isDisabled={false}
+                                      placeholder="Experts"
+                                      onChange={this.handleExpert}
+                                    />
+                                  </div>
+                                }
                                 <div className="md-form">
                                   <input type="checkbox"
                                     onChange={this.handleAttachment}

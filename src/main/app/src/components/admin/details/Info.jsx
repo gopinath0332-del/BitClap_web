@@ -31,8 +31,13 @@ class Info extends Component {
             </div>
           </div>
           <div className="row">
-            <div className="col col-md-12">
-              {this.props.address}
+            <div className="col col-md-16">
+              <label>Address: </label>
+              <div>{this.props.address}</div>
+            </div>
+            <div className="col col-md-16">
+              <label>Expert: </label>
+              <div>{this.props.supervisor}</div>
             </div>
           </div>
           <div className="row">
