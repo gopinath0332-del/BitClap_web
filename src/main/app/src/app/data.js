@@ -414,7 +414,7 @@ export const homeProjects = [{
 }];
 
 
-export const adminOrderDetail = {
+export let adminOrderDetail = {
   id: "404-456-23",
   placedOn: "2 January 2019",
   name: "customer-name",

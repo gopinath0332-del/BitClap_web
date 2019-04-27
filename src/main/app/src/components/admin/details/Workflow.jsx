@@ -4,6 +4,7 @@ import { autobind } from 'core-decorators';
 
 import DropDown from '../../view/dropdown/Dropdown';
 import * as services from "../../../app/services";
+import * as data from  "../../../app/data";
 
 @autobind
 class Workflow extends Component {
@@ -11,7 +12,8 @@ class Workflow extends Component {
     super(args);
     this.state = {
       details: this.props.details,
-      selectedExpert: null
+      selectedExpert: null,
+      status: this.props.status
     };
   }
 
@@ -24,6 +26,17 @@ class Workflow extends Component {
       id: this.props.id,
       expert: this.state.selectedExpert.value,
       comment: $("#expertComment").val()
+    }).then().catch(e=>{
+      this.fetchOrderDetails();
+    });
+  }
+
+  fetchOrderDetails(){
+    services.getAdminOrderbyId(this.props.id).then().catch(e=>{
+      this.setState({
+        details: data.adminOrderDetail.details,
+        status: "in-progress"
+      });
     });
   }
 
@@ -37,7 +50,7 @@ class Workflow extends Component {
           <div className="bs-stepper vertical">
             <div className="bs-stepper-header">
               {
-                this.props.status === "placed" ?
+                this.state.status === "placed" ?
                   <Fragment>
                     <div className="step active" data-target="#experts">
                       <div className="step-trigger">
@@ -60,7 +73,7 @@ class Workflow extends Component {
             </div>
             <div className="bs-stepper-content">
               {
-                this.props.status === "placed" &&
+                this.state.status === "placed" &&
                 <div id="experts">
                   <div className="col col-md-5">
                     <DropDown options={this.props.experts.map(val => {
