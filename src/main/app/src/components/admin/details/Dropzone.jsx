@@ -1,6 +1,7 @@
 import React, { Component, Fragment } from "react";
 
 class Dropzone extends Component {
+  files = [];
   constructor(props) {
     super(props);
     this.state = { hightlight: false };
@@ -24,6 +25,7 @@ class Dropzone extends Component {
     if (this.props.onFilesAdded) {
       const array = this.fileListToArray(files);
       this.props.onFilesAdded(array);
+      this.files = array;
       this.setState({ hightlight: false, files: array });
     }
   }
@@ -48,6 +50,7 @@ class Dropzone extends Component {
     const files = event.dataTransfer.files;
     const array = this.fileListToArray(files);
     this.props.onFilesAdded(array);
+    this.files = array;
     this.setState({ hightlight: false, files: array });
   }
 
@@ -60,7 +63,6 @@ class Dropzone extends Component {
   }
 
   render() {
-    console.log("state ",this.state);
     return (
       <Fragment>
         <div

@@ -12,13 +12,13 @@ class Workflow extends Component {
   constructor(args) {
     super(args);
     this.state = {
-      // details: this.props.details,
-      details: [],
+      details: this.props.details,
       selectedExpert: null,
       status: this.props.status,
       showForm: false,
       showAttachment: false,
-      showExpertError: false
+      showExpertError: false,
+      files: []
     };
   }
 
@@ -58,7 +58,7 @@ class Workflow extends Component {
   }
 
   onFilesAdded(files) {
-    const [file] = files;
+    this.setState({ files });
   }
 
   handleUpdateOrder() {
@@ -67,6 +67,24 @@ class Workflow extends Component {
       title.addClass("invalid");
       return;
     }
+    const payload = new FormData();
+    payload.append("title", title.val());
+    payload.append("comments", $("#updateComments").val());
+    if (this.state.showAttachment && this.dropZone.files.length) {
+      payload.append("file", this.dropZone.files[0]);
+    }
+    if (!this.props.supervisor && this.state.selectedExpert) {
+      payload.append("expert", this.state.selectedExpert.value);
+    }
+    services.updateOrderDetail(payload).then().catch(e => {
+      this.setState({
+        showForm: false,
+        showAttachment: false,
+        showExpertError: false,
+        files: []
+      });
+      this.fetchOrderDetails();
+    });
   }
   handleTitle() {
     $("#updateTitle").removeClass("invalid");
@@ -178,7 +196,7 @@ class Workflow extends Component {
                                   <label>Title</label>
                                 </div>
                                 <div className="md-form">
-                                  <textarea className="md-textarea form-control" rows="3" />
+                                  <textarea className="md-textarea form-control" rows="3" id="updateComments" />
                                   <label>Comments</label>
                                 </div>
                               </div>
@@ -209,7 +227,8 @@ class Workflow extends Component {
                                 {
                                   this.state.showAttachment &&
                                   <div className="zone-container">
-                                    <Dropzone onFilesAdded={this.onFilesAdded} />
+                                    <Dropzone ref={c => this.dropZone = c}
+                                      onFilesAdded={this.onFilesAdded} />
                                   </div>
                                 }
 
