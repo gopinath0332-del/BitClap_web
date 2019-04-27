@@ -4,7 +4,7 @@ import { autobind } from 'core-decorators';
 
 import DropDown from '../../view/dropdown/Dropdown';
 import * as services from "../../../app/services";
-import * as data from  "../../../app/data";
+import * as data from "../../../app/data";
 
 @autobind
 class Workflow extends Component {
@@ -26,13 +26,13 @@ class Workflow extends Component {
       id: this.props.id,
       expert: this.state.selectedExpert.value,
       comment: $("#expertComment").val()
-    }).then().catch(e=>{
+    }).then().catch(e => {
       this.fetchOrderDetails();
     });
   }
 
-  fetchOrderDetails(){
-    services.getAdminOrderbyId(this.props.id).then().catch(e=>{
+  fetchOrderDetails() {
+    services.getAdminOrderbyId(this.props.id).then().catch(e => {
       this.setState({
         details: data.adminOrderDetail.details,
         status: "in-progress"
@@ -42,7 +42,7 @@ class Workflow extends Component {
 
   render() {
     return (
-      <div className="workflow-info card">
+      <div className="workflow-info">
         <div className="card-title">
           <h4 className="detail-title">Order updates</h4>
         </div>
@@ -52,7 +52,7 @@ class Workflow extends Component {
               {
                 this.state.status === "placed" ?
                   <Fragment>
-                    <div className="step active" data-target="#experts">
+                    <div className="step active card" data-target="#experts">
                       <div className="step-trigger">
                         <div className="bs-stepper-circle">1</div>
                         <div className="bs-stepper-label">Assign Expert</div>
@@ -68,34 +68,65 @@ class Workflow extends Component {
                       </div>
                     </div> */}
                   </Fragment> :
-                  <div>Show workflow</div>
+                  <Fragment>
+                    {
+                      this.state.details.map((item, index) => (
+                        <Fragment key={index}>
+                          <div className={
+                            classnames("step", "card", "completed", {
+                              "active": item.status != "completed"
+                            })
+                          } data-target="#experts">
+                            <div className="step-trigger">
+                              <div className="bs-stepper-circle">{index + 1}</div>
+                              <div className="bs-stepper-label">{item.label}</div>
+                            </div>
+                          </div>
+                          <div className="line" />
+                        </Fragment>
+                      ))
+                    }
+                    <div className="step active card">
+                      <div className="step-trigger update">
+                        <div className="bs-stepper-circle">+</div>
+                        <div className="bs-stepper-label">Update Order</div>
+                      </div>
+                    </div>
+                  </Fragment>
               }
             </div>
             <div className="bs-stepper-content">
               {
-                this.state.status === "placed" &&
-                <div id="experts">
-                  <div className="col col-md-5">
-                    <DropDown options={this.props.experts.map(val => {
-                      return {
-                        label: val.name,
-                        value: val.name
-                      };
-                    })}
-                      isClearable
-                      isDisabled={false}
-                      placeholder="Experts"
-                      onChange={this.handleExpert}
-                    />
-                  </div>
-                  <div className="col col-md-6 md-form">
-                    <textarea className="md-textarea form-control" rows="3" id="expertComment" />
-                    <label>Comments</label>
-                  </div>
-                  <div className="button-bar">
-                    <button className="btn btn-primary" onClick={this.assignExpert}>Assign</button>
-                  </div>
-                </div>
+                this.state.status === "placed" ?
+                  <div id="experts" className="card">
+                    <div className="col col-md-5">
+                      <DropDown options={this.props.experts.map(val => {
+                        return {
+                          label: val.name,
+                          value: val.name
+                        };
+                      })}
+                        isClearable
+                        isDisabled={false}
+                        placeholder="Experts"
+                        onChange={this.handleExpert}
+                      />
+                    </div>
+                    <div className="col col-md-6 md-form">
+                      <textarea className="md-textarea form-control" rows="3" id="expertComment" />
+                      <label>Comments</label>
+                    </div>
+                    <div className="button-bar">
+                      <button className="btn btn-primary" onClick={this.assignExpert}>Assign</button>
+                    </div>
+                  </div> :
+                  <Fragment>
+                    {
+                      this.state.details.map((item, index) => (<div className="card">
+
+                      </div>))
+                    }
+                  </Fragment>
               }
             </div>
           </div>

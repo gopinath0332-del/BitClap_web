@@ -7,6 +7,7 @@
   min-height: 60vh;
   justify-content: center;
   padding: 1rem 0;
+  background-color: #eee;
 
   .order-detail-content {
     flex: 1 1 100%;
@@ -111,6 +112,7 @@
             .bs-stepper-label {
               font-size: 11px;
               font-weight: 500;
+              width: 100%;
             }
 
             &:hover {
@@ -124,6 +126,7 @@
           position: relative;
           bottom: 0.5rem;
           background-color: #d2d2d2;
+          margin-top: 1rem;
         }
 
         .step.completed {
@@ -134,10 +137,14 @@
       }
       .bs-stepper-content{
         width: 100%;
+        .card{
+          min-height: 10rem;
+        }
       }
     }
 
     .workflow-info{
+      width: 100%;
       .col{
         padding: 0;
       }
