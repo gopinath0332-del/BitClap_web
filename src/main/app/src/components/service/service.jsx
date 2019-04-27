@@ -253,6 +253,11 @@ class Service extends Component {
 
   placeOrder() {
     const payload = {
+      address: this.state.address,
+      email: this.state.email,
+      phone: this.state.phone,
+      date: this.state.selectedDate,
+      time: this.state.selectedTime.label,
       placedOn: (this.state.selectedDate || this.defaultDate).format("DD-MM-YYYY"),
       clientName: this.state.fullname,
       description: Object.keys(this.state.selectedRequirements).map(item => `${item} - ${this.state.selectedRequirements[item]}`).join("##"),

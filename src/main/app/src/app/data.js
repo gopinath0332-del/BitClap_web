@@ -429,27 +429,33 @@ export const adminOrderDetail = {
   details: [{
       label: "Placed on 2 January 2019",
       comments: "Comment sabout action",
+      attachmentLink: "www.google.com",
       status: "completed"
     }, {
       label: "Accepted on 3 January 2019",
       comments: "Comment sabout action",
+      attachmentLink: "www.google.com",
       status: "completed"
     },
     {
       label: "Request expert visit",
       comments: "Comment sabout action",
+      attachmentLink: "",
       status: "in-progress"
     }, {
       label: "Review & confirm Booking",
       comments: "Comment sabout action",
+      attachmentLink: "",
       status: null
     }, {
       label: "Review & confirm Booking",
       comments: "Comment sabout action",
+      attachmentLink: "",
       status: null
     }, {
       label: "Order completed",
       comments: "Comment sabout action",
+      attachmentLink: "",
       status: null
     }
   ]

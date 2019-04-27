@@ -4,41 +4,40 @@ import Util from './utilities';
 /**
  * Api to get services
  */
-export const getServices = () => axios.get(`${Util.getAppUrl()}/v1/services`);
+export const getServices = () => axios.get(`${Util.getAppUrl()}/services`);
 
 /**
  * Api to get services by id.
  * @param {*} id
  */
-export const getServiceById = (id) => axios.get(`${Util.getAppUrl()}/v1/service/id/${id}`);
+export const getServiceById = (id) => axios.get(`${Util.getAppUrl()}/service/id/${id}`);
 
 /**
  *  Api to get reviews
  */
-export const getReviews = () => axios.get(`${Util.getAppUrl()}/v1/reviews`);
+export const getReviews = () => axios.get(`${Util.getAppUrl()}/reviews`);
 
-export const getProjects = () => axios.get(`${Util.getAppUrl()}/v1/projects`);
+export const getProjects = () => axios.get(`${Util.getAppUrl()}/projects`);
 
 
-export const getOrders = () => axios.get(`${Util.getAppUrl()}/v1/orders`);
+export const getOrders = () => axios.get(`${Util.getAppUrl()}/orders`);
 
-export const placeOrder = (payload={}) => axios.post(`${Util.getAppUrl()}/v1/place-order`, {...payload});
+export const placeOrder = (payload={}) => axios.post(`${Util.getAppUrl()}/place-order`, {...payload});
 
-export const sendFeedback = (payload) => axios.post(`${Util.getAppUrl()}/v1/feedback`, payload);
+export const sendFeedback = (payload) => axios.post(`${Util.getAppUrl()}/feedback`, payload);
 
-export const confirmOrder = (payload) => axios.post(`${Util.getAppUrl()}/v1/confirm-order`, payload);
+export const confirmOrder = (payload) => axios.post(`${Util.getAppUrl()}/confirm-order`, payload);
 
-export const getOrderById = (id) => axios.get(`${Util.getAppUrl()}/v1/order/${id}`);
+export const getOrderById = (id) => axios.get(`${Util.getAppUrl()}/order/${id}`);
 
-export const getquery = (num) => axios.get(`${Util.getAppUrl()}/v1/query/${num}`);
+export const getquery = (num) => axios.get(`${Util.getAppUrl()}/query/${num}`);
 
-export const doAdminLogin = (payload) => axios.post(`${Util.getAppUrl()}/v1/admin/login`, payload);
+export const doAdminLogin = (payload) => axios.post(`${Util.getAppUrl()}/admin/login`, payload);
 
-export const getAdminOrders = () => axios.get(`${Util.getAppUrl()}/v1/admin/orders`);
-export const getExperts = () => axios.get(`${Util.getAppUrl()}/v1/admin/experts`);
+export const getAdminOrders = () => axios.get(`${Util.getAppUrl()}/admin/orders`);
+export const getExperts = () => axios.get(`${Util.getAppUrl()}/admin/experts`);
 
-export const getAdminOrderbyId = (id) => axios.get(`${Util.getAppUrl()}/v1/admin/order/${id}`);
-
+export const getAdminOrderbyId = (id) => axios.get(`${Util.getAppUrl()}/admin/order/${id}`);
 
 /**
  * Api to login.
@@ -47,7 +46,10 @@ export const getAdminOrderbyId = (id) => axios.get(`${Util.getAppUrl()}/v1/admin
 export const doLogin = ({
   username,
   password
-}) => axios.post(`${Util.getAppUrl()}/v1/login`, {
+}) => axios.post(`${Util.getAppUrl()}/login`, {
   uname: username,
   password
 });
+
+
+export const doSignup = (payload) => axios.post(`${Util.getAppUrl()}/register`, payload);

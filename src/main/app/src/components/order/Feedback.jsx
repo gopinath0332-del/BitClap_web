@@ -27,12 +27,28 @@ class Feedback extends Component {
   }
 
   sendFeeback() {
-    service.sendFeedback().then(response => {
-      this.props.onClose();
-      this.props.refreshOrders();
-    }).catch(error => {
-      console.error("Error in sending feedback ", error);
-    });
+    console.log("this.state.overall --",this.state.overall);
+    if (this.state.overall > 0) {
+      const { overall,
+        superVisor,
+        startTime,
+        completedTime,
+        quality } = this.state;
+      service.sendFeedback({
+        overall,
+        superVisor,
+        startTime,
+        completedTime,
+        quality,
+        id: this.props.id,
+        comment: $("#feebackComments").val()
+      }).then(response => {
+        this.props.onClose();
+        this.props.refreshOrders();
+      }).catch(error => {
+        console.error("Error in sending feedback ", error);
+      });
+    }
   }
   render() {
     return (
@@ -83,7 +99,7 @@ class Feedback extends Component {
                     onRatingChanged={(r) => this.onRatingChanged("quality", r)} />
                 </div>
                 <div className="item md-form">
-                  <textarea rows="3" className="form-control md-textarea" />
+                  <textarea rows="3" className="form-control md-textarea" id="feebackComments" />
                   <label> Comments </label>
                 </div>
               </div>

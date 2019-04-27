@@ -3,6 +3,8 @@ import { Form } from "react-bootstrap";
 import { autobind } from 'core-decorators';
 import * as validator from "validator";
 
+import * as services from "../../app/services";
+
 
 @autobind
 class SignUp extends Component {
@@ -36,6 +38,17 @@ class SignUp extends Component {
     if (Object.keys(errors).length) {
       return;
     }
+
+    services.doSignup({
+      fName: this.state.fname,
+      lName: this.state.lname,
+      password: this.state.password,
+      cPassword: this.state.cPassword,
+      email: this.state.email,
+      address: this.state.address,
+      phone: this.state.phone,
+      pin: this.state.pin
+    });
   }
 
   render() {
