@@ -128,12 +128,13 @@ class Workflow extends Component {
                         <div className="bs-stepper-label">Update Order</div>
                       </div>
                     </div>
+                    <div className="divider-line" />
                     {
                       this.state.details.reverse().map((item, index) => (
                         <Fragment key={index}>
                           <div className="card">
                             <div className="card-header">
-                              <span className={classnames("bs-stepper-circle",{
+                              <span className={classnames("bs-stepper-circle", {
                                 "completed": item.status == "completed",
                                 "active": item.status != "completed"
                               })}>{this.state.details.length - index}</span>
@@ -154,7 +155,11 @@ class Workflow extends Component {
                               }
                             </div>
                           </div>
-                          <div className="line" />
+                          {
+                            (index + 1) != this.state.details.length &&
+                            <div className="divider-line" />
+                          }
+
                         </Fragment>))
                     }
                   </Fragment>

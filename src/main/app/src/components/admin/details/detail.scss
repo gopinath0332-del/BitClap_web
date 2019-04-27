@@ -140,10 +140,19 @@
       .bs-stepper-content {
         width: 100%;
 
+        .divider-line {
+          height: 3rem;
+          margin-bottom: 0.5rem;
+          border-left: 1px solid #ccc;
+          position: relative;
+          left: 45%;
+          width: 5px;
+        }
+
         .update-card {
           width: 20%;
           position: relative;
-          left: 33%;
+          left: 35%;
           min-height: 4rem !important;
         }
 
