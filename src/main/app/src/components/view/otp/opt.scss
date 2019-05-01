@@ -1,0 +1,14 @@
+.otp {
+  display: inline-flex;
+
+  button {
+    margin-left: 0.5rem;
+    padding: 0;
+  }
+
+  .otp-msg {
+    margin-right: 0.5rem;
+    font-size: 12px;
+    padding-top: 7px;
+  }
+}

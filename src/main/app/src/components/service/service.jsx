@@ -20,6 +20,7 @@ import Review from "./review";
 import DropDown from '../view/dropdown/Dropdown';
 
 import * as apiService from "../../app/services";
+import Otp from '../view/otp/Otp';
 
 const Type = {
   "order": "Order",
@@ -58,27 +59,31 @@ class Service extends Component {
   }];
 
   defaultDate = moment();
-
+  stateProps = {
+    view: "contact",
+    show: false,
+    selectedDate: null,
+    selectedTime: null,
+    selectedType: Type.enquiry,
+    fullname: "",
+    address: "",
+    email: "",
+    phone: "",
+    timeError: false,
+    showDesc: false,
+    selectedTab: "projects",
+    selectedRequirements: {},
+    selectedDropDown: {},
+    workflowErrorMsg: "",
+    workflowSuccessMsg: "",
+    step: 0,
+    otp: null,
+    addInfo: null
+  }
   constructor(args) {
     super(args);
     this.state = {
-      view: "contact",
-      show: false,
-      selectedDate: null,
-      selectedTime: null,
-      selectedType: Type.enquiry,
-      fullname: "",
-      address: "",
-      email: "",
-      phone: "",
-      timeError: false,
-      showDesc: false,
-      selectedTab: "projects",
-      selectedRequirements: {},
-      selectedDropDown: {},
-      workflowErrorMsg: "",
-      workflowSuccessMsg: "",
-      step: 0
+      ...this.stateProps
     };
   }
   UNSAFE_componentWillMount() {
@@ -99,6 +104,12 @@ class Service extends Component {
         workflowErrorMsg: "",
         workflowSuccessMsg: "",
       });
+    });
+  }
+
+  resetState() {
+    this.setState({
+      ...this.stateProps
     });
   }
 
@@ -238,6 +249,12 @@ class Service extends Component {
     });
   }
 
+  generalComments(e){
+    this.setState({
+      addInfo: e.target.value
+    });
+  }
+
   validateReq() {
     if (Object.keys(this.state.selectedRequirements).length > 0) {
       this.setState({
@@ -252,6 +269,12 @@ class Service extends Component {
   }
 
   placeOrder() {
+    if (!this.state.otp) {
+      this.setState({
+        showOtp: true
+      });
+      return;
+    }
     const payload = {
       address: this.state.address,
       email: this.state.email,
@@ -270,14 +293,24 @@ class Service extends Component {
       this.setState({
         workflowErrorMsg: "",
         workflowSuccessMsg: "Order place successfully",
+        showOtp: false,
+        otp: null
       });
     }).catch(error => {
       this.setState({
         workflowErrorMsg: "Failed to place order. Try again later.",
         workflowSuccessMsg: "",
+        showOtp: false,
+        otp: null
       });
     });
     this.props.dispatch(actions.updateEnqCount(payload));
+  }
+
+  onOtpChange(otp) {
+    this.setState({
+      otp
+    });
   }
 
   render() {
@@ -397,16 +430,32 @@ class Service extends Component {
                                     {
                                       (item.label.toLowerCase() == "others" && item.label in this.state.selectedRequirements) &&
                                       <div className="md-form">
-                                        <input type="text"
+                                        {/* <input type="text"
                                           onChange={this.onOtherComments.bind(this, item.label)}
                                           placeholder={item.label}
                                           value={this.state.selectedRequirements[item.label] || ""}
-                                          className="form-control other-comments" />
+                                          className="form-control other-comments" /> */}
+
+                                        <textarea className="md-textarea form-control other-comments"
+                                          rows="3"
+                                          onChange={this.onOtherComments.bind(this, item.label)}
+                                          placeholder={item.label}
+                                          value={this.state.selectedRequirements[item.label] || ""}
+                                        />
                                       </div>
                                     }
                                   </div>
                                 ))
                               }
+                              <div className="col col-md-12 item">
+                                <div className="md-form">
+                                  <textarea className="md-textarea form-control general-comments"
+                                    rows="3"
+                                    onChange={this.generalComments}
+                                  />
+                                  <label> Additional Information</label>
+                                </div>
+                              </div>
                               <div className="col col-md-12 button-bar">
                                 {
                                   this.state.workflowErrorMsg.length > 0 &&
@@ -533,6 +582,13 @@ class Service extends Component {
                             </div>
                             <div className="col col-md-12 button-bar">
                               {
+                                this.state.showOtp &&
+                                <Otp
+                                  onChange={this.onOtpChange}
+                                  phone={this.state.phone} />
+                              }
+
+                              {
                                 this.state.workflowErrorMsg.length > 0 &&
                                 <span className="text-danger">{this.state.workflowErrorMsg}</span>
                               }
@@ -540,8 +596,16 @@ class Service extends Component {
                                 this.state.workflowSuccessMsg.length > 0 &&
                                 <span className="text-success">{this.state.workflowSuccessMsg}</span>
                               }
-                              <button className="btn btn-link" onClick={() => this.stepper.previous()}>{`Previous`}</button>
-                              <button className="btn btn-success" onClick={this.placeOrder}>{`Confirm Enquiry`}</button>
+                              <button className="btn btn-link"
+                                onClick={() => this.stepper.previous()}>{`Previous`}</button>
+                              <button className="btn btn-success confirm-button"
+                                onClick={this.placeOrder}>
+                                {
+                                  this.state.otp ?
+                                    <span>Confirm Enquiry</span> :
+                                    <span>OTP</span>
+                                }
+                              </button>
                             </div>
                           </div>
                         </div>

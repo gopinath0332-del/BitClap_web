@@ -35,6 +35,9 @@ export const getquery = (num) => axios.get(`${Util.getAppUrl()}/query/${num}`);
 export const doAdminLogin = (payload) => axios.post(`${Util.getAppUrl()}/admin/login`, payload);
 
 export const getAdminOrders = () => axios.get(`${Util.getAppUrl()}/admin/orders`);
+
+export const generateOtp = (number) => axios.get(`${Util.getAppUrl()}/otp/mobile/${number}`);
+
 export const getExperts = () => axios.get(`${Util.getAppUrl()}/admin/experts`);
 
 export const getAdminOrderbyId = (id) => axios.get(`${Util.getAppUrl()}/admin/order/${id}`);
