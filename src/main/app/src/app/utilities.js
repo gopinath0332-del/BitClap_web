@@ -4,7 +4,12 @@ export default class Util {
    * App base url
    */
   static getAppUrl() {
-    return "http://34.74.254.138:8080/bitclapapi/v1";
+    if (process.env.NODE_ENV == "development") {
+      return "http://34.74.254.138:8080/bitclapapi/v1";
+    } else {
+      return `${window.location.origin}/bitclapapi/v1`;
+    }
+    // return "http://34.74.254.138:8080/bitclapapi/v1";
   }
 
   static getAuthKey(){
