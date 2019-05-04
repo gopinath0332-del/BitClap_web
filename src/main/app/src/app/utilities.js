@@ -4,7 +4,11 @@ export default class Util {
    * App base url
    */
   static getAppUrl() {
-    return "http://localhost:3000/v1";
+    return "http://34.74.254.138:8080/bitclapapi/v1";
+  }
+
+  static getAuthKey(){
+    return "autheky";
   }
 
   static updateEnquiryStorage(payload) {
@@ -31,5 +35,9 @@ export default class Util {
   }
   static cleanAdminLogin(){
     sessionStorage.removeItem("adminLogin");
+  }
+  static clearUsername(){
+    // sessionStorage.removeItem("adminLogin");
+    // sessionStorage.removeItem("username");
   }
 }
