@@ -114,7 +114,7 @@ class SignUp extends Component {
           </div>
         </div>
         <div className="button-bar">
-          <button className="btn btn-link" data-dismiss="modal">Canel</button>
+          <button className="btn btn-link" data-dismiss="modal">Cancel</button>
           <button className="btn btn-success" onClick={this.submit}>Submit</button>
         </div>
       </div>

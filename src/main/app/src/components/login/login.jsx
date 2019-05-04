@@ -148,7 +148,9 @@ class Login extends Component {
                         className="form-control"
                         onChange={this.onPassword} />
                       <label>Password / OTP</label>
-                      <button className="btn btn-link otp-btn">Click to get One Time Password (OTP)</button>
+                      <button className="btn btn-link otp-btn">
+                        Click to get One Time Password (OTP)
+                        </button>
                       {
                         this.state.passwordError.length > 0 &&
                         <div className="error-msg">{this.state.passwordError}</div>
