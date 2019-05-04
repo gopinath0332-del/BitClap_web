@@ -130,10 +130,12 @@ export const fetchServices = () => {
  */
 export const fetchServiceById = (id) => {
   return (dispatch) => {
-    return getServiceById(id).then(({
-      data
-    }) => {
-      dispatch(setCurrentService(data));
+    return getServiceById(id).then((response) => {
+      response.data = {
+        ...response.data,
+        "imglarge" : `${response.data.sname.toLowerCase()}_large.jpg`
+      };
+      dispatch(setCurrentService(response.data));
     }).catch(error => {
       console.error("Error in fetching service by id ", error);
       // dispatch(setCurrentService([])); TODO: enable this line once integrated with back-end

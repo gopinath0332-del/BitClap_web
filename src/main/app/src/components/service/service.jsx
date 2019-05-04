@@ -249,7 +249,7 @@ class Service extends Component {
     });
   }
 
-  generalComments(e){
+  generalComments(e) {
     this.setState({
       addInfo: e.target.value
     });
@@ -336,12 +336,12 @@ class Service extends Component {
                       <div className="card-body">
                         <h5 className="card-title"> How it works? / Description</h5>
                         <p className="card-text">
-                          {`${this.props.service.desc}`.substring(0, this.descCharLength)}
+                          {`${this.props.service.pdesc}`.substring(0, this.descCharLength)}
                           {
                             !this.state.showDesc && <a onClick={this.showDesc}>more...</a>
                           }
                           {
-                            this.state.showDesc && <Fragment>{`${this.props.service.desc}`.substring((this.descCharLength + 1))} <a onClick={this.showDesc}>less</a> </Fragment>
+                            this.state.showDesc && <Fragment>{`${this.props.service.pdesc}`.substring((this.descCharLength + 1))} <a onClick={this.showDesc}>less</a> </Fragment>
                           }
                         </p>
                       </div>
@@ -404,31 +404,31 @@ class Service extends Component {
                           <div id="booking-detail" className="content">
                             <div className="req-content">
                               {
-                                Object.keys(this.props.service).length > 0 && this.props.service.requirements.map(item => (
+                                (Object.keys(this.props.service).length > 0) && this.props.service.requirments.map((item) => (
                                   <div key={item.id} className="col col-md-4 item">
                                     <Form.Check inline
-                                      label={item.label}
-                                      value={item.label}
+                                      label={item.sub_service_name}
+                                      value={item.sub_service_name}
                                       onChange={this.handleReqChange}
                                     />
                                     {
-                                      (item.options && item.options.length > 0) &&
-                                      <DropDown options={item.options.map(val => {
-                                        return {
-                                          label: val,
-                                          value: `${item.label}-${val}`
-                                        };
-                                      })}
-                                        isSearchable={false}
-                                        isClearable
-                                        isDisabled={this.state.selectedRequirements[item.label] == undefined}
-                                        className={classNames("req-option")}
-                                        placeholder={item.label}
-                                        onChange={this.handleReqOptions}
-                                      />
-                                    }
-                                    {
-                                      (item.label.toLowerCase() == "others" && item.label in this.state.selectedRequirements) &&
+                                      //TODO: enable below lines once options available
+                                      // (item.options != undefined && item.options.length > 0) &&
+                                      // <DropDown options={item.options.map(val => {
+                                      //   return {
+                                      //     label: val,
+                                      //     value: `${item.sub_service_name}-${val}`
+                                      //   };
+                                      // })}
+                                      //   isSearchable={false}
+                                      //   isClearable
+                                      //   isDisabled={this.state.selectedRequirements[item.sub_service_name] == undefined}
+                                      //   className={classNames("req-option")}
+                                      //   placeholder={item.sub_service_name}
+                                      //   onChange={this.handleReqOptions}
+                                      // />
+                                    }{
+                                      (item.sub_service_name == "others" && item.sub_service_name in this.state.selectedRequirements) &&
                                       <div className="md-form">
                                         {/* <input type="text"
                                           onChange={this.onOtherComments.bind(this, item.label)}
@@ -438,9 +438,9 @@ class Service extends Component {
 
                                         <textarea className="md-textarea form-control other-comments"
                                           rows="3"
-                                          onChange={this.onOtherComments.bind(this, item.label)}
-                                          placeholder={item.label}
-                                          value={this.state.selectedRequirements[item.label] || ""}
+                                          onChange={this.onOtherComments.bind(this, item.sub_service_name)}
+                                          placeholder={item.sub_service_name}
+                                          value={this.state.selectedRequirements[item.sub_service_name] || ""}
                                         />
                                       </div>
                                     }
@@ -622,10 +622,15 @@ class Service extends Component {
                             "active": this.state.selectedTab === "projects"
                           })}>Projects</a>
                       }
-                      <a onClick={this.onTabSelect.bind(this, "faq")}
-                        className={classNames("nav-item nav-link", {
-                          "active": this.state.selectedTab === "faq"
-                        })}>FAQ</a>
+                      {
+                        (this.props.service.faq && this.props.service.faq.length) &&
+                        <a onClick={this.onTabSelect.bind(this, "faq")}
+                          className={classNames("nav-item nav-link", {
+                            "active": this.state.selectedTab === "faq"
+                          })}>FAQ</a>
+
+                      }
+
                       {(this.props.service.reviews && this.props.service.reviews.length > 0) &&
                         <a onClick={this.onTabSelect.bind(this, "reviews")}
                           className={classNames("nav-item nav-link", {
@@ -635,17 +640,29 @@ class Service extends Component {
                     </nav>
                     <div className="tab-content">
                       <div className="tab-gap" />
-                      <div className="tab-pane active show card" id="projects-pane">
-                        <Projects items={this.props.service.projects || []} />
-                      </div>
+                      {
+                        (this.props.service.projects && this.props.service.projects.length) &&
+                        <div className="tab-pane active show card" id="projects-pane">
+                          <Projects items={this.props.service.projects || []} />
+                        </div>
+                      }
+
                       <div className="tab-gap" />
-                      <div className="tab-pane active show card" id="faq-pane">
-                        <FAQ items={this.props.service.faqs || []} />
-                      </div>
+                      {
+                        (this.props.service.faq && this.props.service.faq.length) &&
+                        <div className="tab-pane active show card" id="faq-pane">
+                          <FAQ items={this.props.service.faq || []} />
+                        </div>
+                      }
+
                       <div className="tab-gap" />
-                      <div className="tab-pane active show card" id="reviews-pane">
-                        <Review items={this.props.service.reviews || []} />
-                      </div>
+                      {
+                        (this.props.service.reviews && this.props.service.reviews.length) &&
+                        <div className="tab-pane active show card" id="reviews-pane">
+                          <Review items={this.props.service.reviews || []} />
+                        </div>
+                      }
+
                     </div>
                   </div>
                 </div>
