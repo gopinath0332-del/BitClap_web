@@ -67,7 +67,7 @@ export const getOrders = () => getAxiosService().get(`${Util.getAppUrl()}/orders
   return response;
 });
 
-export const placeOrder = (payload={}) => getAxiosService().post(`${Util.getAppUrl()}/place-order`, {...payload});
+export const placeOrder = (payload={}) => getAxiosService().post(`${Util.getAppUrl()}/enquiry`, {...payload});
 
 export const sendFeedback = (payload) => getAxiosService().post(`${Util.getAppUrl()}/feedback`, payload);
 

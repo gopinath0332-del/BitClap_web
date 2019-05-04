@@ -28,7 +28,7 @@ body {
   }
 
   .hide {
-    display: none;
+    display: none !important;
   }
 
   .red-outline {
@@ -37,6 +37,9 @@ body {
 
   .btn.btn-link{
     color: #33b5e5!important
+  }
+  .css-0 {
+    text-align: center;
   }
 
   .md-form {

@@ -9,6 +9,7 @@ import Select from "react-select";
 import moment from "moment";
 import { Popover, Overlay, Form, Tabs, Tab } from "react-bootstrap";
 import * as validator from "validator";
+import { PulseLoader } from "react-spinners";
 
 import "./service.scss";
 
@@ -276,23 +277,32 @@ class Service extends Component {
       return;
     }
     const payload = {
-      address: this.state.address,
-      email: this.state.email,
-      phone: this.state.phone,
-      date: this.state.selectedDate,
-      time: this.state.selectedTime.label,
-      placedOn: (this.state.selectedDate || this.defaultDate).format("DD-MM-YYYY"),
-      clientName: this.state.fullname,
-      description: Object.keys(this.state.selectedRequirements).map(item => `${item} - ${this.state.selectedRequirements[item]}`).join("##"),
-      status: "placed",
-      deliveryAddres: "",
-      url: "electrical_700_400.jpg",
-      isCancellable: true
+      service: {
+        "sid": this.pageParams.id
+      },
+      userProfile: {
+        "firstname": this.state.fullname,
+        "email": this.state.email,
+        "phone_mobile": this.state.phone,
+        "address": this.state.address
+      },
+      eDate: this.state.selectedDate,
+      eTime: this.state.selectedTime.label,
+      requirments: Object.keys(this.state.selectedRequirements).map(item => ({
+        "sub_service_name": item,
+        "sub_service_type": this.state.selectedRequirements[item]
+      })),
+      // placedOn: (this.state.selectedDate || this.defaultDate).format("DD-MM-YYYY"),
+      // description: Object.keys(this.state.selectedRequirements).map(item => `${item} - ${this.state.selectedRequirements[item]}`).join("##"),
+      // status: "placed",
+      // deliveryAddres: "",
+      // url: "electrical_700_400.jpg",
+      // isCancellable: true
     };
     apiService.placeOrder(payload).then(response => {
       this.setState({
         workflowErrorMsg: "",
-        workflowSuccessMsg: "Order place successfully",
+        workflowSuccessMsg: response.data.message,
         showOtp: false,
         otp: null
       });
@@ -329,7 +339,8 @@ class Service extends Component {
                   </div>
                 </div>
               </div>
-              <div className="content-view">
+
+              <div className={classNames("content-view")}>
                 <div className="row-layout">
                   <div className="desc-layout">
                     <div className="card service-desc">
