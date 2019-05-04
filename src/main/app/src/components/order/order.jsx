@@ -30,7 +30,7 @@ class Order extends Component {
     this.state = {
       selectedMenu: CONSTANTS.orders,
       loader: true,
-      orders: data.orders,
+      orders: [],
       selectedOrderId: Object.keys(query).length ? parseInt(query.id, 10) : null
     };
   }

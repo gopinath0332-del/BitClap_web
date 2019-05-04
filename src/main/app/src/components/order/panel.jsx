@@ -129,7 +129,7 @@ class Panel extends Component {
           <div className="item">
             <div>
               <ul>
-                {this.props.description.split("##").map(item => (<li>{item}</li>))}
+                {this.props.description && this.props.description.split("##").map(item => (<li>{item}</li>))}
               </ul>
             </div>
             {

@@ -59,7 +59,13 @@ export const getReviews = () => getAxiosService().get(`${Util.getAppUrl()}/revie
 export const getProjects = () => getAxiosService().get(`${Util.getAppUrl()}/projects`);
 
 
-export const getOrders = () => getAxiosService().get(`${Util.getAppUrl()}/orders`);
+export const getOrders = () => getAxiosService().get(`${Util.getAppUrl()}/orders`).then(response=>{
+  response.data = response.data.map(item=>({
+    ...item,
+    url: `${item.service_name.toLowerCase()}_700_400.jpg`
+  }));
+  return response;
+});
 
 export const placeOrder = (payload={}) => getAxiosService().post(`${Util.getAppUrl()}/place-order`, {...payload});
 
