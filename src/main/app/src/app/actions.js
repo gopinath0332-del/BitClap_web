@@ -110,14 +110,15 @@ export const fetchServices = () => {
   return (dispatch) => {
     dispatch(fetchReviews());
     dispatch(fetchProjects());
-    return getServices().then(({
-      data
-    }) => {
-      dispatch(updateServices(data));
+    return getServices().then((response) => {
+      const serviceData = response.data.map(item => ({
+        ...item,
+        bannerUrl: `${item.sname.toLowerCase()}_large.jpg`,
+        imgsmall: `${item.sname.toLowerCase()}_700_400.jpg`
+      }));
+      dispatch(updateServices(serviceData));
     }).catch(error => {
-      console.error("Error in fetching services ", error);
-      // dispatch(updateServices([])); TODO: enable this line once integrated with back-end
-      dispatch(updateServices(data.services));
+
     });
   };
 };
