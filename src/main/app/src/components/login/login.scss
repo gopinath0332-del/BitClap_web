@@ -102,10 +102,19 @@ $modal-background : #4a5ab9;
 
               .login-btn {
                 // background-color: $modal-background !important;
+                margin-left: 0;
               }
 
               .login-message {
                 padding: 1rem;
+              }
+            }
+            .otp-row{
+              margin-bottom: 1rem;
+              label{
+                display: block;
+                font-size: 14px;
+                font-weight: 400;
               }
             }
           }

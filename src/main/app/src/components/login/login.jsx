@@ -9,6 +9,7 @@ import * as service from "../../app/services";
 import * as actions from "../../app/actions";
 
 import Singup from "./signup";
+import Otp from '../view/otp/Otp';
 
 const LOGIN = "login";
 const SIGNUP = "signup";
@@ -26,9 +27,12 @@ class Login extends Component {
 
   state = {
     view: LOGIN,
+    phone: "",
     usernameError: "",
     passwordError: "",
-    loginValidtion: ""
+    loginValidtion: "",
+    fetchOtp: false,
+    otp: ""
   };
 
   componentDidMount() {
@@ -45,8 +49,9 @@ class Login extends Component {
     });
   }
 
-  onUsername() {
+  onUsername(evt) {
     this.setState({
+      phone: evt.target.value,
       usernameError: "",
       loginValidtion: ""
     });
@@ -62,7 +67,7 @@ class Login extends Component {
   onLogin() {
     const specialChars = /^[A-Za-z\d\s]+$/;
     const username = this.username.value;
-    const password = this.password.value;
+    // const password = this.password.value;
 
     let obj = {
       usernameError: "",
@@ -82,18 +87,17 @@ class Login extends Component {
     //   obj.usernameError = "Special characters not allowed in Username";
     // }
 
-    if (!password) {
-      obj.passwordError = "Enter Password";
-    } else if (password.length < 3 || password.length > 40) {
-      obj.passwordError = "Password length should be 5 - 30 characters";
-    }
-    this.setState({ ...obj });
+    // if (!password) {
+    //   obj.passwordError = "Enter Password";
+    // } else if (password.length < 3 || password.length > 40) {
+    //   obj.passwordError = "Password length should be 5 - 30 characters";
+    // }
+    this.setState({ ...obj, fetchOtp: true });
 
-    if (obj.usernameError.length > 0 || obj.passwordError.length > 0) {
+    if (obj.usernameError.length > 0 || obj.passwordError.length > 0 || !this.state.otp) {
       return false;
     }
-    service.doLogin({ username, password }).then(({ data }) => {
-      console.log("data -- ", data);
+    service.doLogin({ mobile: username, otp: this.state.otp }).then(({ data }) => {
       const redirectUrl = $("#loginWindow").attr("redirect");
       this.props.dispatch(actions.setLoginName({ name: username }));
       if (redirectUrl) {
@@ -107,6 +111,9 @@ class Login extends Component {
       //TODO: set user name once integrated with login.
       this.props.dispatch(actions.setLoginName({ name: username }));
     });
+  }
+  onOtpChange(otp){
+    this.setState({otp});
   }
 
   render() {
@@ -143,7 +150,7 @@ class Login extends Component {
                         <span className="error-msg">{this.state.usernameError}</span>
                       }
                     </div>
-                    <div className="md-form">
+                    {/* <div className="md-form">
                       <input type="password" ref={c => this.password = c}
                         className="form-control"
                         onChange={this.onPassword} />
@@ -155,11 +162,21 @@ class Login extends Component {
                         this.state.passwordError.length > 0 &&
                         <div className="error-msg">{this.state.passwordError}</div>
                       }
+                    </div> */}
+                    <div className="otp-row">
+                      <label>OTP</label>
+                      <Otp phone={this.state.phone}
+                      showMsg={false}
+                      fetchOtp={this.state.fetchOtp}
+                      onChange={this.onOtpChange}/>
                     </div>
                     <div className="login-holder">
                       <button type="submit"
                         className="login-btn btn btn-info waves-effect waves-light col-md-4"
-                        onClick={this.onLogin}>LOGIN
+                        onClick={this.onLogin}>
+                        {
+                          this.state.otp ? "Login" : "OTP"
+                        }
                       </button>
                       {
                         this.state.loginValidtion.length !== 0 &&

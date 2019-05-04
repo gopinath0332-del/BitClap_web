@@ -85,13 +85,7 @@ export const getAdminOrderbyId = (id) => getAxiosService().get(`${Util.getAppUrl
  * Api to login.
  * @param {*} param0
  */
-export const doLogin = ({
-  username,
-  password
-}) => getAxiosService().post(`${Util.getAppUrl()}/login`, {
-  uname: username,
-  password
-});
+export const doLogin = (paylod) => getAxiosService().post(`${Util.getAppUrl()}/auth/login`, paylod);
 
 
 export const doSignup = (payload) => getAxiosService().post(`${Util.getAppUrl()}/register`, payload);
