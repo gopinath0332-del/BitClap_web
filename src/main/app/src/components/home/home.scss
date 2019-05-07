@@ -38,6 +38,8 @@ header {
 
 .review-home {
   padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
 
   .review-row {
     padding-bottom: 0.7rem;
