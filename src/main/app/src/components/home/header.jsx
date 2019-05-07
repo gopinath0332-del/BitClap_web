@@ -1,6 +1,7 @@
-import React, {Component} from "react";
-import {withRouter} from "react-router-dom";
+import React, { Component } from "react";
+import { withRouter } from "react-router-dom";
 import classnames from "classnames";
+import { LazyLoadImage } from 'react-lazy-load-image-component';
 
 class Header extends Component {
   render() {
@@ -11,14 +12,16 @@ class Header extends Component {
             {
               this.props.services.map((item, index) => (
                 <li key={index} data-target="#carouselIndicators" data-slide-to={`${index}`}
-                    className={classnames({active: index === 0})}/>))
+                  className={classnames({ active: index === 0 })} />))
             }
           </ol>
           <div className="carousel-inner" role="listbox">
             {
               this.props.services.map((item, index) => (
-                <div key={index} className={classnames("carousel-item", {active: index === 0})}
-                     style={{backgroundImage: `url('./images/${item.bannerUrl}')`}}>
+                <div key={index} className={classnames("carousel-item", { active: index === 0 })}>
+                  <LazyLoadImage className="card-img-top"
+                    src={`./images/${item.bannerUrl}`}
+                  />
                   <div className="carousel-caption d-none d-md-block">
                     <h3 className="title">{item.sname}</h3>
                     <p className="desc">{item.sdesc}</p>
@@ -28,11 +31,11 @@ class Header extends Component {
             }
           </div>
           <a className="carousel-control-prev" href="#carouselIndicators" role="button" data-slide="prev">
-            <span className="carousel-control-prev-icon" aria-hidden="true"/>
+            <span className="carousel-control-prev-icon" aria-hidden="true" />
             <span className="sr-only">Previous</span>
           </a>
           <a className="carousel-control-next" href="#carouselIndicators" role="button" data-slide="next">
-            <span className="carousel-control-next-icon" aria-hidden="true"/>
+            <span className="carousel-control-next-icon" aria-hidden="true" />
             <span className="sr-only">Next</span>
           </a>
         </div>

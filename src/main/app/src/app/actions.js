@@ -96,7 +96,7 @@ export const updateProjects = (payload) => ({
 });
 
 export const updateEnqCount = (payload) => {
-  Util.updateEnquiryStorage(payload);
+  // Util.updateEnquiryStorage(payload);
   return {
     type: actionTypes.UPDATE_ENQUIRY_COUNT,
     payload
@@ -166,8 +166,7 @@ export const fetchProjects = () => {
       dispatch(updateProjects(data));
     }).catch(error => {
       console.error("Error in fetching reviews ", error);
-      // dispatch(updateProjects([])); TODO: enable this line once integrated with back-end
-      dispatch(updateProjects(data.homeProjects));
+      dispatch(updateProjects([]));
     });
   };
 };

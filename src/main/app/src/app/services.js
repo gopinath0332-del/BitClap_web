@@ -51,12 +51,16 @@ export const getServices = () => getAxiosService().get(`${Util.getAppUrl()}/serv
  */
 export const getServiceById = (id) => getAxiosService().get(`${Util.getAppUrl()}/service/id/${id}`);
 
+export const getOrderId = (id) => getAxiosService().get(`${Util.getAppUrl()}/order/id/${id}`);
+
 /**
  *  Api to get reviews
  */
 export const getReviews = () => getAxiosService().get(`${Util.getAppUrl()}/reviews`);
 
 export const getProjects = () => getAxiosService().get(`${Util.getAppUrl()}/projects`);
+
+export const getEnquiries = () => getAxiosService().get(`${Util.getAppUrl()}/enquiry`);
 
 
 export const getOrders = () => getAxiosService().get(`${Util.getAppUrl()}/orders`).then(response=>{
@@ -71,7 +75,7 @@ export const placeOrder = (payload={}) => getAxiosService().post(`${Util.getAppU
 
 export const sendFeedback = (payload) => getAxiosService().post(`${Util.getAppUrl()}/feedback`, payload);
 
-export const confirmOrder = (payload) => getAxiosService().post(`${Util.getAppUrl()}/confirm-order`, payload);
+export const confirmOrder = (payload) => getAxiosService().post(`${Util.getAppUrl()}/booking`, payload);
 
 export const getOrderById = (id) => getAxiosService().get(`${Util.getAppUrl()}/order/${id}`);
 
@@ -83,7 +87,7 @@ export const getAdminOrders = () => getAxiosService().get(`${Util.getAppUrl()}/a
 
 export const generateOtp = (number) => getAxiosService().get(`${Util.getAppUrl()}/otp/mobile/${number}`);
 
-export const getExperts = () => getAxiosService().get(`${Util.getAppUrl()}/admin/experts`);
+export const getExperts = () => getAxiosService().get(`${Util.getAppUrl()}/surveyor`);
 
 export const getAdminOrderbyId = (id) => getAxiosService().get(`${Util.getAppUrl()}/admin/order/${id}`);
 

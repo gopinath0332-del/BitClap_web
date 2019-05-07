@@ -31,8 +31,8 @@ class Detail extends Component {
       this.setState({ loader: false, order: data.adminOrderDetail });
     });
 
-    services.getExperts().then().catch(e => {
-      this.setState({ experts: data.experts })
+    services.getExperts().then(response=>{
+      this.setState({experts: response.data});
     });
   }
 

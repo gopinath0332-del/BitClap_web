@@ -286,6 +286,7 @@ class Service extends Component {
         "phone_mobile": this.state.phone,
         "address": this.state.address
       },
+      "enquiry_desc": this.state.addInfo,
       eDate: this.state.selectedDate,
       eTime: this.state.selectedTime.label,
       requirments: Object.keys(this.state.selectedRequirements).map(item => ({
@@ -415,7 +416,7 @@ class Service extends Component {
                           <div id="booking-detail" className="content">
                             <div className="req-content">
                               {
-                                (Object.keys(this.props.service).length > 0) && this.props.service.requirments.map((item) => (
+                                (Object.keys(this.props.service).length > 0) && this.props.service.options.map((item) => (
                                   <div key={item.id} className="col col-md-4 item">
                                     <Form.Check inline
                                       label={item.sub_service_name}
@@ -423,21 +424,20 @@ class Service extends Component {
                                       onChange={this.handleReqChange}
                                     />
                                     {
-                                      //TODO: enable below lines once options available
-                                      // (item.options != undefined && item.options.length > 0) &&
-                                      // <DropDown options={item.options.map(val => {
-                                      //   return {
-                                      //     label: val,
-                                      //     value: `${item.sub_service_name}-${val}`
-                                      //   };
-                                      // })}
-                                      //   isSearchable={false}
-                                      //   isClearable
-                                      //   isDisabled={this.state.selectedRequirements[item.sub_service_name] == undefined}
-                                      //   className={classNames("req-option")}
-                                      //   placeholder={item.sub_service_name}
-                                      //   onChange={this.handleReqOptions}
-                                      // />
+                                      (item.service_type != undefined && item.service_type.length > 0) &&
+                                      <DropDown options={item.service_type.map(val => {
+                                        return {
+                                          label: val,
+                                          value: `${item.sub_service_name}-${val}`
+                                        };
+                                      })}
+                                        isSearchable={false}
+                                        isClearable
+                                        isDisabled={this.state.selectedRequirements[item.sub_service_name] == undefined}
+                                        className={classNames("req-option")}
+                                        placeholder={item.sub_service_name}
+                                        onChange={this.handleReqOptions}
+                                      />
                                     }{
                                       (item.sub_service_name == "others" && item.sub_service_name in this.state.selectedRequirements) &&
                                       <div className="md-form">

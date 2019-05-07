@@ -2,6 +2,7 @@ import React, { Component, Fragment } from "react";
 import classnames from 'classnames';
 import { withRouter } from "react-router-dom";
 import { autobind } from 'core-decorators';
+import { LazyLoadImage } from 'react-lazy-load-image-component';
 
 import * as apiService from "../../app/services";
 import Feedback from './Feedback';
@@ -21,13 +22,16 @@ class Panel extends Component {
   }
 
   confirmBooking() {
-    apiService.confirmOrder().then(response => {
+    apiService.confirmOrder({"eid": this.props.id}).then(response => {
       this.setState({
-        orderMsg: "Order confirmed.",
+        orderMsg: response.data.message,
         orderStatus: "text-success"
       });
-      this.props.refreshOrders();
+      setTimeout(()=>{
+        this.props.refreshOrders && this.props.refreshOrders();
+      },100);
     }).catch(error => {
+      console.log("Error ",error);
       this.setState({
         orderMsg: "Order failed. Experts will reach you shortly",
         orderStatus: "text-danger"
@@ -124,7 +128,8 @@ class Panel extends Component {
       <div className="panel-body">
         <div className="left-content">
           <div className="item">
-            <img src={`./images/${this.props.url}`} className="order-img" />
+            {/* <img src={`./images/${this.props.url}`} className="order-img" /> */}
+            <LazyLoadImage className="order-img" src={`./images/${this.props.url}`} />
           </div>
           <div className="item">
             <div>

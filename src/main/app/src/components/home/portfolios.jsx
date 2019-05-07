@@ -1,6 +1,7 @@
 import React, { Component } from "react";
 import { withRouter } from "react-router-dom";
 import { autobind } from 'core-decorators';
+import { LazyLoadImage } from 'react-lazy-load-image-component';
 
 @autobind
 class Portfolios extends Component {
@@ -15,7 +16,10 @@ class Portfolios extends Component {
             <div key={index} className="col-lg-4 col-sm-6 portfolio-item">
               <div className="shadow card h-100">
                 <div className="view overlay">
-                  <img className="card-img-top" src={`./images/${item.imgsmall}`} alt="Card image cap" />
+                  {/* <img className="card-img-top" src={`./images/${item.imgsmall}`} alt="Card image cap" /> */}
+                  <LazyLoadImage className="card-img-top"
+                    src={`./images/${item.imgsmall}`}
+                  />
                   <a onClick={this.onRedirect.bind(this, item.sid)}>
                     <div className="mask rgba-white-slight waves-effect waves-slight" />
                   </a>

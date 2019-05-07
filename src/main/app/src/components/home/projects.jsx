@@ -3,6 +3,8 @@ import classnames from "classnames";
 import { autobind } from 'core-decorators';
 import { css, StyleSheet } from 'aphrodite/no-important';
 import ImgsViewer from 'react-images-viewer';
+import { LazyLoadImage } from 'react-lazy-load-image-component';
+
 import List from "../view/list/List";
 
 @autobind
@@ -54,14 +56,16 @@ class Projects extends Component {
           key={i}
           onClick={(e) => this.openImgsViewer(i, e)}
         >
-          <img src={obj.src} className={css(classes.source)} />
+          {/* <img src={obj.src} className={css(classes.source)} /> */}
+          <LazyLoadImage className={css(classes.source)}
+            src={obj.src} />
         </a>
       );
     });
 
     return (
       <div className={css(classes.gallery)}>
-        <List items={gallery}/>
+        <List items={gallery} />
       </div>
     );
   }
@@ -96,8 +100,8 @@ const classes = StyleSheet.create({
     marginRight: -gutter.small,
     overflow: 'auto',
     display: "flex",
-    flexWrap:"wrap",
-    paddingLeft:"1rem",
+    flexWrap: "wrap",
+    paddingLeft: "1rem",
     maxHeight: "18rem",
     '@media (min-width: 500px)': {
       marginRight: -gutter.large,

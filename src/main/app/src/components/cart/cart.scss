@@ -10,7 +10,7 @@
   }
   .phone-content {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
 
     p {
       margin-right: 0.5rem;
@@ -18,6 +18,11 @@
 
     .md-form {
       margin: 0;
+    }
+    .otp-row{
+      label{
+        margin-right: 1rem;
+      }
     }
   }
 }

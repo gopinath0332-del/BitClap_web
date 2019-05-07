@@ -138,8 +138,8 @@ class Workflow extends Component {
                                 <label>Assign Supervisor</label>
                                 <DropDown options={this.props.experts.map(val => {
                                   return {
-                                    label: val.name,
-                                    value: val.name
+                                    label: val.surveyor_name,
+                                    value: val.surveyor_phone
                                   };
                                 })}
                                   isClearable

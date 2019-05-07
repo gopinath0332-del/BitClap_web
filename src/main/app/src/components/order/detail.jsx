@@ -10,12 +10,12 @@ class OrderDetail extends Component {
   constructor(args) {
     super(args);
     this.state = {
-      detail: data.orderDetail,
+      detail: {},
       loader: true
     };
   }
   componentDidMount() {
-    services.getServiceById(this.props.orderId).then(({ data }) => {
+    services.getOrderId(this.props.orderId).then(({ data }) => {
       this.setState({
         detail: data,
         loader: false
@@ -57,19 +57,15 @@ class OrderDetail extends Component {
                   </div>
                   <div className="row col col-md-12">
                     <label className="col col-md-6">Start Date:</label>
-                    <div>{this.state.detail.startDate}</div>
+                    <div>{this.state.detail.placedOn}</div>
                   </div>
                   <div className="row col col-md-12">
                     <label className="col col-md-6">Confirmed Date:</label>
-                    <div>{this.state.detail.confirmDate}</div>
+                    <div>{this.state.detail.startDate}</div>
                   </div>
                   <div className="row col col-md-12">
                     <label className="col col-md-6">Expert Name:</label>
                     <div>{this.state.detail.supervisor}</div>
-                  </div>
-                  <div className="row col col-md-12">
-                    <label className="col col-md-6">Confirmed Date:</label>
-                    <div>{this.state.detail.confirmDate}</div>
                   </div>
                   <div className="row col col-md-12">
                     <label className="col col-md-6">Expected Date Completion:</label>
@@ -81,7 +77,7 @@ class OrderDetail extends Component {
                   </div>
                   <div className="row col col-md-12">
                     <label className="col col-md-6">Address:</label>
-                    <div>{this.state.detail.address}</div>
+                    <div>{this.state.detail.deliveryAddres}</div>
                   </div>
                   <div className="row col col-md-12">
                     <label className="col col-md-6">Customer Remarks:</label>
@@ -92,7 +88,7 @@ class OrderDetail extends Component {
                   <div className="bs-stepper vertical">
                     <div className="bs-stepper-header">
                       {
-                        this.state.detail.details.map((item, index) => (
+                        this.state.detail.od.map((item, index) => (
                           <Fragment key={index}>
                             <div key={index} className={classnames("step", {
                               "completed": (index === 0 || item.status === "completed"),
@@ -104,7 +100,7 @@ class OrderDetail extends Component {
                               </div>
                             </div>
                             {
-                              (index + 1) != this.state.detail.details.length &&
+                              (index + 1) != this.state.detail.od.length &&
                               <div className="line" />
                             }
                           </Fragment>
