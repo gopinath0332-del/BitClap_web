@@ -155,15 +155,38 @@
           left: 35%;
           min-height: 4rem !important;
         }
-        .update-form{
-          .zone-container{
+
+        .comments {
+          .row {
+            padding: 1rem 1rem 0 1rem;
+            .order-info {
+              display: flex;
+              flex-direction: row;
+
+              label {
+                margin-right: 0.5rem;
+                font-weight: 400;
+
+                +div {
+                  font-weight: 200;
+                  font-size: 14px;
+                }
+              }
+            }
+          }
+        }
+
+        .update-form {
+          .zone-container {
             padding-left: 18%;
             padding-top: 1rem;
           }
-          .col{
+
+          .col {
             padding: 1rem;
           }
-          .attachment{
+
+          .attachment {
             margin-right: 0.5rem;
           }
         }
@@ -244,7 +267,8 @@
   justify-content: center;
   flex-direction: column;
   font-size: 16px;
-  &.Highlight{
+
+  &.Highlight {
     border: 2px dashed #00c851;
   }
 }

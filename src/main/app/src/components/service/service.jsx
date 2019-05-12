@@ -22,6 +22,7 @@ import DropDown from '../view/dropdown/Dropdown';
 
 import * as apiService from "../../app/services";
 import Otp from '../view/otp/Otp';
+import Util from '../../app/utilities';
 
 const Type = {
   "order": "Order",
@@ -294,7 +295,7 @@ class Service extends Component {
   }
 
   placeOrder() {
-    if (!this.state.otp) {
+    if ( !Util.getUsername() && !this.state.otp) {
       this.setState({
         showOtp: true
       });
@@ -621,7 +622,7 @@ class Service extends Component {
                             </div>
                             <div className="col col-md-12 button-bar">
                               {
-                                this.state.showOtp &&
+                                (this.state.showOtp) &&
                                 <Otp
                                   onChange={this.onOtpChange}
                                   phone={this.state.phone} />
@@ -640,9 +641,11 @@ class Service extends Component {
                               <button className="btn btn-success confirm-button"
                                 onClick={this.placeOrder}>
                                 {
-                                  this.state.otp ?
+                                  (Util.getUsername()) ?
                                     <span>Confirm Enquiry</span> :
                                     <span>OTP</span>
+
+
                                 }
                               </button>
                             </div>

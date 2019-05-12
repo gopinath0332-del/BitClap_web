@@ -101,7 +101,7 @@ export const generateOtp = (number) => getAxiosService().get(`${Util.getAppUrl()
 
 export const getExperts = () => getAxiosService().get(`${Util.getAppUrl()}/surveyor`);
 
-export const getAdminOrderbyId = (id) => getAxiosService().get(`${Util.getAppUrl()}/admin/order/${id}`);
+export const getAdminOrderbyId = (id) => getAxiosService().get(`${Util.getAppUrl()}/order/admin/id/${id}`);
 
 
 export const getUserByPhone = (phone) => getAxiosService().get(`${Util.getAppUrl()}/userprofile/mobile//${phone}`);
@@ -115,3 +115,6 @@ export const doLogin = (paylod) => getAxiosService().post(`${Util.getAppUrl()}/a
 export const doSignup = (payload) => getAxiosService().post(`${Util.getAppUrl()}/userprofile`, payload);
 
 export const updateOrderDetail = (payload) => getAxiosService().post(`${Util.getAppUrl()}/order-detail`, payload);
+
+
+export const updateAdminOrderStatus = (payload) => getAxiosService().put(`${Util.getAppUrl()}/bookingstatus`, payload);

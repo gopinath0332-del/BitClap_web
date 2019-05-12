@@ -25,14 +25,18 @@ class Detail extends Component {
   }
 
   componentDidMount() {
+    this.fetchOrders();
+
+    services.getExperts().then(response => {
+      this.setState({ experts: response.data });
+    });
+  }
+
+  fetchOrders() {
     services.getAdminOrderbyId(this.props.id).then(({ data }) => {
       this.setState({ loader: false, order: data });
     }).catch(error => {
       this.setState({ loader: false, order: data.adminOrderDetail });
-    });
-
-    services.getExperts().then(response=>{
-      this.setState({experts: response.data});
     });
   }
 
@@ -50,6 +54,7 @@ class Detail extends Component {
               /> :
               <Fragment>
                 <Info {...this.state.order} id={this.props.id}
+                  fetchOrders={this.fetchOrders}
                   onBack={this.props.onBack} />
 
                 <Workflow {...this.state.order}

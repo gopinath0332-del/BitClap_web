@@ -144,10 +144,6 @@ class Enquiry extends Component {
             refreshOrders={this.fetchQuery}
             key={index} />))
         }
-        {
-          this.state.showNoRecord  &&
-          <NoRecord/>
-        }
       </Fragment>
 
     </div>);

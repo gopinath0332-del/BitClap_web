@@ -12,7 +12,7 @@ class Workflow extends Component {
   constructor(args) {
     super(args);
     this.state = {
-      details: this.props.details,
+      details: this.props.od,
       selectedExpert: null,
       status: this.props.status,
       showForm: false,
@@ -67,16 +67,27 @@ class Workflow extends Component {
       title.addClass("invalid");
       return;
     }
-    const payload = new FormData();
-    payload.append("title", title.val());
-    payload.append("comments", $("#updateComments").val());
+    let payload= {};
+    if(this.state.showAttachment){
+     payload = new FormData();
+    payload.append("orderTitle", title.val());
+    payload.append("sDesc", $("#updateComments").val());
     if (this.state.showAttachment && this.dropZone.files.length) {
       payload.append("file", this.dropZone.files[0]);
     }
     if (!this.props.supervisor && this.state.selectedExpert) {
       payload.append("expert", this.state.selectedExpert.value);
     }
-    services.updateOrderDetail(payload).then().catch(e => {
+  }else{
+
+    payload = {
+      bookingId: this.props.id,
+      status: "processing",
+      sDesc: $("#updateComments").val(),
+      orderTitle: title.val()
+    };
+  }
+    services.updateAdminOrderStatus(payload).then().catch(e => {
       this.setState({
         showForm: false,
         showAttachment: false,
@@ -189,7 +200,19 @@ class Workflow extends Component {
                         </div>
                         <div className="card-body">
                           <div className="comments">
-                            {item.comments}
+                            <div className="row">
+                              <div className="col col-md-12 order-info">
+                                <label> Date: </label>
+                                  <div>{item.date}</div>
+                              </div>
+                            </div>
+                            <div className="row">
+                              <div className="col col-md-12">
+                                <label> Comments: </label>
+                                  <div>{item.comments}</div>
+                              </div>
+                            </div>
+
                           </div>
                           {
                             item.attachmentLink &&
