@@ -29,7 +29,7 @@ class Navigation extends Component {
     $("#loginWindow").on('hidden.bs.modal', () => {
       this.props.dispatch(actions.hideLogin());
     });
-    this.props.dispatch(actions.fetchUserByPhone(Util.getPhone()));
+    Util.getPhone() && this.props.dispatch(actions.fetchUserByPhone(Util.getPhone()));
   }
 
   UNSAFE_componentWillReceiveProps(nextProps) {

@@ -18,6 +18,10 @@ export default class Util {
     phone && sessionStorage.setItem("phone", phone);
   }
 
+  static getUsername(){
+    return sessionStorage.getItem("username");
+  }
+
   static getAuthKey() {
     return atob(sessionStorage.getItem("q"));
   }

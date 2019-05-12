@@ -2,6 +2,7 @@ import React, { Component, Fragment } from "react";
 import { autobind } from 'core-decorators';
 import * as validator from "validator";
 import { PulseLoader } from "react-spinners";
+import { connect } from "react-redux";
 
 
 import "./cart.scss";
@@ -10,6 +11,15 @@ import * as service from "../../app/services";
 import Panel from "../order/panel";
 import Otp from "../view/otp/Otp";
 
+import * as actions from "../../app/actions";
+
+@connect((store) => {
+  return {
+    service: { ...store.currentService },
+    app: { ...store.app },
+    userProfile: store.userProfile
+  };
+})
 @autobind
 class Enquiry extends Component {
   constructor(args) {
@@ -22,6 +32,9 @@ class Enquiry extends Component {
       showOtp: false
     };
   }
+  componentDidMount(){
+    Util.getUsername() && this.fetchQuery();
+  }
   onQuery() {
     const value = this.phone.value;
     if (!value) {
@@ -33,10 +46,12 @@ class Enquiry extends Component {
     }
     this.setState({showOtp: true,fetchOtp: true});
 
-    this.state.otp && this.fetchQuery(value);
+    this.state.otp && this.props.dispatch(actions.doUserLogin({mobile: value, otp: this.state.otp}));
+
+    // this.state.otp && this.fetchQuery(value);
 
   }
-  fetchQuery(num) {
+  fetchQuery() {
     this.setState({ loader: true });
     /* service.getquery(num).then(({ data }) => {
       this.setState({ loader: false });
@@ -75,7 +90,7 @@ class Enquiry extends Component {
     return (<div className="cart col col-md-12">
       <h4>Your Enquires</h4>
       {
-        this.state.queries.length === 0 &&
+        (this.state.queries.length === 0 && !Util.getUsername()) &&
         <div className="card phone-content">
           <p>To know about your queries , please enter your mobile number</p>
           <div className="col col-md-3">
@@ -101,7 +116,7 @@ class Enquiry extends Component {
           <div className="col col-md-3">
             <button className="btn btn-primary" onClick={this.onQuery}>
             {
-              this.state.otp ? "Query" : "OTP"
+              this.state.otp ? "Login" : "OTP"
             }
             </button>
           </div>

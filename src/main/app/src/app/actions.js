@@ -187,6 +187,10 @@ export const fetchProjects = () => {
   };
 };
 
+/**
+ *
+ * @param {moblie,otp} paylod
+ */
 export const doUserLogin = (paylod) => {
   return dispatch => {
     return doLogin(paylod).then(response => {
@@ -200,6 +204,7 @@ export const doUserLogin = (paylod) => {
         q: token
       }));
       dispatch(fetchUserByPhone(mobile));
+      setTimeout(() => window.location.reload(), 1000);
       return response;
     });
   };
