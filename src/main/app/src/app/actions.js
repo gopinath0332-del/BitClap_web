@@ -23,6 +23,15 @@ export const setLoginName = payload => {
   };
 };
 
+export const setUserDetails = payload => {
+  Util.setUsername(payload.firstname);
+  return {
+    type: actionTypes.SET_LOGIN_NAME,
+    payload
+  };
+};
+
+
 export const setAdminName = payload => {
   Util.setAdminLogin(payload);
   return {
@@ -107,10 +116,7 @@ export const updateEnqCount = (payload) => {
 export const fetchUserByPhone = (phone) => {
   return dispatch => {
     return getUserByPhone(phone).then(response => {
-      dispatch({
-        type: actionTypes.SET_USER_DETAIL,
-        payload: response
-      });
+      dispatch(setUserDetails(response.data));
     });
   };
 };

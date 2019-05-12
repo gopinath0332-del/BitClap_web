@@ -17,7 +17,8 @@ const defaultState = {
   services: [],
   admin:{
     logged: Util.getAdminLogin()
-  }
+  },
+  userProfile: null
 };
 
 export default function reducer(state = defaultState, action) {
@@ -91,6 +92,13 @@ export default function reducer(state = defaultState, action) {
             ...state.app,
             showLogin: true
           }
+        };
+      }
+      case actionTypes.SET_USER_DETAIL:
+      {
+        return {
+          ...state,
+          userProfile: action.payload
         };
       }
     case actionTypes.HIDE_LOGIN:

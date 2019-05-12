@@ -10,6 +10,7 @@ import * as actions from "../../app/actions";
 
 import Singup from "./signup";
 import Otp from '../view/otp/Otp';
+import { StyleSheet } from 'aphrodite/no-important';
 
 const LOGIN = "login";
 const SIGNUP = "signup";
@@ -99,8 +100,10 @@ class Login extends Component {
       return false;
     }
     service.doLogin({ mobile: username, otp: this.state.otp }).then(({ data }) => {
+      console.log("login --",JSON.stringify(data));
       const redirectUrl = $("#loginWindow").attr("redirect");
       this.props.dispatch(actions.setLoginName({ name: username,q: data.token }));
+      data.userProfile && this.props.dispatch(actions.setUserDetails(data.userProfile));
       this.setState({ loginMsg: "Login Success!"});
       if (redirectUrl) {
         $("#loginWindow").removeAttr("redirect");
@@ -108,7 +111,7 @@ class Login extends Component {
       }
       setTimeout(()=>{
         window.location.reload();
-      },500);
+      },100);
     }).catch(e => {
       this.setState({
         loginValidtion: "Server Error. Please Try Again!"

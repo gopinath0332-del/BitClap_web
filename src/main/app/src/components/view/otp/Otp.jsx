@@ -57,7 +57,7 @@ class OTP extends Component {
 }
 
 OTP.defaultProps = {
-  numInputs: 4,
+  numInputs: 5,
   fetchOtp: true,
   showMsg: true,
   phone: null

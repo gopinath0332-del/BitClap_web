@@ -12,17 +12,14 @@ export default class Util {
     // return "http://34.74.254.138:8080/bitclapapi/v1";
   }
 
-  static setUsername(name, auth) {
-    console.log("set username -",auth);
+  static setUsername(name, auth = this.getAuthKey()) {
     sessionStorage.setItem("username", name);
-    // sessionStorage.setItem("q", btoa(auth));
-    sessionStorage.setItem("q", auth);
+    sessionStorage.setItem("q", btoa(auth));
   }
 
   static getAuthKey() {
-    console.log("auth key -",sessionStorage.getItem("q"));
-    return sessionStorage.getItem("q");
-    // return atob(sessionStorage.getItem("q"));
+    // return sessionStorage.getItem("q");
+    return atob(sessionStorage.getItem("q"));
     // return sessionStorage.getItem("q") ? atob(sessionStorage.getItem("q")) : null;
   }
 

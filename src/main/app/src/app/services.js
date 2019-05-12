@@ -6,7 +6,8 @@ import Util from './utilities';
 const defaultOptions = {
   headers: {
     'Content-Type': 'application/json',
-    "authorization": sessionStorage.getItem("q")
+    "authorization": Util.getAuthKey()
+    // "authorization": sessionStorage.getItem("q")
   }
 };
 let instance = axios.create(defaultOptions);
