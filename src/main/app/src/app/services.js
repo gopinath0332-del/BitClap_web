@@ -24,7 +24,7 @@ instance.interceptors.response.use(function (response) {
   // log out application if status is 401/403
   if (status == 401 || status == 403) {
     Util.clearUsername();
-    window.location.reload();
+    // window.location.reload();
   }
   return Promise.reject(error);
 });
@@ -91,6 +91,8 @@ export const getExperts = () => getAxiosService().get(`${Util.getAppUrl()}/surve
 
 export const getAdminOrderbyId = (id) => getAxiosService().get(`${Util.getAppUrl()}/admin/order/${id}`);
 
+
+export const getUserByPhone = (phone) => getAxiosService().get(`${Util.getAppUrl()}/userprofile/mobile//${phone}`);
 /**
  * Api to login.
  * @param {*} param0
@@ -98,6 +100,6 @@ export const getAdminOrderbyId = (id) => getAxiosService().get(`${Util.getAppUrl
 export const doLogin = (paylod) => getAxiosService().post(`${Util.getAppUrl()}/auth/login`, paylod);
 
 
-export const doSignup = (payload) => getAxiosService().post(`${Util.getAppUrl()}/register`, payload);
+export const doSignup = (payload) => getAxiosService().post(`${Util.getAppUrl()}/userprofile`, payload);
 
 export const updateOrderDetail = (payload) => getAxiosService().post(`${Util.getAppUrl()}/order-detail`, payload);

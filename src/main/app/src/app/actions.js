@@ -3,10 +3,11 @@ import {
   getServices,
   getServiceById,
   getReviews,
-  getProjects
+  getProjects,
+  doLogin,
+  getUserByPhone
 } from './services';
 
-import * as data from "./data";
 import Util from "./utilities";
 
 /**
@@ -15,7 +16,7 @@ import Util from "./utilities";
  * @returns {{payload: *, type: string}}
  */
 export const setLoginName = payload => {
-  sessionStorage.setItem("username", payload.name);
+  Util.setUsername(payload.name, payload.q);
   return {
     type: actionTypes.SET_LOGIN_NAME,
     payload
@@ -103,6 +104,17 @@ export const updateEnqCount = (payload) => {
   };
 };
 
+export const fetchUserByPhone = (phone) => {
+  return dispatch => {
+    return getUserByPhone(phone).then(response => {
+      dispatch({
+        type: actionTypes.SET_USER_DETAIL,
+        payload: response
+      });
+    });
+  };
+};
+
 /**
  * Method to fetch services
  */
@@ -133,13 +145,12 @@ export const fetchServiceById = (id) => {
     return getServiceById(id).then((response) => {
       response.data = {
         ...response.data,
-        "imglarge" : `${response.data.sname.toLowerCase()}_large.jpg`
+        "imglarge": `${response.data.sname.toLowerCase()}_large.jpg`
       };
       dispatch(setCurrentService(response.data));
     }).catch(error => {
       console.error("Error in fetching service by id ", error);
-      // dispatch(setCurrentService([])); TODO: enable this line once integrated with back-end
-      dispatch(setCurrentService(data.service));
+      dispatch(setCurrentService([]));
     });
   };
 };
@@ -153,8 +164,7 @@ export const fetchReviews = () => {
       dispatch(updateReviews(data));
     }).catch(error => {
       console.error("Error in fetching reviews ", error);
-      // dispatch(updateReviews([])); TODO: enable this line once integrated with back-end
-      dispatch(updateReviews(data.reviews));
+      dispatch(updateReviews([]));
     });
   };
 };
@@ -167,6 +177,20 @@ export const fetchProjects = () => {
     }).catch(error => {
       console.error("Error in fetching reviews ", error);
       dispatch(updateProjects([]));
+    });
+  };
+};
+
+export const doUserLogin = (paylod) => {
+  return dispatch => {
+    return doLogin(paylod).then(response => {
+      const {
+        mobile,
+        token
+      } = response.data;
+      dispatch(setLoginName(mobile, token));
+      dispatch(fetchUserByPhone(mobile));
+      return response;
     });
   };
 };

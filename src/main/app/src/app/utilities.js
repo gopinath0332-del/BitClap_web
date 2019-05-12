@@ -12,8 +12,18 @@ export default class Util {
     // return "http://34.74.254.138:8080/bitclapapi/v1";
   }
 
-  static getAuthKey(){
-    return "autheky";
+  static setUsername(name, auth) {
+    sessionStorage.setItem("username", name);
+    sessionStorage.setItem("q", btoa(auth));
+  }
+
+  static getAuthKey() {
+    return sessionStorage.getItem("q") ? atob(sessionStorage.getItem("q")) : null;
+  }
+
+  static clearUsername() {
+    sessionStorage.removeItem("q");
+    sessionStorage.removeItem("username");
   }
 
   static updateEnquiryStorage(payload) {
@@ -38,11 +48,8 @@ export default class Util {
   static getAdminLogin() {
     return sessionStorage.adminLogin || null;
   }
-  static cleanAdminLogin(){
+  static cleanAdminLogin() {
     sessionStorage.removeItem("adminLogin");
   }
-  static clearUsername(){
-    // sessionStorage.removeItem("adminLogin");
-    // sessionStorage.removeItem("username");
-  }
+
 }

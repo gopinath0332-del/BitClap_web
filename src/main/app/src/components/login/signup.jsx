@@ -10,7 +10,10 @@ import * as services from "../../app/services";
 class SignUp extends Component {
   constructor(args) {
     super(args);
-    this.state = {};
+    this.state = {
+      msg: null,
+      status: null
+    };
   }
 
   onChangeForm(evt) {
@@ -29,7 +32,7 @@ class SignUp extends Component {
     if (!this.state.phone) {
       $("#phone").addClass("invalid");
       errors["phone"] = "Required";
-    }else if (!validator.isNumeric(this.state.phone) || this.state.phone.length > 10 || this.state.phone.length < 10) {
+    } else if (!validator.isNumeric(this.state.phone) || this.state.phone.length > 10 || this.state.phone.length < 10) {
       $("#phone").addClass("invalid");
       errors["phone"] = "Invalid Phone number";
     }
@@ -40,14 +43,20 @@ class SignUp extends Component {
     }
 
     services.doSignup({
-      fName: this.state.fname,
-      lName: this.state.lname,
-      password: this.state.password,
-      cPassword: this.state.cPassword,
+      firstname: this.state.fname,
+      lastname: this.state.lname,
+      password: this.state.cPassword,
       email: this.state.email,
       address: this.state.address,
-      phone: this.state.phone,
-      pin: this.state.pin
+      phone_mobile: this.state.phone,
+      pincode: this.state.pin,
+      isactive: true
+    }).then(response => {
+      const { message } = response.data;
+      this.setState({ msg: message, status: "text-success" });
+    }).catch(response => {
+      const { message } = response.data;
+      this.setState({ msg: message, status: "text-danger" });
     });
   }
 
@@ -114,6 +123,10 @@ class SignUp extends Component {
           </div>
         </div>
         <div className="button-bar">
+          {
+            this.state.msg &&
+            <span className={this.state.status}>{this.state.msg}</span>
+          }
           <button className="btn btn-link" data-dismiss="modal">Cancel</button>
           <button className="btn btn-success" onClick={this.submit}>Submit</button>
         </div>

@@ -32,6 +32,7 @@ class Login extends Component {
     passwordError: "",
     loginValidtion: "",
     fetchOtp: false,
+    loginMsg: null,
     otp: ""
   };
 
@@ -99,7 +100,8 @@ class Login extends Component {
     }
     service.doLogin({ mobile: username, otp: this.state.otp }).then(({ data }) => {
       const redirectUrl = $("#loginWindow").attr("redirect");
-      this.props.dispatch(actions.setLoginName({ name: username }));
+      this.props.dispatch(actions.setLoginName({ name: username,q: data.token }));
+      this.setState({ loginMsg: "Login Success!"});
       if (redirectUrl) {
         $("#loginWindow").removeAttr("redirect");
         this.props.history.push(redirectUrl);
@@ -108,8 +110,6 @@ class Login extends Component {
       this.setState({
         loginValidtion: "Server Error. Please Try Again!"
       });
-      //TODO: set user name once integrated with login.
-      this.props.dispatch(actions.setLoginName({ name: username }));
     });
   }
   onOtpChange(otp){
@@ -166,6 +166,7 @@ class Login extends Component {
                     <div className="otp-row">
                       <label>OTP</label>
                       <Otp phone={this.state.phone}
+                      numInputs={5}
                       showMsg={false}
                       fetchOtp={this.state.fetchOtp}
                       onChange={this.onOtpChange}/>
@@ -178,6 +179,10 @@ class Login extends Component {
                           this.state.otp ? "Login" : "OTP"
                         }
                       </button>
+                      {
+                        this.state.loginMsg &&
+                          <span className="login-msg text-success">{this.state.loginMsg}</span>
+                      }
                       {
                         this.state.loginValidtion.length !== 0 &&
                         <span className="error-msg login-message">{this.state.loginValidtion}</span>
