@@ -49,16 +49,29 @@ class Order extends Component {
 
   fetchOrders() {
     this.setState({ loader: true }, () => {
-      services.getOrders().then(({ data }) => {
-        this.setState({
-          loader: false,
-          orders: data
+      if (this.props.isAdmin) {
+        services.getAdminOrders().then(({ data }) => {
+          this.setState({
+            loader: false,
+            orders: data
+          });
+        }).catch(e => {
+          this.setState({
+            loader: false
+          });
         });
-      }).catch(e => {
-        this.setState({
-          loader: false
+      } else {
+        services.getOrders().then(({ data }) => {
+          this.setState({
+            loader: false,
+            orders: data
+          });
+        }).catch(e => {
+          this.setState({
+            loader: false
+          });
         });
-      });
+      }
     });
   }
 

@@ -21,7 +21,9 @@ instance.interceptors.response.use(function (response) {
   }*/
   return response;
 }, function (error) {
-  const { status } = error.response;
+  const {
+    status
+  } = error.response;
   // log out application if status is 401/403
   if (status == 401 || status == 403) {
     // Util.clearUsername();
@@ -64,15 +66,17 @@ export const getProjects = () => getAxiosService().get(`${Util.getAppUrl()}/proj
 export const getEnquiries = () => getAxiosService().get(`${Util.getAppUrl()}/enquiry`);
 
 
-export const getOrders = () => getAxiosService().get(`${Util.getAppUrl()}/orders`).then(response=>{
-  response.data = response.data.map(item=>({
+export const getOrders = () => getAxiosService().get(`${Util.getAppUrl()}/orders`).then(response => {
+  response.data = response.data.map(item => ({
     ...item,
     url: `${item.service_name.toLowerCase()}_700_400.jpg`
   }));
   return response;
 });
 
-export const placeOrder = (payload={}) => getAxiosService().post(`${Util.getAppUrl()}/enquiry`, {...payload});
+export const placeOrder = (payload = {}) => getAxiosService().post(`${Util.getAppUrl()}/enquiry`, {
+  ...payload
+});
 
 export const sendFeedback = (payload) => getAxiosService().post(`${Util.getAppUrl()}/reviews`, payload);
 
@@ -85,7 +89,13 @@ export const getquery = (num) => getAxiosService().get(`${Util.getAppUrl()}/quer
 
 export const doAdminLogin = (payload) => getAxiosService().post(`${Util.getAppUrl()}/auth/admin/login`, payload);
 
-export const getAdminOrders = () => getAxiosService().get(`${Util.getAppUrl()}/orders/admin`);
+export const getAdminOrders = () => getAxiosService().get(`${Util.getAppUrl()}/orders/admin`).then(response => {
+  response.data = response.data.map(item => ({
+    ...item,
+    url: `${item.service_name.toLowerCase()}_700_400.jpg`
+  }));
+  return response;
+});
 
 export const generateOtp = (number) => getAxiosService().get(`${Util.getAppUrl()}/otp/mobile/${number}`);
 
