@@ -37,7 +37,8 @@ const Type = {
 @connect((store) => {
   return {
     service: { ...store.currentService },
-    app: { ...store.app }
+    app: { ...store.app },
+    userProfile: store.userProfile
   };
 })
 @autobind
@@ -83,13 +84,36 @@ class Service extends Component {
   }
   constructor(args) {
     super(args);
-    this.state = {
+    let stateProps = {
       ...this.stateProps
     };
+    if (this.props.userProfile && Object.keys(this.props.userProfile).length > 0) {
+      const { userProfile } = this.props;
+      stateProps = {
+        ...stateProps,
+        fullname: `${userProfile.firstname} ${userProfile.lastname}`,
+        address: userProfile.address,
+        email: userProfile.email,
+        phone: `${userProfile.phone_mobile}`
+      };
+    }
+    this.state = stateProps;
   }
   UNSAFE_componentWillMount() {
     if (Object.keys(this.pageParams).length) {
       this.props.dispatch(actions.fetchServiceById(this.pageParams.id));
+    }
+  }
+  UNSAFE_componentWillReceiveProps(nextProps) {
+    if (nextProps.userProfile && Object.keys(nextProps.userProfile).length > 0) {
+      const { userProfile } = nextProps;
+      const stateProps = {
+        fullname: `${userProfile.firstname} ${userProfile.lastname}`,
+        address: userProfile.address,
+        email: userProfile.email,
+        phone: `${userProfile.phone_mobile}`
+      };
+      this.setState({ ...stateProps });
     }
   }
 
@@ -516,6 +540,7 @@ class Service extends Component {
                                       <div className="md-form">
                                         <input type="text" className="form-control"
                                           onChange={this.onChangeForm}
+                                          value={this.state.fullname}
                                           id="fullname"
                                           ref={c => this.fullname = c} />
                                         <label>Fullname</label>
@@ -525,6 +550,7 @@ class Service extends Component {
                                       <div className="md-form">
                                         <input className="form-control" type="text"
                                           onChange={this.onChangeForm}
+                                          value={this.state.phone}
                                           id="phone"
                                           ref={c => this.phone = c} />
                                         <label>Phone</label>
@@ -534,6 +560,7 @@ class Service extends Component {
                                       <div className="md-form">
                                         <input className="form-control" type="email"
                                           onChange={this.onChangeForm}
+                                          value={this.state.email}
                                           id="email"
                                           ref={c => this.email = c} />
                                         <label>Email</label>
@@ -543,6 +570,7 @@ class Service extends Component {
                                   <div className="md-form">
                                     <input className="form-control" type="text"
                                       onChange={this.onChangeForm}
+                                      value={this.state.address}
                                       id="address"
                                       ref={c => this.address = c} />
                                     <label>Address</label>
