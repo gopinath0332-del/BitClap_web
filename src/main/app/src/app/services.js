@@ -74,7 +74,7 @@ export const getOrders = () => getAxiosService().get(`${Util.getAppUrl()}/orders
 
 export const placeOrder = (payload={}) => getAxiosService().post(`${Util.getAppUrl()}/enquiry`, {...payload});
 
-export const sendFeedback = (payload) => getAxiosService().post(`${Util.getAppUrl()}/feedback`, payload);
+export const sendFeedback = (payload) => getAxiosService().post(`${Util.getAppUrl()}/reviews`, payload);
 
 export const confirmOrder = (payload) => getAxiosService().post(`${Util.getAppUrl()}/booking`, payload);
 

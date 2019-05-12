@@ -34,11 +34,12 @@ class Feedback extends Component {
         completedTime,
         quality } = this.state;
       service.sendFeedback({
-        overall,
-        superVisor,
-        startTime,
-        completedTime,
-        quality,
+        orating: overall,
+        bookingId: this.props.id,
+        wexplanation: superVisor,
+        wstarttime: startTime,
+        wendtime: completedTime,
+        qow: quality,
         id: this.props.id,
         comment: $("#feebackComments").val()
       }).then(response => {
