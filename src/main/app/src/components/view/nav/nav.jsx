@@ -29,6 +29,7 @@ class Navigation extends Component {
     $("#loginWindow").on('hidden.bs.modal', () => {
       this.props.dispatch(actions.hideLogin());
     });
+    this.props.dispatch(actions.fetchUserByPhone(Util.getPhone()));
   }
 
   UNSAFE_componentWillReceiveProps(nextProps) {
@@ -66,7 +67,7 @@ class Navigation extends Component {
     this.props.history.push("/");
     setTimeout(() => window.location.reload(), 10);
   }
-  
+
   adminLogOut() {
     this.props.dispatch(actions.clearLogin());
     setTimeout(() => window.location.reload(), 10);

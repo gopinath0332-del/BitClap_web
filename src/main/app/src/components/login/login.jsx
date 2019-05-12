@@ -100,26 +100,26 @@ class Login extends Component {
       return false;
     }
     service.doLogin({ mobile: username, otp: this.state.otp }).then(({ data }) => {
-      console.log("login --",JSON.stringify(data));
+      console.log("login data ", JSON.stringify(data));
       const redirectUrl = $("#loginWindow").attr("redirect");
-      this.props.dispatch(actions.setLoginName({ name: username,q: data.token }));
+      this.props.dispatch(actions.setLoginName({ name: username, q: data.token, phone: username }));
       data.userProfile && this.props.dispatch(actions.setUserDetails(data.userProfile));
-      this.setState({ loginMsg: "Login Success!"});
+      this.setState({ loginMsg: "Login Success!" });
       if (redirectUrl) {
         $("#loginWindow").removeAttr("redirect");
         this.props.history.push(redirectUrl);
       }
-      setTimeout(()=>{
+      setTimeout(() => {
         window.location.reload();
-      },100);
+      }, 100);
     }).catch(e => {
       this.setState({
         loginValidtion: "Server Error. Please Try Again!"
       });
     });
   }
-  onOtpChange(otp){
-    this.setState({otp});
+  onOtpChange(otp) {
+    this.setState({ otp });
   }
 
   render() {
@@ -172,10 +172,10 @@ class Login extends Component {
                     <div className="otp-row">
                       <label>OTP</label>
                       <Otp phone={this.state.phone}
-                      numInputs={5}
-                      showMsg={false}
-                      fetchOtp={this.state.fetchOtp}
-                      onChange={this.onOtpChange}/>
+                        numInputs={5}
+                        showMsg={false}
+                        fetchOtp={this.state.fetchOtp}
+                        onChange={this.onOtpChange} />
                     </div>
                     <div className="login-holder">
                       <button type="submit"
@@ -187,7 +187,7 @@ class Login extends Component {
                       </button>
                       {
                         this.state.loginMsg &&
-                          <span className="login-msg text-success">{this.state.loginMsg}</span>
+                        <span className="login-msg text-success">{this.state.loginMsg}</span>
                       }
                       {
                         this.state.loginValidtion.length !== 0 &&

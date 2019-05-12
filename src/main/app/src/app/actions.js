@@ -16,7 +16,7 @@ import Util from "./utilities";
  * @returns {{payload: *, type: string}}
  */
 export const setLoginName = payload => {
-  Util.setUsername(payload.name, payload.q);
+  Util.setUsername(payload.name, payload.q, payload.phone);
   return {
     type: actionTypes.SET_LOGIN_NAME,
     payload
@@ -26,7 +26,7 @@ export const setLoginName = payload => {
 export const setUserDetails = payload => {
   Util.setUsername(payload.firstname);
   return {
-    type: actionTypes.SET_LOGIN_NAME,
+    type: actionTypes.SET_USER_DETAIL,
     payload
   };
 };
@@ -196,6 +196,7 @@ export const doUserLogin = (paylod) => {
       } = response.data;
       dispatch(setLoginName({
         name: mobile,
+        phone: mobile,
         q: token
       }));
       dispatch(fetchUserByPhone(mobile));

@@ -9,23 +9,27 @@ export default class Util {
     } else {
       return `${window.location.origin}/bitclapapi/v1`;
     }
-    // return "http://34.74.254.138:8080/bitclapapi/v1";
   }
 
-  static setUsername(name, auth = this.getAuthKey()) {
+  static setUsername(name, auth, phone) {
     sessionStorage.setItem("username", name);
-    sessionStorage.setItem("q", btoa(auth));
+    auth && sessionStorage.setItem("q", btoa(auth));
+
+    phone && sessionStorage.setItem("phone", phone);
   }
 
   static getAuthKey() {
-    // return sessionStorage.getItem("q");
     return atob(sessionStorage.getItem("q"));
-    // return sessionStorage.getItem("q") ? atob(sessionStorage.getItem("q")) : null;
+  }
+
+  static getPhone(){
+    return sessionStorage.getItem("phone");
   }
 
   static clearUsername() {
     sessionStorage.removeItem("q");
     sessionStorage.removeItem("username");
+    sessionStorage.removeItem("phone");
   }
 
   static updateEnquiryStorage(payload) {
@@ -52,8 +56,8 @@ export default class Util {
   }
   static cleanAdminLogin() {
     sessionStorage.removeItem("adminLogin");
-    sessionStorage.removeItem("username", name);
-    // sessionStorage.setItem("q", btoa(auth));
+    sessionStorage.removeItem("username");
+    sessionStorage.removeItem("phone");
     sessionStorage.removeItem("q");
   }
 
