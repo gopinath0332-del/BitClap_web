@@ -26,9 +26,8 @@ class Login extends Component {
       return;
     }
     service.doAdminLogin({user_name: username, password}).then(({data})=>{
-      this.props.dispatch(actions.setAdminName(username));
-    }).catch(e=>{
-      this.props.dispatch(actions.setAdminName(username));
+      this.props.dispatch(actions.setAdminName(username, data.token));
+      setTimeout(()=>window.location.reload(), 1000);
     });
   }
   render() {

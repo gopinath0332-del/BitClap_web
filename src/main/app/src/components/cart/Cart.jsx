@@ -11,7 +11,9 @@ import * as service from "../../app/services";
 import Panel from "../order/panel";
 import Otp from "../view/otp/Otp";
 
+
 import * as actions from "../../app/actions";
+import NoRecord from '../view/norecord/NoRecord';
 
 @connect((store) => {
   return {
@@ -29,7 +31,8 @@ class Enquiry extends Component {
       loader: false,
       queries: Util.getEnquiryStorage(),
       fetchOtp: false,
-      showOtp: false
+      showOtp: false,
+      showNoRecord: false
     };
   }
   componentDidMount() {
@@ -71,7 +74,8 @@ class Enquiry extends Component {
           description: item.requirments.map(dt => `${dt["sub_service_name"]} - ${dt["sub_service_type"]}`).join("##"),
           confirmDate: item.eDate,
           startDate: item.eDate
-        }))
+        })),
+        showNoRecord: response.data.length > 0
       });
     }).catch(e => {
       this.setState({
@@ -139,6 +143,10 @@ class Enquiry extends Component {
             onOrderDetail={this.onOrderDetail}
             refreshOrders={this.fetchQuery}
             key={index} />))
+        }
+        {
+          this.state.showNoRecord  &&
+          <NoRecord/>
         }
       </Fragment>
 

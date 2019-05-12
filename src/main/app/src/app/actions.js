@@ -32,8 +32,8 @@ export const setUserDetails = payload => {
 };
 
 
-export const setAdminName = payload => {
-  Util.setAdminLogin(payload);
+export const setAdminName = (payload,token) => {
+  Util.setAdminLogin(payload, token);
   return {
     type: actionTypes.SET_ADMIN_NAME,
     payload

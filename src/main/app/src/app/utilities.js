@@ -52,8 +52,9 @@ export default class Util {
   static getEnquiryStorage() {
     return sessionStorage.enquiry ? JSON.parse(sessionStorage.enquiry) : []
   }
-  static setAdminLogin(name) {
+  static setAdminLogin(name, auth) {
     sessionStorage.setItem("adminLogin", name);
+    auth && sessionStorage.setItem("q", btoa(auth));
   }
   static getAdminLogin() {
     return sessionStorage.adminLogin || null;
