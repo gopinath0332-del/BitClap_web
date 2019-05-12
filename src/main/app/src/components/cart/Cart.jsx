@@ -32,7 +32,7 @@ class Enquiry extends Component {
       showOtp: false
     };
   }
-  componentDidMount(){
+  componentDidMount() {
     Util.getUsername() && this.fetchQuery();
   }
   onQuery() {
@@ -44,9 +44,9 @@ class Enquiry extends Component {
       $(this.phone).addClass("invalid");
       return;
     }
-    this.setState({showOtp: true,fetchOtp: true});
+    this.setState({ showOtp: true, fetchOtp: true });
 
-    this.state.otp && this.props.dispatch(actions.doUserLogin({mobile: value, otp: this.state.otp}));
+    this.state.otp && this.props.dispatch(actions.doUserLogin({ mobile: value, otp: this.state.otp }));
 
     // this.state.otp && this.fetchQuery(value);
 
@@ -58,22 +58,22 @@ class Enquiry extends Component {
     }).catch(error => {
       this.setState({ loader: false });
     }); */
-    service.getEnquiries().then(response=>{
+    service.getEnquiries().then(response => {
       this.setState({
         loader: false,
-        queries: response.data.map(item=>({
+        queries: response.data.map(item => ({
           ...item,
           id: item.eid,
           placedOn: item.eDate,
           clientName: item.userProfile.firstname,
           status: "placed",
           url: `${item.service.sname.toLowerCase()}_700_400.jpg`,
-          description: item.requirments.map(dt=>`${dt["sub_service_name"]} - ${dt["sub_service_type"]}`).join("##"),
+          description: item.requirments.map(dt => `${dt["sub_service_name"]} - ${dt["sub_service_type"]}`).join("##"),
           confirmDate: item.eDate,
           startDate: item.eDate
         }))
       });
-    }).catch(e=>{
+    }).catch(e => {
       this.setState({
         loader: false,
         queries: []
@@ -83,8 +83,8 @@ class Enquiry extends Component {
   phoneChange() {
     $(this.phone).removeClass("invalid");
   }
-  onOtpChange(otp){
-    this.setState({otp});
+  onOtpChange(otp) {
+    this.setState({ otp });
   }
   render() {
     return (<div className="cart col col-md-12">
@@ -107,17 +107,17 @@ class Enquiry extends Component {
             <div className="col col-md-3 otp-row">
               <label>OTP: </label>
               <Otp phone={this.phone.value}
-                      showMsg={false}
-                      fetchOtp={this.state.fetchOtp}
-                      onChange={this.onOtpChange}/>
-          </div>
+                showMsg={false}
+                fetchOtp={this.state.fetchOtp}
+                onChange={this.onOtpChange} />
+            </div>
           }
 
           <div className="col col-md-3">
             <button className="btn btn-primary" onClick={this.onQuery}>
-            {
-              this.state.otp ? "Login" : "OTP"
-            }
+              {
+                this.state.otp ? "Login" : "OTP"
+              }
             </button>
           </div>
         </div>

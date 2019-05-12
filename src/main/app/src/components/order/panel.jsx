@@ -39,6 +39,24 @@ class Panel extends Component {
     });
   }
 
+  cancelOrder(){
+    apiService.cancelOrder({"eid": this.props.id}).then(response => {
+      this.setState({
+        orderMsg: response.data.message,
+        orderStatus: "text-success"
+      });
+      setTimeout(()=>{
+        this.props.refreshOrders && this.props.refreshOrders();
+      },100);
+    }).catch(error => {
+      console.log("Error ",error);
+      this.setState({
+        orderMsg: "Cancel Failed. Experts will reach you shortly",
+        orderStatus: "text-danger"
+      });
+    });
+  }
+
   redirectUpdateOrder() {
     this.props.updateOrder && this.props.updateOrder(this.props.id);
   }
@@ -190,7 +208,7 @@ class Panel extends Component {
                 </span>
               }
               <div className="button-bar">
-                <button className="btn btn-link">Cancel</button>
+                <button className="btn btn-link" onClick={this.cancelOrder}>Cancel</button>
                 {
                   this.props.isAdmin && <button className="btn btn-primary" onClick={this.redirectUpdateOrder}>Update Order</button>
                 }
