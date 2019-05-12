@@ -106,7 +106,7 @@ export const updateProjects = (payload) => ({
 });
 
 export const updateEnqCount = (payload) => {
-  // Util.updateEnquiryStorage(payload);
+  Util.updateEnquiryStorage(payload);
   return {
     type: actionTypes.UPDATE_ENQUIRY_COUNT,
     payload

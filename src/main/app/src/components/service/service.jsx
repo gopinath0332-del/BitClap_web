@@ -543,7 +543,7 @@ class Service extends Component {
                                           value={this.state.fullname}
                                           id="fullname"
                                           ref={c => this.fullname = c} />
-                                        <label>Fullname</label>
+                                        <label className={classNames({ "active": this.state.fullname })}>Fullname</label>
                                       </div>
                                     </div>
                                     <div className="col col-md-4">
@@ -553,7 +553,7 @@ class Service extends Component {
                                           value={this.state.phone}
                                           id="phone"
                                           ref={c => this.phone = c} />
-                                        <label>Phone</label>
+                                        <label className={classNames({ "active": this.state.phone })}>Phone</label>
                                       </div>
                                     </div>
                                     <div className="col col-md-4">
@@ -563,7 +563,7 @@ class Service extends Component {
                                           value={this.state.email}
                                           id="email"
                                           ref={c => this.email = c} />
-                                        <label>Email</label>
+                                        <label className={classNames({ "active": this.state.email })} >Email</label>
                                       </div>
                                     </div>
                                   </div>
@@ -573,7 +573,7 @@ class Service extends Component {
                                       value={this.state.address}
                                       id="address"
                                       ref={c => this.address = c} />
-                                    <label>Address</label>
+                                    <label className={classNames({ "active": this.state.address })}>Address</label>
                                   </div>
 
                                 </div>

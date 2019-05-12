@@ -22,7 +22,7 @@ export default class Util {
     return atob(sessionStorage.getItem("q"));
   }
 
-  static getPhone(){
+  static getPhone() {
     return sessionStorage.getItem("phone");
   }
 
@@ -33,17 +33,17 @@ export default class Util {
   }
 
   static updateEnquiryStorage(payload) {
-    let items = [payload];
-    if (sessionStorage.enquiry) {
-      items = JSON.parse(sessionStorage.enquiry);
-      items.push(payload);
-    }
-    sessionStorage.setItem("enquiry", JSON.stringify(items));
-    localStorage.setItem("enqCount", items.length);
+    // let items = [payload];
+    // if (sessionStorage.enquiry) {
+    //   items = JSON.parse(sessionStorage.enquiry);
+    //   items.push(payload);
+    // }
+    // sessionStorage.setItem("enquiry", JSON.stringify(items));
+    localStorage.setItem("enqCount", this.getEnquiryCount() + 1);
   }
 
   static getEnquiryCount() {
-    return localStorage.enqCount || 0;
+    return parseInt(localStorage.enqCount || 0);
   }
   static getEnquiryStorage() {
     return sessionStorage.enquiry ? JSON.parse(sessionStorage.enquiry) : []
