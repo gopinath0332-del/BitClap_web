@@ -37,9 +37,12 @@ class Workflow extends Component {
   }
 
   fetchOrderDetails() {
-    services.getAdminOrderbyId(this.props.id).then().catch(e => {
+    services.getAdminOrderbyId(this.props.id).then(response=>{
       this.setState({
-        details: data.adminOrderDetail.details,
+        details: response.data.od
+      });
+    }).catch(e => {
+      this.setState({
         status: "in-progress"
       });
     });
@@ -67,27 +70,27 @@ class Workflow extends Component {
       title.addClass("invalid");
       return;
     }
-    let payload= {};
-    if(this.state.showAttachment){
-     payload = new FormData();
-    payload.append("orderTitle", title.val());
-    payload.append("sDesc", $("#updateComments").val());
-    if (this.state.showAttachment && this.dropZone.files.length) {
-      payload.append("file", this.dropZone.files[0]);
-    }
-    if (!this.props.supervisor && this.state.selectedExpert) {
-      payload.append("expert", this.state.selectedExpert.value);
-    }
-  }else{
+    let payload = {};
+    if (this.state.showAttachment) {
+      payload = new FormData();
+      payload.append("orderTitle", title.val());
+      payload.append("sDesc", $("#updateComments").val());
+      if (this.state.showAttachment && this.dropZone.files.length) {
+        payload.append("file", this.dropZone.files[0]);
+      }
+      if (!this.props.supervisor && this.state.selectedExpert) {
+        payload.append("expert", this.state.selectedExpert.value);
+      }
+    } else {
 
-    payload = {
-      bookingId: this.props.id,
-      status: "processing",
-      sDesc: $("#updateComments").val(),
-      orderTitle: title.val()
-    };
-  }
-    services.updateAdminOrderStatus(payload).then().catch(e => {
+      payload = {
+        bookingId: this.props.id,
+        status: "processing",
+        sDesc: $("#updateComments").val(),
+        orderTitle: title.val()
+      };
+    }
+    services.updateAdminOrderStatus(payload).then(response => {
       this.setState({
         showForm: false,
         showAttachment: false,
@@ -95,6 +98,13 @@ class Workflow extends Component {
         files: []
       });
       this.fetchOrderDetails();
+    }).catch(e => {
+      this.setState({
+        showForm: false,
+        showAttachment: false,
+        showExpertError: false,
+        files: []
+      });
     });
   }
   handleTitle() {
@@ -188,7 +198,7 @@ class Workflow extends Component {
                 }
 
                 {
-                  this.state.details.map((item, index) => (
+                  this.state.details.reverse().map((item, index) => (
                     <Fragment key={index}>
                       <div className="card">
                         <div className="card-header">
@@ -196,20 +206,20 @@ class Workflow extends Component {
                             "completed": item.status == "completed",
                             "active": item.status != "completed"
                           })}>{this.state.details.length - index}</span>
-                          {item.label}
+                          {item.status}
                         </div>
                         <div className="card-body">
                           <div className="comments">
                             <div className="row">
                               <div className="col col-md-12 order-info">
                                 <label> Date: </label>
-                                  <div>{item.date}</div>
+                                <div>{item.date}</div>
                               </div>
                             </div>
                             <div className="row">
-                              <div className="col col-md-12">
+                              <div className="col col-md-12 comment-row">
                                 <label> Comments: </label>
-                                  <div>{item.comments}</div>
+                                <div>{item.label}</div>
                               </div>
                             </div>
 
