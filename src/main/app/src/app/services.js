@@ -6,7 +6,7 @@ import Util from './utilities';
 const defaultOptions = {
   headers: {
     'Content-Type': 'application/json',
-    "authorization": Util.getAuthKey()
+    "authorization": sessionStorage.getItem("q")
   }
 };
 let instance = axios.create(defaultOptions);
@@ -23,7 +23,7 @@ instance.interceptors.response.use(function (response) {
   const { status } = error.response;
   // log out application if status is 401/403
   if (status == 401 || status == 403) {
-    Util.clearUsername();
+    // Util.clearUsername();
     // window.location.reload();
   }
   return Promise.reject(error);

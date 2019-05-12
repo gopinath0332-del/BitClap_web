@@ -37,7 +37,7 @@ export const setAdminName = payload => {
  * @returns {{type: string}}
  */
 export const clearLogin = () => {
-  sessionStorage.removeItem("username");
+
   Util.cleanAdminLogin();
   return {
     type: actionTypes.CLEAR_LOGIN_NAME
@@ -188,7 +188,10 @@ export const doUserLogin = (paylod) => {
         mobile,
         token
       } = response.data;
-      dispatch(setLoginName(mobile, token));
+      dispatch(setLoginName({
+        name: mobile,
+        q: token
+      }));
       dispatch(fetchUserByPhone(mobile));
       return response;
     });

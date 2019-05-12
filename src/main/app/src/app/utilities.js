@@ -13,12 +13,17 @@ export default class Util {
   }
 
   static setUsername(name, auth) {
+    console.log("set username -",auth);
     sessionStorage.setItem("username", name);
-    sessionStorage.setItem("q", btoa(auth));
+    // sessionStorage.setItem("q", btoa(auth));
+    sessionStorage.setItem("q", auth);
   }
 
   static getAuthKey() {
-    return sessionStorage.getItem("q") ? atob(sessionStorage.getItem("q")) : null;
+    console.log("auth key -",sessionStorage.getItem("q"));
+    return sessionStorage.getItem("q");
+    // return atob(sessionStorage.getItem("q"));
+    // return sessionStorage.getItem("q") ? atob(sessionStorage.getItem("q")) : null;
   }
 
   static clearUsername() {
@@ -50,6 +55,9 @@ export default class Util {
   }
   static cleanAdminLogin() {
     sessionStorage.removeItem("adminLogin");
+    sessionStorage.removeItem("username", name);
+    // sessionStorage.setItem("q", btoa(auth));
+    sessionStorage.removeItem("q");
   }
 
 }

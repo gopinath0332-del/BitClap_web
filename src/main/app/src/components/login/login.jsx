@@ -106,6 +106,9 @@ class Login extends Component {
         $("#loginWindow").removeAttr("redirect");
         this.props.history.push(redirectUrl);
       }
+      setTimeout(()=>{
+        window.location.reload();
+      },500);
     }).catch(e => {
       this.setState({
         loginValidtion: "Server Error. Please Try Again!"
