@@ -83,7 +83,7 @@ export const getOrderById = (id) => getAxiosService().get(`${Util.getAppUrl()}/o
 
 export const getquery = (num) => getAxiosService().get(`${Util.getAppUrl()}/query/${num}`);
 
-export const doAdminLogin = (payload) => getAxiosService().post(`${Util.getAppUrl()}/admin/login`, payload);
+export const doAdminLogin = (payload) => getAxiosService().post(`${Util.getAppUrl()}/auth/admin/login`, payload);
 
 export const getAdminOrders = () => getAxiosService().get(`${Util.getAppUrl()}/admin/orders`);
 

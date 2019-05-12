@@ -25,7 +25,7 @@ class Login extends Component {
       $(this.password).addClass("invalid");
       return;
     }
-    service.doAdminLogin({username, password}).then(({data})=>{
+    service.doAdminLogin({user_name: username, password}).then(({data})=>{
       this.props.dispatch(actions.setAdminName(username));
     }).catch(e=>{
       this.props.dispatch(actions.setAdminName(username));

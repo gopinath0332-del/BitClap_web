@@ -23,7 +23,7 @@ export default class Util {
   }
 
   static getAuthKey() {
-    return atob(sessionStorage.getItem("q"));
+    return sessionStorage.getItem("q") ? atob(sessionStorage.getItem("q")) : null;
   }
 
   static getPhone() {
