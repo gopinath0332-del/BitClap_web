@@ -14,7 +14,8 @@ class Panel extends Component {
   state = {
     orderMsg: "",
     orderStatus: "text-success",
-    showFeedback: false
+    showFeedback: false,
+    showCancelFeedback: false
   };
 
   onOrder() {
@@ -22,16 +23,16 @@ class Panel extends Component {
   }
 
   confirmBooking() {
-    apiService.confirmOrder({"eid": this.props.id}).then(response => {
+    apiService.confirmOrder({ "eid": this.props.id }).then(response => {
       this.setState({
         orderMsg: response.data.message,
         orderStatus: "text-success"
       });
-      setTimeout(()=>{
+      setTimeout(() => {
         this.props.refreshOrders && this.props.refreshOrders();
-      },100);
+      }, 100);
     }).catch(error => {
-      console.log("Error ",error);
+      console.log("Error ", error);
       this.setState({
         orderMsg: "Order failed. Experts will reach you shortly",
         orderStatus: "text-danger"
@@ -39,17 +40,24 @@ class Panel extends Component {
     });
   }
 
-  cancelOrder(){
-    apiService.cancelOrder({"eid": this.props.id}).then(response => {
+  collectCancelReason() {
+    this.setState({
+      showCancelFeedback: true
+    });
+  }
+
+  cancelOrder() {
+    apiService.cancelOrder({ "eid": this.props.id, "creason": this.cancelReason.value }).then(response => {
       this.setState({
         orderMsg: response.data.message,
         orderStatus: "text-success"
       });
-      setTimeout(()=>{
+      setTimeout(() => {
         this.props.refreshOrders && this.props.refreshOrders();
-      },100);
+      }, 100);
     }).catch(error => {
-      console.log("Error ",error);
+      console.log("error --",error);
+      //TODO: show error message once delete is accepted.
       this.setState({
         orderMsg: "Cancel Failed. Experts will reach you shortly",
         orderStatus: "text-danger"
@@ -208,12 +216,24 @@ class Panel extends Component {
                 </span>
               }
               <div className="button-bar">
-                <button className="btn btn-link" onClick={this.cancelOrder}>Cancel</button>
                 {
-                  this.props.isAdmin && <button className="btn btn-primary" onClick={this.redirectUpdateOrder}>Update Order</button>
-                }
+                  this.state.showCancelFeedback ?
+                    <div className="cancel-reason">
+                      <div className="md-form">
+                        <textarea rows="3" className="form-control md-textarea" ref={c => this.cancelReason = c} />
+                        <label> Cancel reason </label>
+                      </div>
+                      <button className="btn btn-danger" onClick={this.cancelOrder}>Cancel Booking</button>
+                      </div> :
+                    <Fragment>
+                      <button className="btn btn-link" onClick={this.collectCancelReason}>Cancel</button>
+                      {
+                        this.props.isAdmin && <button className="btn btn-primary" onClick={this.redirectUpdateOrder}>Update Order</button>
+                      }
 
-                <button className="btn btn-info" onClick={this.confirmBooking}>Confirm Booking</button>
+                      <button className="btn btn-info" onClick={this.confirmBooking}>Confirm Booking</button>
+                    </Fragment>
+                }
               </div>
             </div>
           }
