@@ -9,12 +9,10 @@ import * as data from "../../app/data.js";
 import Panel from "./panel";
 import OrderDetail from './detail';
 
-
-
 import "./order.scss";
 
-
 import * as services from "../../app/services";
+import NoRecord from '../view/norecord/NoRecord';
 
 const CONSTANTS = {
   new: "New",
@@ -31,14 +29,13 @@ class Order extends Component {
       selectedMenu: CONSTANTS.orders,
       loader: true,
       orders: [],
+      showNoData: false,
       selectedOrderId: Object.keys(query).length ? parseInt(query.id, 10) : null
     };
   }
   componentDidMount() {
     this.fetchOrders();
   }
-
-
 
   UNSAFE_componentWillReceiveProps(nextProps) {
     const query = queryString.parse(nextProps.location.search);
@@ -50,25 +47,31 @@ class Order extends Component {
   fetchOrders() {
     this.setState({ loader: true }, () => {
       if (this.props.isAdmin) {
-        services.getAdminOrders().then(({ data }) => {
+        services.getAdminOrders().then(response => {
           this.setState({
             loader: false,
-            orders: data
+            orders: response.data,
+            showNoData: response.data.length === 0
           });
         }).catch(e => {
           this.setState({
-            loader: false
+            loader: false,
+            orders: [],
+            showNoData: true
           });
         });
       } else {
-        services.getOrders().then(({ data }) => {
+        services.getOrders().then((response) => {
           this.setState({
             loader: false,
-            orders: data
+            orders: response.data,
+            showNoData: response.data.length === 0
           });
         }).catch(e => {
           this.setState({
-            loader: false
+            loader: false,
+            orders: [],
+            showNoData: true
           });
         });
       }
@@ -88,6 +91,7 @@ class Order extends Component {
   }
 
   render() {
+    console.log("state --", this.state);
     return (
       <Fragment>
         {
@@ -133,6 +137,10 @@ class Order extends Component {
                       refreshOrders={this.fetchOrders}
                       updateOrder={this.props.updateOrder}
                       key={item.id} />))
+                  }
+                  {
+                    this.state.showNoData &&
+                    <NoRecord />
                   }
 
                 </div>
