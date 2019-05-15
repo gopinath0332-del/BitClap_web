@@ -29,7 +29,7 @@ class Enquiry extends Component {
 
     this.state = {
       loader: false,
-      queries: Util.getEnquiryStorage(),
+      queries: [],
       fetchOtp: false,
       showOtp: false,
       showNoRecord: false
@@ -75,12 +75,13 @@ class Enquiry extends Component {
           confirmDate: item.eDate,
           startDate: item.eDate
         })),
-        showNoRecord: response.data.length > 0
+        showNoRecord: response.data.length === 0
       });
     }).catch(e => {
       this.setState({
         loader: false,
-        queries: []
+        queries: [],
+        showNoRecord: true
       });
     });
   }
@@ -143,6 +144,10 @@ class Enquiry extends Component {
             onOrderDetail={this.onOrderDetail}
             refreshOrders={this.fetchQuery}
             key={index} />))
+        }
+        {
+          this.state.showNoRecord &&
+          <NoRecord />
         }
       </Fragment>
 
