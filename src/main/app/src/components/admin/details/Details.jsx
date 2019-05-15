@@ -9,6 +9,7 @@ import * as services from "../../../app/services";
 import "./detail.scss";
 import Info from './Info';
 import Workflow from './Workflow';
+import Expert from './Expert';
 
 
 
@@ -27,16 +28,19 @@ class Detail extends Component {
   componentDidMount() {
     this.fetchOrders();
 
-    services.getExperts().then(response => {
-      this.setState({ experts: response.data });
-    });
+
   }
 
   fetchOrders() {
     services.getAdminOrderbyId(this.props.id).then(({ data }) => {
-      this.setState({ loader: false, order: data });
+      this.setState({
+        loader: false,
+        order: {
+          ...data
+        }
+      });
     }).catch(error => {
-      this.setState({ loader: false, order: data.adminOrderDetail });
+      this.setState({ loader: false, order: [] });
     });
   }
 
@@ -56,7 +60,11 @@ class Detail extends Component {
                 <Info {...this.state.order} id={this.props.id}
                   fetchOrders={this.fetchOrders}
                   onBack={this.props.onBack} />
-
+                {
+                  !this.state.order.supervisor &&
+                  <Expert id={this.props.id}
+                    fetchOrders={this.fetchOrders} />
+                }
                 <Workflow {...this.state.order}
                   experts={this.state.experts}
                   id={this.props.id} />

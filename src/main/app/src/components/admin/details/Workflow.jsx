@@ -13,7 +13,6 @@ class Workflow extends Component {
     super(args);
     this.state = {
       details: this.props.od,
-      selectedExpert: null,
       status: this.props.status,
       showForm: false,
       showAttachment: false,
@@ -22,22 +21,9 @@ class Workflow extends Component {
     };
   }
 
-  handleExpert(selectedExpert) {
-    this.setState({ selectedExpert });
-  }
-
-  assignExpert() {
-    services.updateOrderDetail({
-      id: this.props.id,
-      expert: this.state.selectedExpert.value,
-      comment: $("#expertComment").val()
-    }).then().catch(e => {
-      this.fetchOrderDetails();
-    });
-  }
 
   fetchOrderDetails() {
-    services.getAdminOrderbyId(this.props.id).then(response=>{
+    services.getAdminOrderbyId(this.props.id).then(response => {
       this.setState({
         details: response.data.od
       });
@@ -153,23 +139,6 @@ class Workflow extends Component {
                             </div>
                           </div>
                           <div className="col col-md-6">
-                            {
-                              !this.props.supervisor &&
-                              <div className="assign-expert">
-                                <label>Assign Supervisor</label>
-                                <DropDown options={this.props.experts.map(val => {
-                                  return {
-                                    label: val.surveyor_name,
-                                    value: val.surveyor_phone
-                                  };
-                                })}
-                                  isClearable
-                                  isDisabled={false}
-                                  placeholder="Experts"
-                                  onChange={this.handleExpert}
-                                />
-                              </div>
-                            }
                             <div className="md-form">
                               <input type="checkbox"
                                 onChange={this.handleAttachment}

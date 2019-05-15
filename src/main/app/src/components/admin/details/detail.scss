@@ -74,6 +74,7 @@
       background-color: #fff;
       border-radius: 1em;
       border: 1px solid #6c757d;
+      margin-right: 0.5rem;
     }
 
     .step.completed {
@@ -159,7 +160,9 @@
         .comments {
           .row {
             padding: 1rem 1rem 0 1rem;
-            .order-info, .comment-row {
+
+            .order-info,
+            .comment-row {
               display: flex;
               flex-direction: row;
 
@@ -230,6 +233,15 @@
         .btn-link {
           color: #007bff !important;
           padding-left: 0;
+        }
+      }
+    }
+
+    .assign-expert {
+      .container {
+        display: flex;
+        button{
+          margin-top: 0;
         }
       }
     }

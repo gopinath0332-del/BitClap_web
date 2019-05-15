@@ -35,7 +35,7 @@ class Info extends Component {
             </div>
             <div className="col col-md-6">
               <label> Customer Remarks: </label>
-              <div>{this.props.remarks}</div>
+              <div>{this.props.description}</div>
             </div>
           </div>
           <div className="row">
