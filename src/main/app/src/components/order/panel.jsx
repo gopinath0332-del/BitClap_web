@@ -26,7 +26,7 @@ class Panel extends Component {
     apiService.confirmOrder({ "eid": this.props.id }).then(response => {
       this.setState({
         orderMsg: response.data.message,
-        orderStatus: "text-success"
+        orderStatus: response.data.error ? "text-danger" :  "text-success"
       });
       setTimeout(() => {
         this.props.refreshOrders && this.props.refreshOrders();
