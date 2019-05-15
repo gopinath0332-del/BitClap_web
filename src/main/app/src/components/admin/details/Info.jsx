@@ -5,10 +5,27 @@ import * as service from "../../../app/services";
 
 @autobind
 class Info extends Component {
-  cancelOrder(){
-    service.cancelOrder({"eid": this.props.id}).then(response=>{
+  state= {
+    status: "text-success",
+    msg: null
+  };
+
+  cancelOrder() {
+    service.cancelAdminOrder({ "eid": this.props.id}).then(response => {
       this.props.fetchOrders();
     });
+  }
+  completeOrder() {
+    service.updateAdminOrderStatus({ bookingId: this.props.id,
+      status: "completed" }).then(response=>{
+        this.setState({
+          msg: response.data.message,
+          status: response.data.error ? "text-danger" : "text-success"
+        });
+        setTimeout(() => {
+          this.props.fetchOrders();
+        }, 100);
+      });
   }
   render() {
     return (<div className="order-info card">
@@ -50,7 +67,7 @@ class Info extends Component {
           </div>
           <div className="row">
             <div className="col col-md-12 button-bar">
-              <button className="btn btn-info">Complete Order</button>
+              <button className="btn btn-info" onClick={this.completeOrder}>Complete Order</button>
               <button className="btn btn-danger" onClick={this.cancelOrder}>Cancel Order</button>
             </div>
           </div>

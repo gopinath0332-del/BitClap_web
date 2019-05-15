@@ -100,7 +100,6 @@ class Login extends Component {
       return false;
     }
     service.doLogin({ mobile: username, otp: this.state.otp }).then(({ data }) => {
-      console.log("login data ", JSON.stringify(data));
       const redirectUrl = $("#loginWindow").attr("redirect");
       this.props.dispatch(actions.setLoginName({ name: username, q: data.token, phone: username }));
       data.userProfile && this.props.dispatch(actions.setUserDetails(data.userProfile));
