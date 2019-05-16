@@ -155,31 +155,50 @@ class Panel extends Component {
       <div className="panel-body">
         <div className="left-content">
           <div className="item">
-            {/* <img src={`./images/${this.props.url}`} className="order-img" /> */}
             <LazyLoadImage className="order-img" src={`./images/${this.props.url}`} />
           </div>
           <div className="item">
-            <div>
+            <div className="item-content">
               <ul>
                 {this.props.description && this.props.description.split("##").map(item => (<li>{item}</li>))}
               </ul>
             </div>
+            {
+              this.props.enquiry_desc &&
+              <div className="item-content">
+                <span className="label">
+                  Enq. Desc
+                </span>
+                <span className="label-data">
+                  {this.props.enquiry_desc}
+                </span>
+              </div>
+            }
             {
               this.props.orderId &&
               <Fragment>
                 <button className="btn-link btn">Final Quote
                 <i className="la la-file-pdf-o file-icon" />
                 </button>
-                <div><span className="label">Expert Name: </span>
-                  <span className="label-data">{this.props.supervisor}</span>
-                </div>
               </Fragment>
             }
+            <div className="item-content">
+              <span className="label">Expert Name: </span>
+              <span className="label-data">{this.props.supervisor ? this.props.supervisor : "Not Assigned"}</span>
+            </div>
+
 
 
           </div>
         </div>
         <div className="right-content">
+          {
+            this.props.eDate &&
+            <div className="item">
+              <span className="label"> Enquiry Date: </span>
+              <span className="label-data">{this.props.eDate}</span>
+            </div>
+          }
           {
             this.props.status !== "placed" &&
             <div className="item">

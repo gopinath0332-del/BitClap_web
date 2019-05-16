@@ -131,6 +131,10 @@
       padding: 0.5rem;
       font-size: 12px;
 
+      .item-content{
+        padding: 3px 0;
+      }
+
       .order-img {
         height: 7rem;
       }
@@ -144,6 +148,7 @@
 
       .label {
         font-size: 11px;
+        margin-right: 0.5rem;
       }
 
       .label-data {
