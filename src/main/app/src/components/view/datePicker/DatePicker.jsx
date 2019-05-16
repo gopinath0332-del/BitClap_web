@@ -18,11 +18,19 @@ class DatePicker extends Component {
         todayButton: 'Today',
         disabledDays: {
           before: new Date()
-        }
+        },
+        ...this.props.dayPickerProps
       }}
+      placeholder={this.props.placeHolder}
       onDayChange={this.onChange} />);
   }
 
 }
+
+
+DatePicker.defaultProps = {
+  dayPickerProps: {},
+  placeHolder: "YYYY-MM-DD"
+};
 
 export default DatePicker;

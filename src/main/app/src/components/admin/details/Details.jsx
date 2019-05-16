@@ -10,6 +10,7 @@ import "./detail.scss";
 import Info from './Info';
 import Workflow from './Workflow';
 import Expert from './Expert';
+import WorkDate from './WorkDate';
 
 
 
@@ -62,8 +63,11 @@ class Detail extends Component {
                   onBack={this.props.onBack} />
                 {
                   this.state.order.status != "completed" &&
-                  <Expert id={this.props.id}
-                    fetchOrders={this.fetchOrders} />
+                  <Fragment>
+                    <Expert id={this.props.id}
+                      fetchOrders={this.fetchOrders} />
+                    <WorkDate {...this.state.order} />
+                  </Fragment>
                 }
 
                 <Workflow {...this.state.order}
