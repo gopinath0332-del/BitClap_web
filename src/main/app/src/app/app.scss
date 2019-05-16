@@ -41,6 +41,16 @@ body {
   .css-0 {
     text-align: center;
   }
+  .DayPickerInput{
+    input{
+      padding-left: 0.5rem;
+    }
+  }
+  .DayPickerInput-OverlayWrapper{
+    .DayPickerInput-Overlay{
+      z-index: 99999;
+    }
+  }
 
   .md-form {
     margin: 0;

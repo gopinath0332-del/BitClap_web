@@ -23,6 +23,7 @@ import DropDown from '../view/dropdown/Dropdown';
 import * as apiService from "../../app/services";
 import Otp from '../view/otp/Otp';
 import Util from '../../app/utilities';
+import DatePicker from '../view/datePicker/DatePicker';
 
 const Type = {
   "order": "Order",
@@ -199,9 +200,11 @@ class Service extends Component {
     });
   }
 
-  handleDateChange(m) {
+  handleDateChange(day) {
+    console.log("day --", day);
+    console.log("moment --", moment(day));
     this.setState({
-      selectedDate: m
+      selectedDate: moment(day)
     });
   }
 
@@ -507,20 +510,7 @@ class Service extends Component {
                                 <div className="col col-md-12 appointment-details">
                                   <div className="col col-md-4 date-holder" ref={c => this.dateHolder = c}>
                                     <label>Date: </label>
-                                    {dateStr} <i className="la la-calendar" onClick={this.toggleCalendar} />
-                                    <Overlay
-                                      show={this.state.show}
-                                      target={this.dateHolder}
-                                      placement="center"
-                                      rootClose
-                                      onHide={this.toggleCalendar}
-                                      container={this}>
-                                      <Popover>
-                                        <InputMoment moment={this.state.selectedDate || this.defaultDate}
-                                          showTime={false}
-                                          onChange={this.handleDateChange} />
-                                      </Popover>
-                                    </Overlay>
+                                    <DatePicker onChange={this.handleDateChange} />
                                   </div>
                                   <div className="col col-md-7 time-clm">
                                     <label>Time:</label>
