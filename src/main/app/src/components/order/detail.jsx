@@ -88,7 +88,7 @@ class OrderDetail extends Component {
                   <div className="bs-stepper vertical">
                     <div className="bs-stepper-header">
                       {
-                        this.state.detail.od.reverse().map((item, index) => (
+                        this.state.detail.od && this.state.detail.od.reverse().map((item, index) => (
                           <Fragment key={index}>
                             <div key={index} className={classnames("step", {
                               "active": (index === 0),

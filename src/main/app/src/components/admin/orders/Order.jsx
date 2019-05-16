@@ -19,6 +19,8 @@ class AdminOrders extends Component {
       selectedOrderId: Object.keys(query).length ? parseInt(query.id, 10) : null
     };
   }
+
+
   updateOrder(selectedOrderId) {
     this.setState({ selectedOrderId });
   }

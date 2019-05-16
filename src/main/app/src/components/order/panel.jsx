@@ -19,14 +19,15 @@ class Panel extends Component {
   };
 
   onOrder() {
-    this.props.onOrderDetail(this.props.id);
+
+    this.props.isAdmin ? this.redirectUpdateOrder() : this.props.onOrderDetail(this.props.id);
   }
 
   confirmBooking() {
     apiService.confirmOrder({ "eid": this.props.id }).then(response => {
       this.setState({
         orderMsg: response.data.message,
-        orderStatus: response.data.error ? "text-danger" :  "text-success"
+        orderStatus: response.data.error ? "text-danger" : "text-success"
       });
       setTimeout(() => {
         this.props.refreshOrders && this.props.refreshOrders();
@@ -56,7 +57,7 @@ class Panel extends Component {
         this.props.refreshOrders && this.props.refreshOrders();
       }, 100);
     }).catch(error => {
-      console.log("error --",error);
+      console.log("error --", error);
       //TODO: show error message once delete is accepted.
       this.setState({
         orderMsg: "Cancel Failed. Experts will reach you shortly",
@@ -224,7 +225,7 @@ class Panel extends Component {
                         <label> Cancel reason </label>
                       </div>
                       <button className="btn btn-danger" onClick={this.cancelOrder}>Cancel Booking</button>
-                      </div> :
+                    </div> :
                     <Fragment>
                       <button className="btn btn-link" onClick={this.collectCancelReason}>Cancel</button>
                       {

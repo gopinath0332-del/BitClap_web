@@ -60,8 +60,12 @@ class Detail extends Component {
                 <Info {...this.state.order} id={this.props.id}
                   fetchOrders={this.fetchOrders}
                   onBack={this.props.onBack} />
-                <Expert id={this.props.id}
-                  fetchOrders={this.fetchOrders} />
+                {
+                  this.state.order.status != "completed" &&
+                  <Expert id={this.props.id}
+                    fetchOrders={this.fetchOrders} />
+                }
+
                 <Workflow {...this.state.order}
                   experts={this.state.experts}
                   id={this.props.id} />

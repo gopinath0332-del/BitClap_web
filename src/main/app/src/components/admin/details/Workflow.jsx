@@ -107,14 +107,19 @@ class Workflow extends Component {
           <div className="bs-stepper vertical">
             <div className="bs-stepper-content">
               <Fragment>
-                <div className="step active card update-card" onClick={this.showForm}>
-                  <div className="step-trigger update">
-                    <div className="bs-stepper-circle">+</div>
-                    <div className="bs-stepper-label">Update Order</div>
-                  </div>
-                </div>
                 {
-                  (this.state.details.length > 0 && !this.state.showForm) && <div className="divider-line" />
+                  this.props.status != "completed" &&
+                  <Fragment>
+                    <div className="step active card update-card" onClick={this.showForm}>
+                      <div className="step-trigger update">
+                        <div className="bs-stepper-circle">+</div>
+                        <div className="bs-stepper-label">Update Order</div>
+                      </div>
+                    </div>
+                    {
+                      (this.state.details.length > 0 && !this.state.showForm) && <div className="divider-line" />
+                    }
+                  </Fragment>
                 }
                 {
                   this.state.showForm &&
