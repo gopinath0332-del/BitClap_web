@@ -109,7 +109,7 @@ class Service extends Component {
     if (nextProps.userProfile && Object.keys(nextProps.userProfile).length > 0) {
       const { userProfile } = nextProps;
       const stateProps = {
-        fullname: `${userProfile.firstname} ${userProfile.lastname}`,
+        fullname: userProfile.lastname ? `${userProfile.firstname} ${userProfile.lastname}` : `${userProfile.firstname}`,
         address: userProfile.address,
         email: userProfile.email,
         phone: `${userProfile.phone_mobile}`
@@ -295,7 +295,7 @@ class Service extends Component {
   }
 
   placeOrder() {
-    if ( !Util.getUsername() && !this.state.otp) {
+    if (!Util.getUsername() && !this.state.otp) {
       this.setState({
         showOtp: true
       });

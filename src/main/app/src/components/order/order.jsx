@@ -15,9 +15,10 @@ import * as services from "../../app/services";
 import NoRecord from '../view/norecord/NoRecord';
 
 const CONSTANTS = {
-  new: "New",
-  orders: "All",
-  cancelled: "Cancelled"
+  new: "placed",
+  orders: "all",
+  cancelled: "cancelled",
+  progress: "processing"
 };
 
 @autobind
@@ -90,8 +91,16 @@ class Order extends Component {
     this.props.history.push("/orders");
   }
 
+  getOrders() {
+    if (this.state.selectedMenu === CONSTANTS.orders) {
+      return this.state.orders;
+    } else {
+      return this.state.orders.filter(item => item.status === this.state.selectedMenu);
+    }
+  }
+
   render() {
-    console.log("state --", this.state);
+    const orders = this.getOrders();
     return (
       <Fragment>
         {
@@ -107,17 +116,22 @@ class Order extends Component {
                       { "active": this.state.selectedMenu == CONSTANTS.orders })}
                       onClick={this.onMenuChange.bind(this, CONSTANTS.orders)}>
                       All Orders
-                </button>
+                    </button>
                     <button type="button" className={classNames("list-group-item",
                       { "active": this.state.selectedMenu == CONSTANTS.new })}
                       onClick={this.onMenuChange.bind(this, CONSTANTS.new)}>
                       New Orders
-                </button>
+                    </button>
+                    <button type="button" className={classNames("list-group-item",
+                      { "active": this.state.selectedMenu == CONSTANTS.progress })}
+                      onClick={this.onMenuChange.bind(this, CONSTANTS.progress)}>
+                      Open Orders
+                    </button>
                     <button type="button" className={classNames("list-group-item",
                       { "active": this.state.selectedMenu == CONSTANTS.cancelled })}
                       onClick={this.onMenuChange.bind(this, CONSTANTS.cancelled)}>
                       Cancelled
-                </button>
+                    </button>
                   </div>
                 </div>
                 <div className="col col-md-10 order-list">
@@ -131,7 +145,7 @@ class Order extends Component {
                     />
                   }
                   {
-                    this.state.orders.map(item => (<Panel {...item}
+                    orders.map(item => (<Panel {...item}
                       isAdmin={this.props.isAdmin}
                       onOrderDetail={this.onOrderDetail}
                       refreshOrders={this.fetchOrders}
@@ -139,7 +153,7 @@ class Order extends Component {
                       key={item.id} />))
                   }
                   {
-                    this.state.showNoData &&
+                    (!this.state.loader && orders.length === 0) &&
                     <NoRecord />
                   }
 
