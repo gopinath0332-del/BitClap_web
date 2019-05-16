@@ -30,7 +30,7 @@ class OrderDetail extends Component {
       <div className="order-detail">
         <div className="order-content card">
           <div className="order-title">
-            <i className="la la-long-arrow-left" onClick={this.props.onBack}/>
+            <i className="la la-long-arrow-left" onClick={this.props.onBack} />
             <h4 className="detail-title">Booking Detail</h4>
           </div>
           {
@@ -88,15 +88,20 @@ class OrderDetail extends Component {
                   <div className="bs-stepper vertical">
                     <div className="bs-stepper-header">
                       {
-                        this.state.detail.od.map((item, index) => (
+                        this.state.detail.od.reverse().map((item, index) => (
                           <Fragment key={index}>
                             <div key={index} className={classnames("step", {
-                              "completed": (index === 0 || item.status === "completed"),
-                              "active": (item.status && item.status != "completed")
+                              "active": (index === 0),
+                              "completed": ((index !==0 && index !== this.state.detail.od.length) || item.status === "completed")
+
                             })}>
                               <div className="step-trigger">
-                                <span className="bs-stepper-circle">{(index + 1)}</span>
-                                <span className="bs-stepper-label">{item.label}</span>
+                                <span className="bs-stepper-circle">{(this.state.detail.od.length - index)}</span>
+                                <span className="bs-stepper-label">
+                                  <p className="label-title">{item.status}</p>
+                                  <p>{item.label}</p>
+                                  <p>{item.date}</p>
+                                </span>
                               </div>
                             </div>
                             {

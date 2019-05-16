@@ -214,6 +214,17 @@
           font-weight: 600;
         }
       }
+      .bs-stepper-label{
+        text-align: left;
+        p{
+          margin-bottom: 0.5rem;
+          font-size: 13px;
+        }
+        .label-title{
+          font-weight: 500;
+          font-size: 1.2rem;
+        }
+      }
     }
 
     .css-0 {
