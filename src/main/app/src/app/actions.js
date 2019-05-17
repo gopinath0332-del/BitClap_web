@@ -206,7 +206,7 @@ export const doUserLogin = (paylod) => {
         ecount
       }));
       dispatch(fetchUserByPhone(mobile));
-      setTimeout(() => window.location.reload(), 1000);
+      // setTimeout(() => window.location.reload(), 1000);
       return response;
     });
   };

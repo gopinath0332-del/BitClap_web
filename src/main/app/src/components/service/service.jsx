@@ -201,8 +201,6 @@ class Service extends Component {
   }
 
   handleDateChange(day) {
-    console.log("day --", day);
-    console.log("moment --", moment(day));
     this.setState({
       selectedDate: moment(day)
     });
@@ -304,6 +302,21 @@ class Service extends Component {
       });
       return;
     }
+    if (!Util.getUsername()) {
+      this.props.dispatch(actions.doUserLogin({
+        mobile: this.state.phone,
+        otp: this.state.otp
+      })).then(response => {
+        setTimeout(()=>{
+          this.createEnquiry();
+        },1000);
+      });
+      return;
+    }
+    this.createEnquiry();
+  }
+
+  createEnquiry() {
     const payload = {
       service: {
         "sid": this.pageParams.id
@@ -631,7 +644,7 @@ class Service extends Component {
                               <button className="btn btn-success confirm-button"
                                 onClick={this.placeOrder}>
                                 {
-                                  (Util.getUsername()) ?
+                                  (Util.getUsername() || this.state.otp) ?
                                     <span>Confirm Enquiry</span> :
                                     <span>OTP</span>
 
