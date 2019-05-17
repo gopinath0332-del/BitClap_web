@@ -49,7 +49,7 @@ class Enquiry extends Component {
     }
     this.setState({ showOtp: true, fetchOtp: true });
 
-    this.state.otp && this.props.dispatch(actions.doUserLogin({ mobile: value, otp: this.state.otp }));
+    this.state.otp && this.props.dispatch(actions.doUserLogin({ mobile: value, otp: this.state.otp }, true));
 
     // this.state.otp && this.fetchQuery(value);
 

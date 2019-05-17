@@ -191,7 +191,7 @@ export const fetchProjects = () => {
  *
  * @param {moblie,otp} paylod
  */
-export const doUserLogin = (paylod) => {
+export const doUserLogin = (paylod, refresh = false) => {
   return dispatch => {
     return doLogin(paylod).then(response => {
       const {
@@ -206,7 +206,7 @@ export const doUserLogin = (paylod) => {
         ecount
       }));
       dispatch(fetchUserByPhone(mobile));
-      // setTimeout(() => window.location.reload(), 1000);
+      refresh && setTimeout(() => window.location.reload(), 1000);
       return response;
     });
   };

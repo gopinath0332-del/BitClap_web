@@ -75,7 +75,7 @@ class SignUp extends Component {
     }).then(response => {
       const { message } = response.data;
       this.setState({ msg: message, status: "text-success" });
-      this.props.dispatch(actions.doUserLogin({mobile: this.state.phone, otp: this.state.otp}));
+      this.props.dispatch(actions.doUserLogin({mobile: this.state.phone, otp: this.state.otp}, true));
     }).catch(response => {
       const { message } = response.data;
       this.setState({ msg: message, status: "text-danger" });

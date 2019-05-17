@@ -7,6 +7,7 @@ import { LazyLoadImage } from 'react-lazy-load-image-component';
 import * as apiService from "../../app/services";
 import Feedback from './Feedback';
 import "./order.scss";
+import Util from '../../app/utilities';
 
 
 @autobind
@@ -32,6 +33,7 @@ class Panel extends Component {
       setTimeout(() => {
         this.props.refreshOrders && this.props.refreshOrders();
       }, 100);
+      Util.lowerEnqCount();
     }).catch(error => {
       console.log("Error ", error);
       this.setState({
