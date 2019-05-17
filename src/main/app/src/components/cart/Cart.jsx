@@ -36,7 +36,7 @@ class Enquiry extends Component {
     };
   }
   componentDidMount() {
-    Util.getUsername() && this.fetchQuery();
+    (Util.getUsername() || this.props.isAdmin) && this.fetchQuery();
   }
   onQuery() {
     const value = this.phone.value;
@@ -93,9 +93,11 @@ class Enquiry extends Component {
   }
   render() {
     return (<div className="cart col col-md-12">
-      <h4>Your Enquires</h4>
       {
-        (this.state.queries.length === 0 && !Util.getUsername()) &&
+        this.props.isAdmin ? <h4>Enquiries</h4> : <h4>Your Enquires</h4>
+      }
+      {
+        (this.state.queries.length === 0 && !Util.getUsername() && !this.props.isAdmin) &&
         <div className="card phone-content">
           <p>To know about your queries , please enter your mobile number</p>
           <div className="col col-md-3">
@@ -154,5 +156,9 @@ class Enquiry extends Component {
     </div>);
   }
 }
+
+Enquiry.defaultProps = {
+  isAdmin: false
+};
 
 export default Enquiry

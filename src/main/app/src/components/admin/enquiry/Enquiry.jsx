@@ -2,6 +2,8 @@ import React, { Component, Fragment } from "react";
 import { connect } from "react-redux";
 import Login from "../login/Login";
 
+import Enquiry from '../../cart/Cart';
+
 @connect((store) => {
   return {
     ...store.app,
@@ -10,13 +12,13 @@ import Login from "../login/Login";
     }
   };
 })
-class Enquiry extends Component {
+class Cart extends Component {
   render() {
     return (
       <Fragment>
         {
           this.props.admin.logged ?
-            <div> Admin Enquiry page</div>:
+            <Enquiry isAdmin /> :
             <Login />
         }
       </Fragment>
@@ -25,4 +27,4 @@ class Enquiry extends Component {
 }
 
 
-export default Enquiry;
+export default Cart;
