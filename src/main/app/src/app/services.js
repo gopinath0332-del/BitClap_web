@@ -7,12 +7,12 @@ const defaultOptions = {
   headers: {
     'Content-Type': 'application/json',
     "authorization": Util.getAuthKey()
-    // "authorization": sessionStorage.getItem("q")
   }
 };
 let instance = axios.create(defaultOptions);
 // response interceptors
 instance.interceptors.response.use(function (response) {
+  console.log("inter ceptors");
   //TODO: Enable below lines once auth is ready.
   /*if(!localStorage.auth){
     Util.clearUsername();
@@ -33,11 +33,12 @@ instance.interceptors.response.use(function (response) {
 });
 
 const getAxiosService = () => {
-  if (!instance) {
-    instance = axios.create(defaultOptions);
-  }
-
-  return instance;
+  return axios.create({
+    headers: {
+      'Content-Type': 'application/json',
+      "authorization": Util.getAuthKey()
+    }
+  });
 };
 
 

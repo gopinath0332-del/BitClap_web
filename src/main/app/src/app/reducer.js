@@ -98,6 +98,10 @@ export default function reducer(state = defaultState, action) {
       {
         return {
           ...state,
+          app:{
+            ...state.app,
+            username: action.payload.firstname
+          },
           userProfile: action.payload
         };
       }
