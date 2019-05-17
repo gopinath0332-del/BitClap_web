@@ -11,14 +11,16 @@ export default class Util {
     }
   }
 
-  static setUsername(name, auth, phone) {
+  static setUsername(name, auth, phone, ecount) {
     sessionStorage.setItem("username", name);
     auth && sessionStorage.setItem("q", btoa(auth));
 
     phone && sessionStorage.setItem("phone", phone);
+
+    (ecount != undefined && ecount != null) && localStorage.setItem("enqCount", ecount);
   }
 
-  static getUsername(){
+  static getUsername() {
     return sessionStorage.getItem("username");
   }
 
@@ -44,6 +46,10 @@ export default class Util {
     // }
     // sessionStorage.setItem("enquiry", JSON.stringify(items));
     localStorage.setItem("enqCount", this.getEnquiryCount() + 1);
+  }
+
+  static lowerEnqCount() {
+    localStorage.setItem("enqCount", this.getEnquiryCount() - 1);
   }
 
   static getEnquiryCount() {

@@ -101,7 +101,12 @@ class Login extends Component {
     }
     service.doLogin({ mobile: username, otp: this.state.otp }).then(({ data }) => {
       const redirectUrl = $("#loginWindow").attr("redirect");
-      this.props.dispatch(actions.setLoginName({ name: username, q: data.token, phone: username }));
+      this.props.dispatch(actions.setLoginName({
+        name: username,
+        q: data.token,
+        phone: username,
+        ecount: data.ecount
+      }));
       data.userProfile && this.props.dispatch(actions.setUserDetails(data.userProfile));
       this.setState({ loginMsg: "Login Success!" });
       if (redirectUrl) {
@@ -109,7 +114,7 @@ class Login extends Component {
         this.props.history.push(redirectUrl);
       }
       setTimeout(() => {
-        window.location.reload();
+        // window.location.reload();
       }, 100);
     }).catch(e => {
       this.setState({

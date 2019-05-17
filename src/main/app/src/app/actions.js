@@ -16,7 +16,7 @@ import Util from "./utilities";
  * @returns {{payload: *, type: string}}
  */
 export const setLoginName = payload => {
-  Util.setUsername(payload.name, payload.q, payload.phone);
+  Util.setUsername(payload.name, payload.q, payload.phone, payload.ecount);
   return {
     type: actionTypes.SET_LOGIN_NAME,
     payload
@@ -32,7 +32,7 @@ export const setUserDetails = payload => {
 };
 
 
-export const setAdminName = (payload,token) => {
+export const setAdminName = (payload, token) => {
   Util.setAdminLogin(payload, token);
   return {
     type: actionTypes.SET_ADMIN_NAME,
@@ -196,12 +196,14 @@ export const doUserLogin = (paylod) => {
     return doLogin(paylod).then(response => {
       const {
         mobile,
-        token
+        token,
+        ecount = 0
       } = response.data;
       dispatch(setLoginName({
         name: mobile,
         phone: mobile,
-        q: token
+        q: token,
+        ecount
       }));
       dispatch(fetchUserByPhone(mobile));
       setTimeout(() => window.location.reload(), 1000);
