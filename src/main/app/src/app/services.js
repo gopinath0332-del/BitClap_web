@@ -2,43 +2,34 @@ import axios from 'axios';
 import Util from './utilities';
 
 
-
-const defaultOptions = {
-  headers: {
-    'Content-Type': 'application/json',
-    "authorization": Util.getAuthKey()
-  }
-};
-let instance = axios.create(defaultOptions);
-// response interceptors
-instance.interceptors.response.use(function (response) {
-  console.log("inter ceptors");
-  //TODO: Enable below lines once auth is ready.
-  /*if(!localStorage.auth){
-    Util.clearUsername();
-    window.location.reload();
-    return null;
-  }*/
-  return response;
-}, function (error) {
-  const {
-    status
-  } = error.response;
-  // log out application if status is 401/403
-  if (status == 401 || status == 403) {
-    // Util.clearUsername();
-    // window.location.reload();
-  }
-  return Promise.reject(error);
-});
-
 const getAxiosService = () => {
-  return axios.create({
+  const instance = axios.create({
     headers: {
       'Content-Type': 'application/json',
       "authorization": Util.getAuthKey()
     }
   });
+  // response interceptors
+  instance.interceptors.response.use(function (response) {
+    //TODO: Enable below lines once auth is ready.
+    /*if(!localStorage.auth){
+      Util.clearUsername();
+      window.location.reload();
+      return null;
+    }*/
+    return response;
+  }, function (error) {
+    const {
+      status
+    } = error.response;
+    // log out application if status is 401/403
+    if (status == 401 || status == 403) {
+      // Util.clearUsername();
+      // window.location.reload();
+    }
+    return Promise.reject(error);
+  });
+  return instance;
 };
 
 
