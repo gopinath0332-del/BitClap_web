@@ -97,7 +97,7 @@ class Panel extends Component {
             <div className="order-label">{this.props.clientName}</div>
           </div>
           {
-            this.props.orderId &&
+            (this.props.orderId || this.props.isAdmin) &&
             <div className="item">
               <div className="order-title">Order # {this.props.orderId}</div>
               <button className="btn btn-link" onClick={this.onOrder}>Order Details</button>

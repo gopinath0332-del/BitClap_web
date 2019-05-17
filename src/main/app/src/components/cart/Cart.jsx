@@ -145,6 +145,7 @@ class Enquiry extends Component {
           this.state.queries.map((item, index) => (<Panel {...item}
             onOrderDetail={this.onOrderDetail}
             refreshOrders={this.fetchQuery}
+            updateOrder={this.props.updateOrder}
             key={index} />))
         }
         {
