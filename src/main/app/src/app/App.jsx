@@ -16,6 +16,7 @@ import AdminLogin from "../components/admin/login/Login";
 
 import store from "./store";
 import Admin from '../components/admin';
+import AdminCart from "../components/admin/enquiry/Enquiry";
 
 
 
@@ -30,7 +31,9 @@ const AppRouter = () => (
             <Route path="/service:id?" component={Service} />
             <Route path="/order:id?" component={Order} />
             <Route path="/cart" component={Cart} />
-            <Route path="/admin:id?" component={Admin} />
+            <Route path="/login" component={AdminLogin} />
+            <Route path="/admin" component={Admin} />
+            <Route path="/admin-cart" component={AdminCart} />
             <Route path='*' exact component={PageNotFound} />
           </Switch>
         <Footer />

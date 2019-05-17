@@ -1,6 +1,7 @@
 import React, { Component } from "react";
 import { autobind } from 'core-decorators';
 import { connect } from "react-redux";
+import { withRouter } from "react-router-dom";
 
 import * as service from "../../../app/services";
 import * as actions from "../../../app/actions";
@@ -17,17 +18,18 @@ class Login extends Component {
   login() {
     const username = this.username.value;
     const password = this.password.value;
-    if(!username){
+    if (!username) {
       $(this.username).addClass("invalid");
     }
 
-    if(!password){
+    if (!password) {
       $(this.password).addClass("invalid");
       return;
     }
-    service.doAdminLogin({user_name: username, password}).then(({data})=>{
+    service.doAdminLogin({ user_name: username, password }).then(({ data }) => {
       this.props.dispatch(actions.setAdminName(username, data.token));
-      setTimeout(()=>window.location.reload(), 1000);
+      this.props.history.push(`/admin`);
+      // setTimeout(() => window.location.reload(), 1000);
     });
   }
   render() {
@@ -56,4 +58,4 @@ class Login extends Component {
   }
 }
 
-export default Login;
+export default withRouter(Login);

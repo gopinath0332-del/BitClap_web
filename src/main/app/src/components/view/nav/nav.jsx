@@ -21,7 +21,7 @@ class Navigation extends Component {
   constructor(args) {
     super(args);
     this.state = {
-      isAdmin: this.props.location.pathname === "/admin"
+      isAdmin: this.props.location.pathname === "/login" || Util.getAdminLogin() != null
     };
   }
 
@@ -70,7 +70,16 @@ class Navigation extends Component {
 
   adminLogOut() {
     this.props.dispatch(actions.clearLogin());
+    this.props.history.push("/login");
     setTimeout(() => window.location.reload(), 10);
+  }
+
+  redirectAdminCart(){
+    this.props.history.push("/admin-cart");
+  }
+
+  redirectAdminOrders(){
+    this.props.history.push("/admin");
   }
 
   render() {
@@ -124,6 +133,16 @@ class Navigation extends Component {
                     {
                       this.props.admin.logged &&
                       <Fragment>
+                        <li className="nav-item">
+                          <a className="nav-link" onClick={this.redirectAdminCart}>
+                            Enquiries
+                          </a>
+                        </li>
+                        <li className="nav-item">
+                          <a className="nav-link" onClick={this.redirectAdminOrders}>
+                            Orders
+                          </a>
+                        </li>
                         <li className="nav-item">
                           <span className="nav-link">
                             {this.props.admin.logged}
