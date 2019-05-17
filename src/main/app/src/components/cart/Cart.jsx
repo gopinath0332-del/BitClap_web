@@ -61,29 +61,58 @@ class Enquiry extends Component {
     }).catch(error => {
       this.setState({ loader: false });
     }); */
-    service.getEnquiries().then(response => {
-      this.setState({
-        loader: false,
-        queries: response.data.map(item => ({
-          ...item,
-          id: item.eid,
-          placedOn: item.eDate,
-          clientName: item.userProfile.firstname,
-          status: "placed",
-          url: `${item.service.sname.toLowerCase()}_700_400.jpg`,
-          description: item.requirments.map(dt => `${dt["sub_service_name"]} - ${dt["sub_service_type"]}`).join("##"),
-          confirmDate: item.eDate,
-          startDate: item.eDate
-        })),
-        showNoRecord: response.data.length === 0
+
+    if (this.props.isAdmin) {
+      service.getAdminEnquiries().then(response => {
+        this.setState({
+          loader: false,
+          queries: response.data.map(item => ({
+            ...item,
+            id: item.eid,
+            placedOn: item.eDate,
+            clientName: item.userProfile.firstname,
+            status: "placed",
+            url: `${item.service.sname.toLowerCase()}_700_400.jpg`,
+            description: item.requirments.map(dt => `${dt["sub_service_name"]} - ${dt["sub_service_type"]}`).join("##"),
+            confirmDate: item.eDate,
+            startDate: item.eDate
+          })),
+          showNoRecord: response.data.length === 0
+        });
+      }).catch(e => {
+        this.setState({
+          loader: false,
+          queries: [],
+          showNoRecord: true
+        });
       });
-    }).catch(e => {
-      this.setState({
-        loader: false,
-        queries: [],
-        showNoRecord: true
+    } else {
+
+
+      service.getEnquiries().then(response => {
+        this.setState({
+          loader: false,
+          queries: response.data.map(item => ({
+            ...item,
+            id: item.eid,
+            placedOn: item.eDate,
+            clientName: item.userProfile.firstname,
+            status: "placed",
+            url: `${item.service.sname.toLowerCase()}_700_400.jpg`,
+            description: item.requirments.map(dt => `${dt["sub_service_name"]} - ${dt["sub_service_type"]}`).join("##"),
+            confirmDate: item.eDate,
+            startDate: item.eDate
+          })),
+          showNoRecord: response.data.length === 0
+        });
+      }).catch(e => {
+        this.setState({
+          loader: false,
+          queries: [],
+          showNoRecord: true
+        });
       });
-    });
+    }
   }
   phoneChange() {
     $(this.phone).removeClass("invalid");
@@ -145,6 +174,7 @@ class Enquiry extends Component {
           this.state.queries.map((item, index) => (<Panel {...item}
             onOrderDetail={this.onOrderDetail}
             refreshOrders={this.fetchQuery}
+            isAdmin={this.props.isAdmin}
             updateOrder={this.props.updateOrder}
             key={index} />))
         }

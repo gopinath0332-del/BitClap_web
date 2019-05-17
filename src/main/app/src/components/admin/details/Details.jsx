@@ -29,20 +29,55 @@ class Detail extends Component {
   componentDidMount() {
     this.fetchOrders();
 
+  }
 
+  fetchExperts(){
+    services.getExperts().then(response => {
+      const expert = response.data.find(item => this.state.order.surveyorId === item.surveyor_id);
+      this.setState({
+        experts: response.data,
+        order: {
+          ...this.state.order,
+          supervisor: expert ? expert.surveyor_name : ""
+        }
+      });
+    });
   }
 
   fetchOrders() {
-    services.getAdminOrderbyId(this.props.id).then(({ data }) => {
-      this.setState({
-        loader: false,
-        order: {
-          ...data
-        }
+    if (this.props.isEnq) {
+      services.getAdminEnquiryById(this.props.id).then(({ data }) => {
+        const { eid, eDate, userProfile } = data;
+        this.setState({
+          loader: false,
+          order: {
+            ...data,
+            id: eid,
+            placedOn: eDate,
+            clientName: userProfile.firstname,
+            status: "placed",
+            deliveryAddres: userProfile.address,
+            od: [],
+            cancellable: true
+          }
+        },()=>{
+          this.fetchExperts();
+        });
+      }).catch(error => {
+        this.setState({ loader: false, order: {} });
       });
-    }).catch(error => {
-      this.setState({ loader: false, order: [] });
-    });
+    } else {
+      services.getAdminOrderbyId(this.props.id).then(({ data }) => {
+        this.setState({
+          loader: false,
+          order: {
+            ...data
+          }
+        });
+      }).catch(error => {
+        this.setState({ loader: false, order: {} });
+      });
+    }
   }
 
   render() {
@@ -60,11 +95,13 @@ class Detail extends Component {
               <Fragment>
                 <Info {...this.state.order} id={this.props.id}
                   fetchOrders={this.fetchOrders}
+                  isEnq={this.props.isEnq}
                   onBack={this.props.onBack} />
                 {
                   this.state.order.status != "completed" &&
                   <Fragment>
                     <Expert id={this.props.id}
+                      experts={this.state.experts}
                       fetchOrders={this.fetchOrders} />
                     <WorkDate {...this.state.order} />
                   </Fragment>
@@ -81,6 +118,10 @@ class Detail extends Component {
     );
   }
 }
+
+Detail.defaultProps = {
+  isEnq: false
+};
 
 
 export default Detail;

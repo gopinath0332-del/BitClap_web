@@ -69,7 +69,7 @@ class Info extends Component {
           </div>
           <div className="row">
             {
-              this.props.status != "completed" &&
+              (this.props.status != "completed" && !this.props.isEnq)  &&
               <div className="col col-md-12 button-bar">
                 <button className="btn btn-info" onClick={this.completeOrder}>Complete Order</button>
                 <button className="btn btn-danger" onClick={this.cancelOrder}>Cancel Order</button>

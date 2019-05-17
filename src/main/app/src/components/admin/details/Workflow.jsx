@@ -117,7 +117,7 @@ class Workflow extends Component {
                       </div>
                     </div>
                     {
-                      (this.state.details.length > 0 && !this.state.showForm) && <div className="divider-line" />
+                      (this.state.details && this.state.details.length > 0 && !this.state.showForm) && <div className="divider-line" />
                     }
                   </Fragment>
                 }
@@ -127,7 +127,7 @@ class Workflow extends Component {
                     <div className="divider-line" />
                     <div className="card update-form">
                       <div className="card-header">
-                        <span className="bs-stepper-circle active">{this.state.details.length + 1}</span>
+                        <span className="bs-stepper-circle active">{this.state.details ? this.state.details.length + 1 : 1}</span>
                         Update Order
                       </div>
                       <div className="card-body">
@@ -166,13 +166,13 @@ class Workflow extends Component {
                       </div>
                     </div>
                     {
-                      this.state.details.length > 0 && <div className="divider-line" />
+                      this.state.details && this.state.details.length > 0 && <div className="divider-line" />
                     }
                   </Fragment>
                 }
 
                 {
-                  this.state.details.reverse().map((item, index) => (
+                  this.state.details && this.state.details.reverse().map((item, index) => (
                     <Fragment key={index}>
                       <div className="card">
                         <div className="card-header">

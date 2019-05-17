@@ -217,7 +217,7 @@ class Panel extends Component {
           {
             (this.props.status !== "completed" && this.props.status !== "placed" && this.props.isAdmin) &&
             <div className="item">
-              <button className="btn btn-primary" onClick={this.redirectUpdateOrder}>Update Order</button>
+              <button className="btn btn-primary" onClick={this.redirectUpdateOrder}>Update</button>
             </div>
           }
           {
@@ -250,7 +250,7 @@ class Panel extends Component {
                     <Fragment>
                       <button className="btn btn-link" onClick={this.collectCancelReason}>Cancel</button>
                       {
-                        this.props.isAdmin && <button className="btn btn-primary" onClick={this.redirectUpdateOrder}>Update Order</button>
+                        this.props.isAdmin && <button className="btn btn-primary" onClick={this.redirectUpdateOrder}>Update</button>
                       }
 
                       <button className="btn btn-info" onClick={this.confirmBooking}>Confirm Booking</button>

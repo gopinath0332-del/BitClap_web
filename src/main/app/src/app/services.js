@@ -111,6 +111,10 @@ export const updateOrderDetail = (payload) => getAxiosService().post(`${Util.get
 
 export const updateAdminOrderStatus = (payload) => getAxiosService().put(`${Util.getAppUrl()}/bookingstatus`, payload);
 
-export const assignExpert = (payload) => getAxiosService().put(`${Util.getAppUrl()}/enquirytosurveyor `, payload);
+export const assignExpert = (payload) => getAxiosService().put(`${Util.getAppUrl()}/surveyortoenquiry `, payload);
 
 export const cancelAdminOrder = (payload) => getAxiosService().delete(`${Util.getAppUrl()}/booking`, payload);
+
+export const getAdminEnquiries = () => getAxiosService().get(`${Util.getAppUrl()}/enquiry/admin`);
+
+export const getAdminEnquiryById = (id) => getAxiosService().get(`${Util.getAppUrl()}/enquiry/admin/id/${id}`);

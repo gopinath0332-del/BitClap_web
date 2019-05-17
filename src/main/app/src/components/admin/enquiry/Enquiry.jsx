@@ -34,6 +34,7 @@ class Cart extends Component {
           this.props.admin.logged ?
             this.state.selectedOrderId ?
               <Detail id={this.state.selectedOrderId}
+                isEnq
                 onBack={this.onBack} /> :
               <Enquiry isAdmin
                 updateOrder={this.updateOrder} /> :

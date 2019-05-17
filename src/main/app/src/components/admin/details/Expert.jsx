@@ -9,19 +9,19 @@ import * as service from "../../../app/services";
 class Expert extends Component {
   state = {
     selectedExpert: null,
-    experts: [],
+    experts: this.props.experts,
     status: "text-success",
     msg: null
   };
 
-  componentDidMount() {
-    service.getExperts().then(response => {
-      this.setState({ experts: response.data });
-    });
-  }
-
   handleExpert(selectedExpert) {
     this.setState({ selectedExpert });
+  }
+
+  UNSAFE_componentWillReceiveProps(nextProps){
+    this.setState({
+      experts: nextProps.experts
+    });
   }
 
   assignExpert() {
