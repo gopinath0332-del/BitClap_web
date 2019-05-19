@@ -213,7 +213,7 @@ class Enquiry extends Component {
         </div>
       }
       {
-        !this.state.loader &&
+        (!this.state.loader && Util.getUsername()) &&
         <div className="content">
           <div className="col col-md-2">
             <div className="menu-item card">
@@ -244,7 +244,7 @@ class Enquiry extends Component {
                 key={index} />))
             }
             {
-              (!this.state.loader && queries.length === 0) &&
+              (!this.state.loader && queries.length === 0 && Util.getUsername()) &&
               <NoRecord />
             }
 

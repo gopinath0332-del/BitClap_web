@@ -48,7 +48,7 @@ class Panel extends Component {
           orderMsg: response.data.message,
           orderStatus: response.data.error ? "text-danger" : "text-success"
         });
-        setTimeout(() => {
+        !response.data.error && setTimeout(() => {
           this.props.refreshOrders && this.props.refreshOrders();
         }, 100);
         Util.lowerEnqCount();

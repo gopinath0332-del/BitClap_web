@@ -177,7 +177,6 @@ class Login extends Component {
                       <label>OTP</label>
                       <Otp phone={this.state.phone}
                         numInputs={5}
-                        showMsg={false}
                         fetchOtp={this.state.fetchOtp}
                         onChange={this.onOtpChange} />
                     </div>

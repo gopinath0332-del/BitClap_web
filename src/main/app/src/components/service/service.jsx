@@ -307,9 +307,9 @@ class Service extends Component {
         mobile: this.state.phone,
         otp: this.state.otp
       })).then(response => {
-        setTimeout(()=>{
+        setTimeout(() => {
           this.createEnquiry();
-        },1000);
+        }, 1000);
       });
       return;
     }
@@ -623,9 +623,9 @@ class Service extends Component {
                                 </div>
                               </div>
                             </div>
-                            <div className="col col-md-12 button-bar">
+                            <div className="col col-md-12 button-bar final-bar">
                               {
-                                (this.state.showOtp) &&
+                                (this.state.showOtp || !Util.getUsername()) &&
                                 <Otp
                                   onChange={this.onOtpChange}
                                   phone={this.state.phone} />
@@ -639,18 +639,15 @@ class Service extends Component {
                                 this.state.workflowSuccessMsg.length > 0 &&
                                 <span className="text-success">{this.state.workflowSuccessMsg}</span>
                               }
-                              <button className="btn btn-link"
-                                onClick={() => this.stepper.previous()}>{`Previous`}</button>
-                              <button className="btn btn-success confirm-button"
-                                onClick={this.placeOrder}>
-                                {
-                                  (Util.getUsername() || this.state.otp) ?
-                                    <span>Confirm Enquiry</span> :
-                                    <span>OTP</span>
-
-
-                                }
-                              </button>
+                              <div className="button-items">
+                                <button className="btn btn-link"
+                                  onClick={() => this.stepper.previous()}>{`Previous`}</button>
+                                <button className="btn btn-success confirm-button"
+                                disabled={!this.state.otp}
+                                  onClick={this.placeOrder}>
+                                  Confirm Enquiry
+                                </button>
+                              </div>
                             </div>
                           </div>
                         </div>

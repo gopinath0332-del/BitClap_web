@@ -9,6 +9,18 @@ $tab-pane-padding: 1rem;
     max-width: 100rem;
   }
 
+  .final-bar{
+    display: flex;
+    .otp-component{
+      display: flex;
+    }
+    .button-items{
+      margin-left: auto;
+    }
+    .opt-msg{
+      padding-top: 1rem;
+    }
+  }
   .banner-image {
     width: 100%;
     height: 225px;
