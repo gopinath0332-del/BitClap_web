@@ -103,7 +103,7 @@ class Detail extends Component {
                     <Expert id={this.props.id}
                       experts={this.state.experts}
                       fetchOrders={this.fetchOrders} />
-                    <WorkDate {...this.state.order} />
+                    <WorkDate {...this.state.order} id={this.props.id} />
                   </Fragment>
                 }
 

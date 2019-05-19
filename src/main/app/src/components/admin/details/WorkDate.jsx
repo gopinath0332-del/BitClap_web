@@ -2,11 +2,33 @@ import React, { Component } from "react";
 import { autobind } from 'core-decorators';
 import classnames from 'classnames';
 import DatePicker from '../../view/datePicker/DatePicker';
+import * as service from "../../../app/services";
+import moment from "moment";
 
 
-
+@autobind
 class WorkDate extends Component {
+  state = {
+    startDate: "",
+    actualDate: "",
+    completeDate: ""
+  }
+
+  onDateChage(item, day) {
+    this.setState({
+      [item]: `${moment(day).format("YYYY-MM-DD")} 00:00:00`
+    });
+  }
+  updateBooking() {
+    service.updateBooking({
+      "bookingId": this.props.id,
+      "workstartdate": this.state.startDate,
+      "workcompletiondate": this.state.completeDate,
+      "sctualcompletiondate": this.state.actualDate,
+    });
+  }
   render() {
+    console.log(this.state);
     return (
       <div className="card work-date">
         <div className="card-title">
@@ -19,19 +41,19 @@ class WorkDate extends Component {
               {
                 this.props.startDate ?
                   <span>{this.props.startDate}</span> :
-                  <DatePicker />
+                  <DatePicker onChange={this.onDateChage.bind(this, "startDate")} />
               }
 
             </div>
             <div className="col col-md-5">
               <label>Completion Date: </label>
-              <DatePicker />
+              <DatePicker onChange={this.onDateChage.bind(this, "completeDate")} />
             </div>
           </div>
           <div className="row">
             <div className="col col-md-5">
               <label>Actual Date: </label>
-              <DatePicker />
+              <DatePicker onChange={this.onDateChage.bind(this, "actualDate")} />
             </div>
             <div className="col col-md-5">
               <div className="md-form">
@@ -43,7 +65,7 @@ class WorkDate extends Component {
             </div>
           </div>
           <div className="row">
-            <button className="btn btn-info">Update</button>
+            <button className="btn btn-info" onClick={this.updateBooking}>Update</button>
           </div>
         </div>
       </div>

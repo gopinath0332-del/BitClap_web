@@ -74,6 +74,9 @@ export const sendFeedback = (payload) => getAxiosService().post(`${Util.getAppUr
 
 export const confirmOrder = (payload) => getAxiosService().post(`${Util.getAppUrl()}/booking`, payload);
 
+
+export const updateBooking = (payload) => getAxiosService().put(`${Util.getAppUrl()}/booking`, payload);
+
 export const cancelOrder = (payload) => getAxiosService().delete(`${Util.getAppUrl()}/enquiry`, payload);
 export const getOrderById = (id) => getAxiosService().get(`${Util.getAppUrl()}/order/${id}`);
 
