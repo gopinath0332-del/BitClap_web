@@ -70,16 +70,16 @@ class Panel extends Component {
   }
 
   cancelOrder() {
-    apiService.cancelOrder({ "eid": this.props.id, "creason": this.cancelReason.value }).then(response => {
+    const payload = { "eid": this.props.id, "creason": this.cancelReason.value };
+    apiService.cancelOrder(payload).then(response => {
       this.setState({
         orderMsg: response.data.message,
-        orderStatus: "text-success"
+        orderStatus: response.data.error ? "text-danger" : "text-success"
       });
       setTimeout(() => {
         this.props.refreshOrders && this.props.refreshOrders();
       }, 100);
     }).catch(error => {
-      console.log("error --", error);
       //TODO: show error message once delete is accepted.
       this.setState({
         orderMsg: "Cancel Failed. Experts will reach you shortly",

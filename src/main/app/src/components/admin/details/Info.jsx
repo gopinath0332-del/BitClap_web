@@ -44,7 +44,7 @@ class Info extends Component {
             </div>
             <div className="col col-md-6">
               <label> Booking Date: </label>
-              <div>{this.props.startDate}</div>
+              <div>{this.props.placedOn}</div>
             </div>
           </div>
           <div className="row">

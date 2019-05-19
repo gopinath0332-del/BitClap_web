@@ -183,10 +183,9 @@ class Login extends Component {
                     <div className="login-holder">
                       <button type="submit"
                         className="login-btn btn btn-info waves-effect waves-light col-md-4"
+                        disabled={!this.state.otp}
                         onClick={this.onLogin}>
-                        {
-                          this.state.otp ? "Login" : "OTP"
-                        }
+                        Login
                       </button>
                       {
                         this.state.loginMsg &&
