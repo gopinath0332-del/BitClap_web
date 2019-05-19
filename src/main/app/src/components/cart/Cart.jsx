@@ -44,6 +44,7 @@ class Enquiry extends Component {
       showNoRecord: false,
       cancelCount: 0,
       newCount: 0,
+      phone: "",
       selectedMenu: CONSTANTS.orders
     };
   }
@@ -144,6 +145,7 @@ class Enquiry extends Component {
   }
   phoneChange() {
     $(this.phone).removeClass("invalid");
+    this.setState({phone: $(this.phone).val()})
   }
   onOtpChange(otp) {
     this.setState({ otp });
@@ -182,21 +184,19 @@ class Enquiry extends Component {
             </div>
           </div>
           {
-            this.state.showOtp &&
             <div className="col col-md-3 otp-row">
               <label>OTP: </label>
-              <Otp phone={this.phone.value}
-                showMsg={false}
+              <Otp phone={this.state.phone}
                 fetchOtp={this.state.fetchOtp}
                 onChange={this.onOtpChange} />
             </div>
           }
 
           <div className="col col-md-3">
-            <button className="btn btn-primary" onClick={this.onQuery}>
-              {
-                this.state.otp ? "Login" : "OTP"
-              }
+            <button className="btn btn-primary"
+              disabled={!this.state.otp}
+              onClick={this.onQuery}>
+              Login
             </button>
           </div>
         </div>
