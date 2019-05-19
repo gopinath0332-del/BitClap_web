@@ -161,6 +161,7 @@ class Enquiry extends Component {
     }
   }
   render() {
+    const queries = this.getQueries();
     return (<div className="cart col col-md-12">
       <div className="page-header">
         {
@@ -235,22 +236,21 @@ class Enquiry extends Component {
           </div>
           <div className="col col-md-10">
             {
-              this.state.queries.map((item, index) => (<Panel {...item}
+              queries.map((item, index) => (<Panel {...item}
                 onOrderDetail={this.onOrderDetail}
                 refreshOrders={this.fetchQuery}
                 isAdmin={this.props.isAdmin}
                 updateOrder={this.props.updateOrder}
                 key={index} />))
             }
+            {
+              (!this.state.loader && queries.length === 0) &&
+              <NoRecord />
+            }
+
           </div>
         </div>
       }
-
-      {
-        this.state.showNoRecord &&
-        <NoRecord />
-      }
-
     </div>);
   }
 }
