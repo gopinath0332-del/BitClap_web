@@ -25,22 +25,42 @@ class Panel extends Component {
   }
 
   confirmBooking() {
-    apiService.confirmOrder({ "eid": this.props.id }).then(response => {
-      this.setState({
-        orderMsg: response.data.message,
-        orderStatus: response.data.error ? "text-danger" : "text-success"
+    if (this.props.isAdmin) {
+      apiService.confirmAdminEnquiry({ "eid": this.props.id }).then(response => {
+        this.setState({
+          orderMsg: response.data.message,
+          orderStatus: response.data.error ? "text-danger" : "text-success"
+        });
+        !response.data.error && setTimeout(() => {
+          this.props.refreshOrders && this.props.refreshOrders();
+        }, 1000);
+        Util.lowerEnqCount();
+      }).catch(error => {
+        console.log("Error ", error);
+        this.setState({
+          orderMsg: "Order failed. Experts will reach you shortly",
+          orderStatus: "text-danger"
+        });
       });
-      setTimeout(() => {
-        this.props.refreshOrders && this.props.refreshOrders();
-      }, 100);
-      Util.lowerEnqCount();
-    }).catch(error => {
-      console.log("Error ", error);
-      this.setState({
-        orderMsg: "Order failed. Experts will reach you shortly",
-        orderStatus: "text-danger"
+    } else {
+      apiService.confirmOrder({ "eid": this.props.id }).then(response => {
+        this.setState({
+          orderMsg: response.data.message,
+          orderStatus: response.data.error ? "text-danger" : "text-success"
+        });
+        setTimeout(() => {
+          this.props.refreshOrders && this.props.refreshOrders();
+        }, 100);
+        Util.lowerEnqCount();
+      }).catch(error => {
+        console.log("Error ", error);
+        this.setState({
+          orderMsg: "Order failed. Experts will reach you shortly",
+          orderStatus: "text-danger"
+        });
       });
-    });
+    }
+
   }
 
   collectCancelReason() {
@@ -111,8 +131,8 @@ class Panel extends Component {
               <div className="bs-stepper-header">
                 <div className={classnames("step",
                   {
-                    "active": this.props.status == "placed",
-                    "completed": (this.props.status == "completed" || this.props.status == "processing")
+                    "active": this.props.status.toLowerCase() == "placed",
+                    "completed": (this.props.status.toLowerCase() == "completed" || this.props.status.toLowerCase() == "processing" || this.props.status.toLowerCase() == "accepted")
                   })}>
                   <div className="step-trigger" >
                     <span className="bs-stepper-circle"><i className="la la-info" /></span>
@@ -122,8 +142,8 @@ class Panel extends Component {
                 <div className="line" />
                 <div className={classnames("step",
                   {
-                    "active": this.props.status == "accepted",
-                    "completed": (this.props.status == "completed" || this.props.status == "processing")
+                    "active": this.props.status.toLowerCase() == "accepted",
+                    "completed": (this.props.status.toLowerCase() == "completed" || this.props.status.toLowerCase() == "processing")
                   })}>
                   <div className="step-trigger" >
                     <span className="bs-stepper-circle"><i className="la la-rocket" /></span>
@@ -133,8 +153,8 @@ class Panel extends Component {
                 <div className="line" />
                 <div className={classnames("step",
                   {
-                    "active": this.props.status == "processing",
-                    "completed": this.props.status == "completed"
+                    "active": this.props.status.toLowerCase() == "processing",
+                    "completed": this.props.status.toLowerCase() == "completed"
                   })}>
                   <div className="step-trigger">
                     <span className="bs-stepper-circle"><i className="la la-hourglass-2" /></span>
@@ -143,7 +163,7 @@ class Panel extends Component {
                 </div>
                 <div className="line" />
                 <div className={classnames("step",
-                  { "completed": this.props.status == "completed" })}>
+                  { "completed": this.props.status.toLowerCase() == "completed" })}>
                   <div className="step-trigger">
                     <span className="bs-stepper-circle"><i className="la la-check" /></span>
                     <span className="bs-stepper-label">Completed</span>
@@ -202,7 +222,7 @@ class Panel extends Component {
             </div>
           }
           {
-            this.props.status !== "placed" &&
+            this.props.status.toLowerCase() !== "placed" &&
             <div className="item">
               <span className="label"> Confirmed Date: </span>
               <span className="label-data">{this.props.confirmDate}</span>
@@ -215,19 +235,19 @@ class Panel extends Component {
             </div>
           }
           {
-            (this.props.status !== "completed" && this.props.status !== "placed" && this.props.isAdmin) &&
+            (this.props.status.toLowerCase() !== "completed" && this.props.status.toLowerCase() !== "placed" && this.props.isAdmin) &&
             <div className="item">
               <button className="btn btn-primary" onClick={this.redirectUpdateOrder}>Update</button>
             </div>
           }
           {
-            (this.props.status === "completed" && this.props.rating == 0) &&
+            (this.props.status.toLowerCase() === "completed" && this.props.rating == 0) &&
             <div className="item">
               <button className="btn btn-link" onClick={this.onReview}>Write Review</button>
             </div>
           }
           {
-            this.props.status === "placed" &&
+            this.props.status.toLowerCase() === "placed" &&
             <div className="item">
               {
                 this.state.orderMsg && <span className={this.state.orderStatus}>

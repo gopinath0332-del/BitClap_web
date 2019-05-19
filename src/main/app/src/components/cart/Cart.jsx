@@ -157,7 +157,7 @@ class Enquiry extends Component {
     if (this.state.selectedMenu === CONSTANTS.orders) {
       return this.state.queries;
     } else {
-      return this.state.queries.filter(item => item.status === this.state.selectedMenu);
+      return this.state.queries.filter(item => item.status.toLowerCase() === this.state.selectedMenu);
     }
   }
   render() {

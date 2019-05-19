@@ -118,3 +118,6 @@ export const cancelAdminOrder = (payload) => getAxiosService().delete(`${Util.ge
 export const getAdminEnquiries = () => getAxiosService().get(`${Util.getAppUrl()}/enquiry/admin`);
 
 export const getAdminEnquiryById = (id) => getAxiosService().get(`${Util.getAppUrl()}/enquiry/admin/id/${id}`);
+
+
+export const confirmAdminEnquiry = (payload) => getAxiosService().post(`${Util.getAppUrl()}/booking/admin`, payload);

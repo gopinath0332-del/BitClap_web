@@ -19,7 +19,8 @@ const CONSTANTS = {
   orders: "all",
   cancelled: "cancelled",
   progress: "processing",
-  completed: "completed"
+  completed: "completed",
+  accepted: "accepted"
 };
 
 @autobind
@@ -63,8 +64,9 @@ class Order extends Component {
             completedCount: 0
           };
           response.data.map(item => {
-            switch (item.status) {
+            switch (item.status.toLowerCase()) {
               case CONSTANTS.new:
+              case CONSTANTS.accepted:
                 count.newCount = count.newCount + 1;
                 break;
               case CONSTANTS.cancelled:
@@ -101,8 +103,9 @@ class Order extends Component {
             completedCount: 0
           };
           response.data.map(item => {
-            switch (item.status) {
+            switch (item.status.toLowerCase()) {
               case CONSTANTS.new:
+              case "accepted":
                 count.newCount = count.newCount + 1;
                 break;
               case CONSTANTS.cancelled:
@@ -149,7 +152,7 @@ class Order extends Component {
     if (this.state.selectedMenu === CONSTANTS.orders) {
       return this.state.orders;
     } else {
-      return this.state.orders.filter(item => item.status === this.state.selectedMenu);
+      return this.state.orders.filter(item => item.status.toLowerCase() === this.state.selectedMenu);
     }
   }
 
@@ -174,8 +177,8 @@ class Order extends Component {
                       All Orders  <span className="badge">{this.state.orders.length}</span>
                     </button>
                     <button type="button" className={classNames("list-group-item",
-                      { "active": this.state.selectedMenu == CONSTANTS.new })}
-                      onClick={this.onMenuChange.bind(this, CONSTANTS.new)}>
+                      { "active": this.state.selectedMenu == CONSTANTS.accepted })}
+                      onClick={this.onMenuChange.bind(this, CONSTANTS.accepted)}>
                       New Orders <span className="badge">{this.state.newCount}</span>
                     </button>
                     <button type="button" className={classNames("list-group-item",
