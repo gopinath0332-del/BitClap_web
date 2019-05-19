@@ -3,7 +3,8 @@
   padding-top: 5px;
   background-color: #eee;
   background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAaCAYAAACpSkzOAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAALEgAACxIB0t1+/AAAABZ0RVh0Q3JlYXRpb24gVGltZQAxMC8yOS8xMiKqq3kAAAAcdEVYdFNvZnR3YXJlAEFkb2JlIEZpcmV3b3JrcyBDUzVxteM2AAABHklEQVRIib2Vyw6EIAxFW5idr///Qx9sfG3pLEyJ3tAwi5EmBqRo7vHawiEEERHS6x7MTMxMVv6+z3tPMUYSkfTM/R0fEaG2bbMv+Gc4nZzn+dN4HAcREa3r+hi3bcuu68jLskhVIlW073tWaYlQ9+F9IpqmSfq+fwskhdO/AwmUTJXrOuaRQNeRkOd5lq7rXmS5InmERKoER/QMvUAPlZDHcZRhGN4CSeGY+aHMqgcks5RrHv/eeh455x5KrMq2yHQdibDO6ncG/KZWL7M8xDyS1/MIO0NJqdULLS81X6/X6aR0nqBSJcPeZnlZrzN477NKURn2Nus8sjzmEII0TfMiyxUuxphVWjpJkbx0btUnshRihVv70Bv8ItXq6Asoi/ZiCbU6YgAAAABJRU5ErkJggg==);
-  .page-header{
+
+  .page-header {
     margin: 1rem 0;
   }
 
@@ -25,6 +26,7 @@
         }
       }
     }
+
 
     .layout {
       flex: 1 1 100%;
@@ -111,6 +113,11 @@
     padding-left: 0.3rem;
     display: flex;
 
+    .label-title {
+      font-weight: 500;
+      font-size: 14px;
+    }
+
     .left-content {
       display: flex;
       flex-direction: row;
@@ -119,12 +126,15 @@
     .right-content {
       margin-left: auto;
       text-align: right;
-      .cancel-reason{
+
+      .cancel-reason {
         display: flex;
-        .md-form{
+
+        .md-form {
           min-width: 20rem;
         }
-        button{
+
+        button {
           height: 3rem;
         }
       }
@@ -134,7 +144,7 @@
       padding: 0.5rem;
       font-size: 12px;
 
-      .item-content{
+      .item-content {
         padding: 3px 0;
       }
 
@@ -152,11 +162,11 @@
       .label {
         font-size: 11px;
         margin-right: 0.5rem;
+        font-weight: 600;
       }
 
       .label-data {
         font-size: 12px;
-        font-weight: 600;
       }
 
       .file-icon {
@@ -191,10 +201,11 @@
     position: relative;
     left: 12vw;
 
-    .order-title{
+    .order-title {
       display: flex;
       border-bottom: 2px solid #eee;
-      i{
+
+      i {
         margin-right: 1rem;
         font-size: 1.8rem;
         cursor: pointer;
@@ -222,13 +233,16 @@
           font-weight: 600;
         }
       }
-      .bs-stepper-label{
+
+      .bs-stepper-label {
         text-align: left;
-        p{
+
+        p {
           margin-bottom: 0.5rem;
           font-size: 13px;
         }
-        .label-title{
+
+        .label-title {
           font-weight: 500;
           font-size: 1.2rem;
         }
@@ -255,6 +269,7 @@
       border-width: 0;
     }
   }
+
   .step.active {
     .bs-stepper-circle {
       background-color: #007bff;
@@ -309,16 +324,19 @@
   }
 }
 
-.feedback-content{
-  .modal-body{
+.feedback-content {
+  .modal-body {
     text-align: left;
-    .item{
+
+    .item {
       display: flex;
-      .overall{
+
+      .overall {
         font-size: 1.6rem;
         margin: 0;
       }
-      label{
+
+      label {
         text-align: right;
         margin-top: 3px;
       }

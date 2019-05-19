@@ -113,7 +113,7 @@ class Panel extends Component {
             </div>
           </div> */}
           <div className="item">
-            <div className="order-title">Order by</div>
+            <div className="order-title">Placed by</div>
             <div className="order-label">{this.props.clientName}</div>
           </div>
           {
@@ -123,6 +123,11 @@ class Panel extends Component {
               <button className="btn btn-link" onClick={this.onOrder}>Order Details</button>
             </div>
           }
+
+          <div className="item">
+            <div className="order-title">Appointment Date</div>
+            <div className="order-label">{this.props.appointment_date}</div>
+          </div>
 
         </div>
         <div className="right-menu">
@@ -181,15 +186,17 @@ class Panel extends Component {
           </div>
           <div className="item">
             <div className="item-content">
+              <label className="label-title">Requirements:</label>
               <ul>
-                {this.props.description && this.props.description.split("##").map(item => (<li>{item}</li>))}
+                {this.props.description && this.props.description.split("##").map(item => (
+                  <li>{item}</li>))}
               </ul>
             </div>
             {
               this.props.enquiry_desc &&
               <div className="item-content">
                 <span className="label">
-                  Enq. Desc
+                  Description:
                 </span>
                 <span className="label-data">
                   {this.props.enquiry_desc}
@@ -214,12 +221,13 @@ class Panel extends Component {
           </div>
         </div>
         <div className="right-content">
-          {
+          { /*
             this.props.eDate &&
             <div className="item">
               <span className="label"> Enquiry Date: </span>
               <span className="label-data">{this.props.eDate}</span>
             </div>
+            */
           }
           {
             this.props.status.toLowerCase() !== "placed" &&
