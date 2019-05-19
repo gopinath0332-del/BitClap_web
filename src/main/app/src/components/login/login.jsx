@@ -114,7 +114,7 @@ class Login extends Component {
         this.props.history.push(redirectUrl);
       }
       setTimeout(() => {
-        // window.location.reload();
+        window.location.reload();
       }, 100);
     }).catch(e => {
       this.setState({
