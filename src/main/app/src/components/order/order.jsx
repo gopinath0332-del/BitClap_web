@@ -18,7 +18,8 @@ const CONSTANTS = {
   new: "placed",
   orders: "all",
   cancelled: "cancelled",
-  progress: "processing"
+  progress: "processing",
+  completed: "completed"
 };
 
 @autobind
@@ -31,7 +32,12 @@ class Order extends Component {
       loader: true,
       orders: [],
       showNoData: false,
-      selectedOrderId: Object.keys(query).length ? parseInt(query.id, 10) : null
+      selectedOrderId: Object.keys(query).length ? parseInt(query.id, 10) : null,
+      newCount: 0,
+      orderCount: 0,
+      cancelCount: 0,
+      progressCount: 0,
+      completedCount: 0
     };
   }
   componentDidMount() {
@@ -49,10 +55,34 @@ class Order extends Component {
     this.setState({ loader: true }, () => {
       if (this.props.isAdmin) {
         services.getAdminOrders().then(response => {
+          const count = {
+            newCount: 0,
+            orderCount: response.data.length,
+            cancelCount: 0,
+            progressCount: 0,
+            completedCount: 0
+          };
+          response.data.map(item => {
+            switch (item.status) {
+              case CONSTANTS.new:
+                count.newCount = count.newCount + 1;
+                break;
+              case CONSTANTS.cancelled:
+                count.cancelCount =  count.cancelCount + 1;
+                break;
+              case CONSTANTS.progress:
+                count.progressCount = count.progressCount + 1;
+                break;
+              case CONSTANTS.completed:
+                count.completedCount = count.completedCount + 1;
+                break;
+            }
+          });
           this.setState({
             loader: false,
             orders: response.data,
-            showNoData: response.data.length === 0
+            showNoData: response.data.length === 0,
+            ...count
           });
         }).catch(e => {
           this.setState({
@@ -63,10 +93,34 @@ class Order extends Component {
         });
       } else {
         services.getOrders().then((response) => {
+          const count = {
+            newCount: 0,
+            orderCount: response.data.length,
+            cancelCount: 0,
+            progressCount: 0,
+            completedCount: 0
+          };
+          response.data.map(item => {
+            switch (item.status) {
+              case CONSTANTS.new:
+                count.newCount = count.newCount + 1;
+                break;
+              case CONSTANTS.cancelled:
+                count.cancelCount =  count.cancelCount + 1;
+                break;
+              case CONSTANTS.progress:
+                count.progressCount = count.progressCount + 1;
+                break;
+              case CONSTANTS.completed:
+                count.completedCount = count.completedCount + 1;
+                break;
+            }
+          });
           this.setState({
             loader: false,
             orders: response.data,
-            showNoData: response.data.length === 0
+            showNoData: response.data.length === 0,
+            ...count
           });
         }).catch(e => {
           this.setState({
@@ -115,22 +169,27 @@ class Order extends Component {
                     <button type="button" className={classNames("list-group-item",
                       { "active": this.state.selectedMenu == CONSTANTS.orders })}
                       onClick={this.onMenuChange.bind(this, CONSTANTS.orders)}>
-                      All Orders  <span className="badge">4</span>
+                      All Orders  <span className="badge">{this.state.orders.length}</span>
                     </button>
                     <button type="button" className={classNames("list-group-item",
                       { "active": this.state.selectedMenu == CONSTANTS.new })}
                       onClick={this.onMenuChange.bind(this, CONSTANTS.new)}>
-                      New Orders <span className="badge">5</span>
+                      New Orders <span className="badge">{this.state.newCount}</span>
                     </button>
                     <button type="button" className={classNames("list-group-item",
                       { "active": this.state.selectedMenu == CONSTANTS.progress })}
                       onClick={this.onMenuChange.bind(this, CONSTANTS.progress)}>
-                      Open Orders
+                      Open Orders <span className="badge">{this.state.progressCount}</span>
+                    </button>
+                    <button type="button" className={classNames("list-group-item",
+                      { "active": this.state.selectedMenu == CONSTANTS.completed })}
+                      onClick={this.onMenuChange.bind(this, CONSTANTS.completed)}>
+                      Completed <span className="badge">{this.state.completedCount}</span>
                     </button>
                     <button type="button" className={classNames("list-group-item",
                       { "active": this.state.selectedMenu == CONSTANTS.cancelled })}
                       onClick={this.onMenuChange.bind(this, CONSTANTS.cancelled)}>
-                      Cancelled
+                      Cancelled <span className="badge">{this.state.cancelCount}</span>
                     </button>
                   </div>
                 </div>
