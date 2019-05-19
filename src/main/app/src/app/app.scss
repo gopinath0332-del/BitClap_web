@@ -74,6 +74,13 @@ body {
     padding-top: 4px;
   }
 
+  .menu-item{
+    .list-group-item{
+      text-align: left;
+      cursor: pointer;
+    }
+  }
+
   .md-form {
     margin: 0;
 

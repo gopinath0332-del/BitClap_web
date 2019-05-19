@@ -3,6 +3,7 @@ import { autobind } from 'core-decorators';
 import * as validator from "validator";
 import { PulseLoader } from "react-spinners";
 import { connect } from "react-redux";
+import classNames from 'classnames';
 
 
 import "./cart.scss";
@@ -11,9 +12,17 @@ import * as service from "../../app/services";
 import Panel from "../order/panel";
 import Otp from "../view/otp/Otp";
 
-
 import * as actions from "../../app/actions";
 import NoRecord from '../view/norecord/NoRecord';
+
+
+const CONSTANTS = {
+  new: "placed",
+  orders: "all",
+  cancelled: "cancelled",
+  progress: "processing",
+  completed: "completed"
+};
 
 @connect((store) => {
   return {
@@ -32,7 +41,10 @@ class Enquiry extends Component {
       queries: [],
       fetchOtp: false,
       showOtp: false,
-      showNoRecord: false
+      showNoRecord: false,
+      cancelCount: 0,
+      newCount: 0,
+      selectedMenu: CONSTANTS.orders
     };
   }
   componentDidMount() {
@@ -50,20 +62,26 @@ class Enquiry extends Component {
     this.setState({ showOtp: true, fetchOtp: true });
 
     this.state.otp && this.props.dispatch(actions.doUserLogin({ mobile: value, otp: this.state.otp }, true));
-
-    // this.state.otp && this.fetchQuery(value);
-
   }
   fetchQuery() {
+    const count = {
+      cancelCount: 0,
+      newCount: 0
+    };
     this.setState({ loader: true });
-    /* service.getquery(num).then(({ data }) => {
-      this.setState({ loader: false });
-    }).catch(error => {
-      this.setState({ loader: false });
-    }); */
-
     if (this.props.isAdmin) {
       service.getAdminEnquiries().then(response => {
+        response.data.map(item => {
+          switch (item.status) {
+            case "placed":
+            case "processing":
+              count.newCount = count.newCount + 1;
+              break;
+            case "cancelled":
+              count.cancelCount = count.cancelCount + 1;
+              break;
+          }
+        });
         this.setState({
           loader: false,
           queries: response.data.map(item => ({
@@ -77,7 +95,8 @@ class Enquiry extends Component {
             confirmDate: item.eDate,
             startDate: item.eDate
           })),
-          showNoRecord: response.data.length === 0
+          showNoRecord: response.data.length === 0,
+          ...count
         });
       }).catch(e => {
         this.setState({
@@ -87,9 +106,18 @@ class Enquiry extends Component {
         });
       });
     } else {
-
-
       service.getEnquiries().then(response => {
+        response.data.map(item => {
+          switch (item.status) {
+            case "placed":
+            case "processing":
+              count.newCount = count.newCount + 1;
+              break;
+            case "cancelled":
+              count.cancelCount = count.cancelCount + 1;
+              break;
+          }
+        });
         this.setState({
           loader: false,
           queries: response.data.map(item => ({
@@ -120,11 +148,25 @@ class Enquiry extends Component {
   onOtpChange(otp) {
     this.setState({ otp });
   }
+
+  onMenuChange(selectedMenu) {
+    this.setState({ selectedMenu });
+  }
+
+  getQueries() {
+    if (this.state.selectedMenu === CONSTANTS.orders) {
+      return this.state.queries;
+    } else {
+      return this.state.queries.filter(item => item.status === this.state.selectedMenu);
+    }
+  }
   render() {
     return (<div className="cart col col-md-12">
-      {
-        this.props.isAdmin ? <h4>Enquiries</h4> : <h4>Your Enquires</h4>
-      }
+      <div className="page-header">
+        {
+          this.props.isAdmin ? <h2>Enquiries</h2> : <h2>Your Enquires</h2>
+        }
+      </div>
       {
         (this.state.queries.length === 0 && !Util.getUsername() && !this.props.isAdmin) &&
         <div className="card phone-content">
@@ -169,20 +211,45 @@ class Enquiry extends Component {
           />
         </div>
       }
-      <Fragment>
-        {
-          this.state.queries.map((item, index) => (<Panel {...item}
-            onOrderDetail={this.onOrderDetail}
-            refreshOrders={this.fetchQuery}
-            isAdmin={this.props.isAdmin}
-            updateOrder={this.props.updateOrder}
-            key={index} />))
-        }
-        {
-          this.state.showNoRecord &&
-          <NoRecord />
-        }
-      </Fragment>
+      {
+        !this.state.loader &&
+        <div className="content">
+          <div className="col col-md-2">
+            <div className="menu-item card">
+              <button type="button" className={classNames("list-group-item",
+                { "active": this.state.selectedMenu == CONSTANTS.orders })}
+                onClick={this.onMenuChange.bind(this, CONSTANTS.orders)}>
+                All <span className="badge">{this.state.queries.length}</span>
+              </button>
+              <button type="button" className={classNames("list-group-item",
+                { "active": this.state.selectedMenu == CONSTANTS.new })}
+                onClick={this.onMenuChange.bind(this, CONSTANTS.new)}>
+                New <span className="badge">{this.state.newCount}</span>
+              </button>
+              <button type="button" className={classNames("list-group-item",
+                { "active": this.state.selectedMenu == CONSTANTS.cancelled })}
+                onClick={this.onMenuChange.bind(this, CONSTANTS.cancelled)}>
+                Cancelled  <span className="badge">{this.state.cancelCount}</span>
+              </button>
+            </div>
+          </div>
+          <div className="col col-md-10">
+            {
+              this.state.queries.map((item, index) => (<Panel {...item}
+                onOrderDetail={this.onOrderDetail}
+                refreshOrders={this.fetchQuery}
+                isAdmin={this.props.isAdmin}
+                updateOrder={this.props.updateOrder}
+                key={index} />))
+            }
+          </div>
+        </div>
+      }
+
+      {
+        this.state.showNoRecord &&
+        <NoRecord />
+      }
 
     </div>);
   }

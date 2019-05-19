@@ -68,7 +68,7 @@ class Order extends Component {
                 count.newCount = count.newCount + 1;
                 break;
               case CONSTANTS.cancelled:
-                count.cancelCount =  count.cancelCount + 1;
+                count.cancelCount = count.cancelCount + 1;
                 break;
               case CONSTANTS.progress:
                 count.progressCount = count.progressCount + 1;
@@ -106,7 +106,7 @@ class Order extends Component {
                 count.newCount = count.newCount + 1;
                 break;
               case CONSTANTS.cancelled:
-                count.cancelCount =  count.cancelCount + 1;
+                count.cancelCount = count.cancelCount + 1;
                 break;
               case CONSTANTS.progress:
                 count.progressCount = count.progressCount + 1;
@@ -162,7 +162,9 @@ class Order extends Component {
             <OrderDetail orderId={this.state.selectedOrderId} onBack={this.onBack} />
             :
             <div className="order-component col col-md-12">
-              <h4>Your Orders</h4>
+              <div className="page-header">
+                <h2>Your Orders</h2>
+              </div>
               <div className="content">
                 <div className="col col-md-2">
                   <div className="menu-item card">
