@@ -115,12 +115,12 @@ class Order extends Component {
                     <button type="button" className={classNames("list-group-item",
                       { "active": this.state.selectedMenu == CONSTANTS.orders })}
                       onClick={this.onMenuChange.bind(this, CONSTANTS.orders)}>
-                      All Orders
+                      All Orders  <span className="badge">4</span>
                     </button>
                     <button type="button" className={classNames("list-group-item",
                       { "active": this.state.selectedMenu == CONSTANTS.new })}
                       onClick={this.onMenuChange.bind(this, CONSTANTS.new)}>
-                      New Orders
+                      New Orders <span className="badge">5</span>
                     </button>
                     <button type="button" className={classNames("list-group-item",
                       { "active": this.state.selectedMenu == CONSTANTS.progress })}

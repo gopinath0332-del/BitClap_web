@@ -35,21 +35,40 @@ body {
     outline: 1px solid red;
   }
 
-  .btn.btn-link{
-    color: #33b5e5!important
+  .btn.btn-link {
+    color: #33b5e5 !important
   }
+
   .css-0 {
     text-align: center;
   }
-  .DayPickerInput{
-    input{
+
+  .DayPickerInput {
+    input {
       padding-left: 0.5rem;
     }
   }
-  .DayPickerInput-OverlayWrapper{
-    .DayPickerInput-Overlay{
+
+  .DayPickerInput-OverlayWrapper {
+    .DayPickerInput-Overlay {
       z-index: 99999;
     }
+  }
+
+  .active {
+    .badge {
+      background-color: white;
+      color: black !important;
+    }
+  }
+
+  .badge {
+    background-color: #6c757d;
+    color: white !important;
+    border-radius: 10px;
+    position: relative;
+    left: 0.5rem;
+    box-shadow: none;
   }
 
   .md-form {
