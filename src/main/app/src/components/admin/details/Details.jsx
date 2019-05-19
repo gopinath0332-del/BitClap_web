@@ -31,19 +31,6 @@ class Detail extends Component {
 
   }
 
-  fetchExperts(){
-    services.getExperts().then(response => {
-      const expert = response.data.find(item => this.state.order.surveyorId === item.surveyor_id);
-      this.setState({
-        experts: response.data,
-        order: {
-          ...this.state.order,
-          supervisor: expert ? expert.surveyor_name : ""
-        }
-      });
-    });
-  }
-
   fetchOrders() {
     if (this.props.isEnq) {
       services.getAdminEnquiryById(this.props.id).then(({ data }) => {
@@ -60,8 +47,6 @@ class Detail extends Component {
             od: [],
             cancellable: true
           }
-        },()=>{
-          this.fetchExperts();
         });
       }).catch(error => {
         this.setState({ loader: false, order: {} });
