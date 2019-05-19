@@ -12,6 +12,18 @@ class Projects extends Component {
   state = {
     isOpen: false,
     currImg: 0,
+    projects: []
+  }
+
+  componentDidMount() {
+    $.ajax({
+      url: "./images/projects/projects.json",
+      success: data => {
+        data.projects.length > 0 && this.setState({
+          projects: data.projects.map(item => ({ src: `./images/projects/${item}` }))
+        });
+      }
+    });
   }
 
   openImgsViewer(index, event) {
@@ -43,7 +55,7 @@ class Projects extends Component {
     });
   }
   handleClickImg() {
-    if (this.state.currImg === this.props.projects.length - 1) return
+    if (this.state.currImg === this.state.projects.length - 1) return
     this.gotoNext();
   }
   renderGallery(imgs) {
@@ -71,14 +83,13 @@ class Projects extends Component {
   }
 
   render() {
-    const imgs = this.props.projects.map(item => ({ "src": item.imgUrl }));
     return (<div className="projects-home row">
       <h2>Projects</h2>
-      {this.renderGallery(imgs)}
+      {this.renderGallery(this.state.projects)}
       <ImgsViewer
         backdropCloseable
         currImg={this.state.currImg}
-        imgs={this.props.projects.map(item => ({ "src": item.imgUrl }))}
+        imgs={this.state.projects}
         isOpen={this.state.isOpen}
         onClickImg={this.handleClickImg}
         onClickNext={this.gotoNext}
