@@ -2,7 +2,7 @@ import React, { Component, Fragment } from "react";
 import { autobind } from 'core-decorators';
 import DayPickerInput from 'react-day-picker/DayPickerInput';
 import 'react-day-picker/lib/style.css';
-
+import moment from "moment";
 
 @autobind
 class DatePicker extends Component {
@@ -11,8 +11,13 @@ class DatePicker extends Component {
     this.props.onChange && this.props.onChange(day);
   }
 
+  formatDisplayDate(date){
+    return moment(date).format("DD/MM/YYYY");
+  }
+
   render() {
     return (<DayPickerInput
+      formatDate={this.formatDisplayDate}
       dayPickerProps={{
         "fromMonth": new Date(),
         todayButton: 'Today',
@@ -30,7 +35,7 @@ class DatePicker extends Component {
 
 DatePicker.defaultProps = {
   dayPickerProps: {},
-  placeHolder: "YYYY-MM-DD"
+  placeHolder: "DD / MM / YYYY"
 };
 
 export default DatePicker;

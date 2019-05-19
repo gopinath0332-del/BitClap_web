@@ -28,7 +28,6 @@ class WorkDate extends Component {
     });
   }
   render() {
-    console.log(this.state);
     return (
       <div className="card work-date">
         <div className="card-title">
