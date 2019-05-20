@@ -367,6 +367,7 @@ class Service extends Component {
 
   render() {
     const dateStr = (this.state.selectedDate || this.defaultDate).format("DD-MM-YYYY");
+    const buttonStatus = Util.getUsername() ? false : !this.state.otp;
     return (
       <div className="service-comp">
         {
@@ -643,7 +644,7 @@ class Service extends Component {
                                 <button className="btn btn-link"
                                   onClick={() => this.stepper.previous()}>{`Previous`}</button>
                                 <button className="btn btn-success confirm-button"
-                                disabled={!this.state.otp}
+                                disabled={buttonStatus}
                                   onClick={this.placeOrder}>
                                   Confirm Enquiry
                                 </button>

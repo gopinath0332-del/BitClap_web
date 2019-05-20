@@ -85,6 +85,8 @@ class Enquiry extends Component {
         });
         this.setState({
           loader: false,
+          cancelCount: count.cancelCount,
+          newCount: count.newCount,
           queries: response.data.map(item => ({
             ...item,
             id: item.eid,
@@ -121,6 +123,8 @@ class Enquiry extends Component {
         });
         this.setState({
           loader: false,
+          cancelCount: count.cancelCount,
+          newCount: count.newCount,
           queries: response.data.map(item => ({
             ...item,
             id: item.eid,
@@ -145,7 +149,7 @@ class Enquiry extends Component {
   }
   phoneChange() {
     $(this.phone).removeClass("invalid");
-    this.setState({phone: $(this.phone).val()})
+    this.setState({ phone: $(this.phone).val() })
   }
   onOtpChange(otp) {
     this.setState({ otp });
@@ -158,7 +162,7 @@ class Enquiry extends Component {
   getQueries() {
     if (this.state.selectedMenu === CONSTANTS.orders) {
       return this.state.queries;
-    } else {
+    } else  {
       return this.state.queries.filter(item => item.status.toLowerCase() === this.state.selectedMenu);
     }
   }
