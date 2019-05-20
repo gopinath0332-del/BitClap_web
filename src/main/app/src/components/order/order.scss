@@ -277,6 +277,14 @@
       border-width: 0;
     }
   }
+
+  .step.cancelled {
+    .bs-stepper-circle {
+      background-color: red;
+      color: #fff;
+      border-width: 0;
+    }
+  }
 }
 
 
@@ -305,6 +313,14 @@
 
         &:hover {
           background-color: #fff;
+        }
+      }
+
+      &.cancelled {
+        .bs-stepper-circle {
+          background-color: red;
+          color: #fff;
+          border-width: 0;
         }
       }
     }

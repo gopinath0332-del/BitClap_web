@@ -134,46 +134,57 @@ class Panel extends Component {
           <div className="stepper-item item">
             <div className="bs-stepper" ref={c => this.stepperDom = c}>
               <div className="bs-stepper-header">
-                <div className={classnames("step",
-                  {
-                    "active": this.props.status.toLowerCase() == "placed",
-                    "completed": (this.props.status.toLowerCase() == "completed" || this.props.status.toLowerCase() == "processing" || this.props.status.toLowerCase() == "accepted")
-                  })}>
-                  <div className="step-trigger" >
-                    <span className="bs-stepper-circle"><i className="la la-info" /></span>
-                    <span className="bs-stepper-label">Placed</span>
-                  </div>
-                </div>
-                <div className="line" />
-                <div className={classnames("step",
-                  {
-                    "active": this.props.status.toLowerCase() == "accepted",
-                    "completed": (this.props.status.toLowerCase() == "completed" || this.props.status.toLowerCase() == "processing")
-                  })}>
-                  <div className="step-trigger" >
-                    <span className="bs-stepper-circle"><i className="la la-rocket" /></span>
-                    <span className="bs-stepper-label">Accepted</span>
-                  </div>
-                </div>
-                <div className="line" />
-                <div className={classnames("step",
-                  {
-                    "active": this.props.status.toLowerCase() == "processing",
-                    "completed": this.props.status.toLowerCase() == "completed"
-                  })}>
-                  <div className="step-trigger">
-                    <span className="bs-stepper-circle"><i className="la la-hourglass-2" /></span>
-                    <span className="bs-stepper-label">Processing</span>
-                  </div>
-                </div>
-                <div className="line" />
-                <div className={classnames("step",
-                  { "completed": this.props.status.toLowerCase() == "completed" })}>
-                  <div className="step-trigger">
-                    <span className="bs-stepper-circle"><i className="la la-check" /></span>
-                    <span className="bs-stepper-label">Completed</span>
-                  </div>
-                </div>
+                {
+                  (this.props.status.toLowerCase() === "cancelled" || this.props.isactive === false) ?
+                    <div className="step cancelled">
+                      <div className="step-trigger" >
+                        <span className="bs-stepper-circle"><i className="la la-close" /></span>
+                        <span className="bs-stepper-label">Cancelled</span>
+                      </div>
+                    </div> :
+                    <Fragment>
+                      <div className={classnames("step",
+                        {
+                          "active": this.props.status.toLowerCase() == "placed",
+                          "completed": (this.props.status.toLowerCase() == "completed" || this.props.status.toLowerCase() == "processing" || this.props.status.toLowerCase() == "accepted")
+                        })}>
+                        <div className="step-trigger" >
+                          <span className="bs-stepper-circle"><i className="la la-info" /></span>
+                          <span className="bs-stepper-label">Placed</span>
+                        </div>
+                      </div>
+                      <div className="line" />
+                      <div className={classnames("step",
+                        {
+                          "active": this.props.status.toLowerCase() == "accepted",
+                          "completed": (this.props.status.toLowerCase() == "completed" || this.props.status.toLowerCase() == "processing")
+                        })}>
+                        <div className="step-trigger" >
+                          <span className="bs-stepper-circle"><i className="la la-rocket" /></span>
+                          <span className="bs-stepper-label">Accepted</span>
+                        </div>
+                      </div>
+                      <div className="line" />
+                      <div className={classnames("step",
+                        {
+                          "active": this.props.status.toLowerCase() == "processing",
+                          "completed": this.props.status.toLowerCase() == "completed"
+                        })}>
+                        <div className="step-trigger">
+                          <span className="bs-stepper-circle"><i className="la la-hourglass-2" /></span>
+                          <span className="bs-stepper-label">Processing</span>
+                        </div>
+                      </div>
+                      <div className="line" />
+                      <div className={classnames("step",
+                        { "completed": this.props.status.toLowerCase() == "completed" })}>
+                        <div className="step-trigger">
+                          <span className="bs-stepper-circle"><i className="la la-check" /></span>
+                          <span className="bs-stepper-label">Completed</span>
+                        </div>
+                      </div>
+                    </Fragment>
+                }
               </div>
             </div>
           </div>
