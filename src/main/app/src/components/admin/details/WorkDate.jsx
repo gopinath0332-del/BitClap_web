@@ -11,7 +11,9 @@ class WorkDate extends Component {
   state = {
     startDate: "",
     actualDate: "",
-    completeDate: ""
+    completeDate: "",
+    orderMsg: "",
+    orderStatus: "text-success"
   }
 
   onDateChage(item, day) {
@@ -24,7 +26,13 @@ class WorkDate extends Component {
       "bookingId": this.props.id,
       "workstartdate": this.state.startDate,
       "workcompletiondate": this.state.completeDate,
-      "sctualcompletiondate": this.state.actualDate,
+      "actualcompletiondate": this.state.actualDate,
+    }).then(response => {
+      this.setState({
+        orderMsg: response.data.message,
+        orderStatus: response.data.error ? "text-danger" : "text-success"
+      });
+      this.props.fetchOrders();
     });
   }
   render() {
@@ -65,6 +73,14 @@ class WorkDate extends Component {
           </div>
           <div className="row">
             <button className="btn btn-info" onClick={this.updateBooking}>Update</button>
+            {
+              this.state.orderMsg && <span className={this.state.orderStatus}>
+                <i className={classnames("la", {
+                  "la-check-circle-o": this.state.orderStatus == "text-success",
+                  "la-times-circle": this.state.orderStatus != "text-success"
+                })} /> {this.state.orderMsg}
+              </span>
+            }
           </div>
         </div>
       </div>
