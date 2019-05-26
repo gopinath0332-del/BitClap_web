@@ -348,6 +348,9 @@ class Service extends Component {
         showOtp: false,
         otp: null
       });
+      setTimeout(()=>{
+        this.props.history.push("/cart");
+      },500);
     }).catch(error => {
       this.setState({
         workflowErrorMsg: "Failed to place order. Try again later.",

@@ -105,6 +105,7 @@ class Panel extends Component {
   }
 
   render() {
+    console.log(this.props.status);
     return (<div className="panel panel-default card">
       <div className="panel-heading">
         <div className="left-menu">
@@ -200,7 +201,8 @@ class Panel extends Component {
       <div className="panel-body">
         <div className="left-content">
           <div className="item">
-            <LazyLoadImage className="order-img" src={`./images/${this.props.url}`} />
+            <LazyLoadImage className="order-img"
+            src={`./images/${this.props.url}`}/>
           </div>
           <div className="item">
             <div className="item-content">
