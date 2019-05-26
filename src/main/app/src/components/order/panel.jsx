@@ -233,7 +233,7 @@ class Panel extends Component {
             }
             <div className="item-content">
               <span className="label">Expert Name: </span>
-              <span className="label-data">{this.props.supervisor ? this.props.supervisor : "Not Assigned"}</span>
+              <span className="label-data">{(this.props.surveyorName || this.props.supervisor) ? (this.props.surveyorName || this.props.supervisor) : "Not Assigned"}</span>
             </div>
 
 
@@ -252,7 +252,7 @@ class Panel extends Component {
           {
             this.props.status.toLowerCase() !== "placed" &&
             <div className="item">
-              <span className="label"> Confirmed Date: </span>
+              <span className="label"> Confirmed Booking Date: </span>
               <span className="label-data">{this.props.confirmDate}</span>
             </div>
           }
@@ -275,7 +275,7 @@ class Panel extends Component {
             </div>
           }
           {
-            this.props.status.toLowerCase() === "placed" &&
+            (this.props.status.toLowerCase() === "placed" || this.props.status.toLowerCase() === "accepted") &&
             <div className="item">
               {
                 this.state.orderMsg && <span className={this.state.orderStatus}>
