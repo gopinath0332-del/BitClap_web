@@ -217,7 +217,7 @@ class Enquiry extends Component {
         </div>
       }
       {
-        (!this.state.loader && Util.getUsername()) &&
+        (!this.state.loader && (Util.getUsername() || Util.getAdminLogin())) &&
         <div className="content">
           <div className="col col-md-2">
             <div className="menu-item card">

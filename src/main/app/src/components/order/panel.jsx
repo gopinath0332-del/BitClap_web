@@ -94,8 +94,14 @@ class Panel extends Component {
 
   onReview() {
     this.setState({
-      showFeedback: !this.state.showFeedback
+      showFeedback: true
     });
+  }
+
+  closeReview() {
+    this.setState({
+      showFeedback: false
+    })
   }
 
   render() {
@@ -123,12 +129,13 @@ class Panel extends Component {
               <button className="btn btn-link" onClick={this.onOrder}>Order Details</button>
             </div>
           }
-
-          <div className="item">
-            <div className="order-title">Appointment Date</div>
-            <div className="order-label">{this.props.appointment_date}</div>
-          </div>
-
+          {
+            this.props.appointment_date &&
+            <div className="item">
+              <div className="order-title">Appointment Date</div>
+              <div className="order-label">{this.props.appointment_date}</div>
+            </div>
+          }
         </div>
         <div className="right-menu">
           <div className="stepper-item item">
@@ -260,7 +267,7 @@ class Panel extends Component {
             </div>
           }
           {
-            (this.props.status.toLowerCase() === "completed" && this.props.rating == 0) &&
+            (this.props.status.toLowerCase() === "completed") &&
             <div className="item">
               <button className="btn btn-link" onClick={this.onReview}>Write Review</button>
             </div>
@@ -303,7 +310,7 @@ class Panel extends Component {
             this.state.showFeedback &&
             <Feedback {...this.props}
               refreshOrders={this.props.refreshOrders}
-              onClose={this.onReview} />
+              onClose={this.closeReview} />
           }
 
         </div>

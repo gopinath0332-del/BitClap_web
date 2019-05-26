@@ -43,10 +43,13 @@ class Feedback extends Component {
         id: this.props.id,
         comment: $("#feebackComments").val()
       }).then(response => {
+        $(this.modalDom).modal("hide");
         this.props.onClose();
         this.props.refreshOrders();
       }).catch(error => {
-        console.error("Error in sending feedback ", error);
+        $(this.modalDom).modal("hide");
+        this.props.onClose();
+        this.props.refreshOrders();
       });
     }
   }
