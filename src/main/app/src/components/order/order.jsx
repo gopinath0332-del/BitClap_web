@@ -211,6 +211,7 @@ class Order extends Component {
                   {
                     orders.map(item => (<Panel {...item}
                       isAdmin={this.props.isAdmin}
+                      isOrder
                       onOrderDetail={this.onOrderDetail}
                       refreshOrders={this.fetchOrders}
                       updateOrder={this.props.updateOrder}

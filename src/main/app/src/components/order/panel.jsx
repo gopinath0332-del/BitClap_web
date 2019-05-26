@@ -105,7 +105,6 @@ class Panel extends Component {
   }
 
   render() {
-    console.log(this.props.status);
     return (<div className="panel panel-default card">
       <div className="panel-heading">
         <div className="left-menu">
@@ -131,10 +130,17 @@ class Panel extends Component {
             </div>
           }
           {
-            this.props.appointment_date &&
+            this.props.aDate &&
             <div className="item">
               <div className="order-title">Appointment Date</div>
-              <div className="order-label">{this.props.appointment_date}</div>
+              <div className="order-label">{this.props.aDate}</div>
+            </div>
+          }
+          {
+            this.props.eTime &&
+            <div className="item">
+              <div className="order-title">Appointment Time</div>
+              <div className="order-label">{this.props.eTime}</div>
             </div>
           }
         </div>
@@ -202,7 +208,7 @@ class Panel extends Component {
         <div className="left-content">
           <div className="item">
             <LazyLoadImage className="order-img"
-            src={`./images/${this.props.url}`}/>
+              src={`./images/${this.props.url}`} />
           </div>
           <div className="item">
             <div className="item-content">
@@ -250,9 +256,9 @@ class Panel extends Component {
             */
           }
           {
-            this.props.status.toLowerCase() !== "placed" &&
+            (this.props.isOrder) &&
             <div className="item">
-              <span className="label"> Confirmed Booking Date: </span>
+              <span className="label"> Confirmed Date: </span>
               <span className="label-data">{this.props.confirmDate}</span>
             </div>
           }
@@ -320,5 +326,9 @@ class Panel extends Component {
     </div>);
   }
 }
+
+Panel.defaultProps = {
+  isOrder: false
+};
 
 export default withRouter(Panel);
