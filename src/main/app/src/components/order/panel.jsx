@@ -275,7 +275,7 @@ class Panel extends Component {
             </div>
           }
           {
-            (this.props.status.toLowerCase() === "completed") &&
+            (this.props.status.toLowerCase() === "completed" && !this.props.isAdmin) &&
             <div className="item">
               <button className="btn btn-link" onClick={this.onReview}>Write Review</button>
             </div>
