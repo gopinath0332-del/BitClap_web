@@ -269,7 +269,7 @@ class Panel extends Component {
             </div>
           }
           {
-            (this.props.status.toLowerCase() !== "completed" && this.props.status.toLowerCase() !== "placed" && this.props.isAdmin) &&
+            (this.props.status.toLowerCase() !== "completed" && this.props.status.toLowerCase() !== "placed" && this.props.status.toLowerCase() !== "accepted" && this.props.isAdmin) &&
             <div className="item">
               <button className="btn btn-primary" onClick={this.redirectUpdateOrder}>Update</button>
             </div>
