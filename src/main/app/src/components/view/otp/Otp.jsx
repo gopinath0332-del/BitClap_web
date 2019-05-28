@@ -58,7 +58,7 @@ class OTP extends Component {
             inputStyle={{ width: "2rem", height: "2rem" }}
             separator={<span>-</span>}
           />
-          <button className="btn btn-primary otp-btn" onClick={this.fetchOtp}>OTP</button>
+          <button className="btn btn-primary otp-btn" onClick={this.fetchOtp}>Get OTP</button>
         </div>
         {
           this.state.showMsg &&

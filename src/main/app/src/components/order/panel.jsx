@@ -175,7 +175,7 @@ class Panel extends Component {
                         })}>
                         <div className="step-trigger" >
                           <span className="bs-stepper-circle"><i className="la la-rocket" /></span>
-                          <span className="bs-stepper-label">Accepted</span>
+                          <span className="bs-stepper-label">Surveyor visit</span>
                         </div>
                       </div>
                       <div className="line" />
@@ -212,7 +212,7 @@ class Panel extends Component {
           </div>
           <div className="item">
             <div className="item-content">
-              <label className="label-title">Requirements:</label>
+              <label className="label-title">{this.props.service_name || this.props.service.sname} Requirements:</label>
               <ul>
                 {this.props.description && this.props.description.split("##").map(item => (
                   <li>{item}</li>))}
@@ -302,12 +302,17 @@ class Panel extends Component {
                       <button className="btn btn-danger" onClick={this.cancelOrder}>Cancel Booking</button>
                     </div> :
                     <Fragment>
-                      <button className="btn btn-link" onClick={this.collectCancelReason}>Cancel</button>
                       {
-                        this.props.isAdmin && <button className="btn btn-primary" onClick={this.redirectUpdateOrder}>Update</button>
-                      }
+                        !this.props.isOrder &&
+                        <Fragment>
+                          <button className="btn btn-link" onClick={this.collectCancelReason}>Cancel</button>
+                          {
+                            this.props.isAdmin && <button className="btn btn-primary" onClick={this.redirectUpdateOrder}>Update</button>
+                          }
 
-                      <button className="btn btn-info" onClick={this.confirmBooking}>Confirm Booking</button>
+                          <button className="btn btn-info" onClick={this.confirmBooking}>Confirm Booking</button>
+                        </Fragment>
+                      }
                     </Fragment>
                 }
               </div>
