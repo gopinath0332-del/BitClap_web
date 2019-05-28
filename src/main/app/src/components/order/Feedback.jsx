@@ -40,7 +40,6 @@ class Feedback extends Component {
         wstarttime: startTime,
         wendtime: completedTime,
         qow: quality,
-        id: this.props.id,
         comment: $("#feebackComments").val()
       }).then(response => {
         $(this.modalDom).modal("hide");
