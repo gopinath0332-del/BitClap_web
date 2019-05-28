@@ -391,7 +391,7 @@ class Service extends Component {
                   <div className="desc-layout">
                     <div className="card service-desc">
                       <div className="card-body">
-                        <h5 className="card-title"> How it works? / Description</h5>
+                        {/* <h5 className="card-title"> How it works? / Description</h5> */}
                         <p className="card-text">
                           {`${this.props.service.pdesc}`.substring(0, this.descCharLength)}
                           {
@@ -401,6 +401,11 @@ class Service extends Component {
                             this.state.showDesc && <Fragment>{`${this.props.service.pdesc}`.substring((this.descCharLength + 1))} <a onClick={this.showDesc}>less</a> </Fragment>
                           }
                         </p>
+                      </div>
+                    </div>
+                    <div className="card how-works">
+                      <div className="card-body">
+                        <h5 className="card-title"> How it works? / Description</h5>
                       </div>
                     </div>
                     {/* <div className="serice-info">
@@ -662,7 +667,7 @@ class Service extends Component {
                 <div className="row-layout">
                   <div className="tabs">
                     <nav className="nav nav-tabs card">
-                      {(this.props.service.projects && this.props.service.projects.length > 0) &&
+                      {(this.props.service.project && this.props.service.project.length > 0) &&
                         <a onClick={this.onTabSelect.bind(this, "projects")}
                           className={classNames("nav-item nav-link", {
                             "active": this.state.selectedTab === "projects"
@@ -687,9 +692,9 @@ class Service extends Component {
                     <div className="tab-content">
                       <div className="tab-gap" />
                       {
-                        (this.props.service.projects && this.props.service.projects.length) &&
+                        (this.props.service.project && this.props.service.project.length) &&
                         <div className="tab-pane active show card" id="projects-pane">
-                          <Projects items={this.props.service.projects || []} />
+                          <Projects items={this.props.service.project || []} />
                         </div>
                       }
 

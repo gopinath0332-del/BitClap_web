@@ -8,9 +8,9 @@ class Review extends Component {
       <div key={index} className="col-lg-4 col-sm-6 portfolio-item review-item">
         <div className="col col-sm-12 review-user">
           {/* <i className="fa fa-user user-icon"/> */}
-          <span className="user-letter">{item.sname.substring(0, 2)}</span>
+          <span className="user-letter">{item.userName.substring(0, 2)}</span>
           <div className="review-block-name">
-            <a href="#">{item.sname}</a>
+            <a href="#">{item.userName}</a>
             <div className="review-block-date">{item.rdate}</div>
           </div>
         </div>
