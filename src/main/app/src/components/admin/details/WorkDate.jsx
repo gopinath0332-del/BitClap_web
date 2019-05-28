@@ -22,12 +22,14 @@ class WorkDate extends Component {
     });
   }
   updateBooking() {
-    service.updateBooking({
+    const payload ={
       "bookingId": this.props.id,
       "workstartdate": this.state.startDate,
       "workcompletiondate": this.state.completeDate,
       "actualcompletiondate": this.state.actualDate,
-    }).then(response => {
+      "siteAddress": this.siteAddress.value | ""
+    };
+    service.updateBooking(payload).then(response => {
       this.setState({
         orderMsg: response.data.message,
         orderStatus: response.data.error ? "text-danger" : "text-success"
@@ -68,6 +70,16 @@ class WorkDate extends Component {
                 <textarea className="md-textarea form-control"
                   rows="3"
                   ref={c => this.delayComments = c} />
+              </div>
+            </div>
+          </div>
+          <div className="row">
+            <div className="col col-md-12">
+              <div className="md-form">
+                <label>Site Address</label>
+                <textarea className="md-textarea form-control"
+                  rows="3"
+                  ref={c => this.siteAddress = c} />
               </div>
             </div>
           </div>
