@@ -348,9 +348,9 @@ class Service extends Component {
         showOtp: false,
         otp: null
       });
-      setTimeout(()=>{
+      setTimeout(() => {
         this.props.history.push("/cart");
-      },500);
+      }, 500);
     }).catch(error => {
       this.setState({
         workflowErrorMsg: "Failed to place order. Try again later.",
@@ -381,7 +381,11 @@ class Service extends Component {
                 <div className="banner-wrapper">
                   <div className="service-title-block text-white text-center">
                     <h1>{this.props.service.sname}</h1>
-                    <p>{this.props.service.sdesc}</p>
+                    <p>
+                      <ul>{this.props.service.sdesc &&
+                        this.props.service.sdesc
+                          .split(Util.appDelimiter)
+                          .map((item, index) => (<li key={index}>{item}</li>))}</ul></p>
                   </div>
                 </div>
               </div>
@@ -435,7 +439,11 @@ class Service extends Component {
                       <h4>Book Appointment</h4>
                       <div id="stepper1" className="bs-stepper">
                         <div className="bs-stepper-header">
-                          <div className={classNames("step", { "completed": this.state.step > 0 })} data-target="#booking-detail">
+                          <div className={classNames("step",
+                            {
+                              "completed": this.state.step > 0,
+                              "first": this.state.step === 0
+                            })} data-target="#booking-detail">
                             <button className="step-trigger">
                               <span className="bs-stepper-circle">
                                 <i className="la la-cart-plus" />
@@ -530,12 +538,14 @@ class Service extends Component {
                             <div className="booking-info">
                               <div className={classNames("booking-contact")}>
                                 <div className="col col-md-12 appointment-details">
-                                  <div className="col col-md-4 date-holder" ref={c => this.dateHolder = c}>
-                                    <label>Date: </label>
+                                  <div className="col col-md-5 date-holder" ref={c => this.dateHolder = c}>
+                                    <label>Appointment Date: </label>
                                     <DatePicker onChange={this.handleDateChange} />
                                   </div>
                                   <div className="col col-md-7 time-clm">
-                                    <label>Time:</label>
+                                    <label>Appointment Time:
+                                      <span className="mandatory">*</span>
+                                    </label>
                                     <div className="col col-md-8">
                                       <Select options={this.timingOptions}
                                         isSearchable={false}
@@ -556,7 +566,9 @@ class Service extends Component {
                                           value={this.state.fullname}
                                           id="fullname"
                                           ref={c => this.fullname = c} />
-                                        <label className={classNames({ "active": this.state.fullname })}>Fullname</label>
+                                        <label className={classNames({ "active": this.state.fullname })}>Fullname
+                                        <span className="mandatory">*</span>
+                                        </label>
                                       </div>
                                     </div>
                                     <div className="col col-md-4">
@@ -566,7 +578,9 @@ class Service extends Component {
                                           value={this.state.phone}
                                           id="phone"
                                           ref={c => this.phone = c} />
-                                        <label className={classNames({ "active": this.state.phone })}>Phone</label>
+                                        <label className={classNames({ "active": this.state.phone })}>Phone
+                                        <span className="mandatory">*</span>
+                                        </label>
                                       </div>
                                     </div>
                                     <div className="col col-md-4">
@@ -652,7 +666,7 @@ class Service extends Component {
                                 <button className="btn btn-link"
                                   onClick={() => this.stepper.previous()}>{`Previous`}</button>
                                 <button className="btn btn-success confirm-button"
-                                disabled={buttonStatus}
+                                  disabled={buttonStatus}
                                   onClick={this.placeOrder}>
                                   Confirm Enquiry
                                 </button>
@@ -688,6 +702,10 @@ class Service extends Component {
                             "active": this.state.selectedTab === "reviews"
                           })}>Reviews</a>
                       }
+                      <a onClick={this.onTabSelect.bind(this, "whyBitclap")}
+                        className={classNames("nav-item nav-link", {
+                          "active": this.state.selectedTab === "whyBitclap"
+                        })}>Why Bitclap</a>
                     </nav>
                     <div className="tab-content">
                       <div className="tab-gap" />
