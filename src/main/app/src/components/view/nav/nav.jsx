@@ -62,6 +62,10 @@ class Navigation extends Component {
     }
   }
 
+  onEdit(){
+    this.openLoginModal();
+  }
+
   logout() {
     this.props.dispatch(actions.clearLogin());
     this.props.history.push("/");
@@ -121,6 +125,7 @@ class Navigation extends Component {
                             {this.props.username}
                           </a>
                           <div className="dropdown-menu dropdown-menu-right" aria-labelledby="navBarUsernameOptions">
+                            <a className="dropdown-item" onClick={this.onEdit}>Edit Profile</a>
                             <a className="dropdown-item" onClick={this.logout}>Log Out</a>
                           </div>
 
@@ -160,7 +165,6 @@ class Navigation extends Component {
                           </a>
                         </li>
                       </Fragment>
-
                     }
                   </Fragment>
               }

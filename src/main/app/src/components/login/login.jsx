@@ -10,7 +10,7 @@ import * as actions from "../../app/actions";
 
 import Singup from "./signup";
 import Otp from '../view/otp/Otp';
-import { StyleSheet } from 'aphrodite/no-important';
+import Util from '../../app/utilities';
 
 const LOGIN = "login";
 const SIGNUP = "signup";
@@ -43,6 +43,14 @@ class Login extends Component {
         view: LOGIN
       });
     });
+  }
+
+  componentDidUpdate(){
+    if(Util.getUsername() && this.state.view != SIGNUP){
+      this.setState({
+        view: SIGNUP
+      });
+    }
   }
 
   toggleView() {
