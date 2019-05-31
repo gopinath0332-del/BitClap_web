@@ -2,6 +2,7 @@ import React, { Component } from "react";
 import { withRouter } from "react-router-dom";
 import classnames from "classnames";
 import { LazyLoadImage } from 'react-lazy-load-image-component';
+import Util from '../../app/utilities';
 
 class Header extends Component {
   render() {
@@ -24,7 +25,13 @@ class Header extends Component {
                   />
                   <div className="carousel-caption d-none d-md-block">
                     <h3 className="title">{item.sname}</h3>
-                    <p className="desc">{item.sdesc}</p>
+                    <p className="desc">
+                      <ul>
+                        {item.sdesc
+                          .split(Util.appDelimiter)
+                          .map((item, index) => (<li key={index}>{item}</li>))}
+                      </ul>
+                    </p>
                   </div>
                 </div>
               ))

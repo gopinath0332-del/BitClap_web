@@ -1,5 +1,7 @@
 export default class Util {
 
+  static appDelimiter = "#@#";
+
   /**
    * App base url
    */
