@@ -15,7 +15,14 @@ class Portfolios extends Component {
           this.props.services.map((item, index) => (
             <div key={index} className="col-lg-4 col-sm-6 portfolio-item">
               <div className="shadow card h-100">
-                <div className="view overlay">
+                <div className="view overlay box">
+                  {
+                    item.marketInfo &&
+                    <div className="ribbon">
+                      <span>{item.marketInfo}</span>
+                    </div>
+                  }
+
                   {/* <img className="card-img-top" src={`./images/${item.imgsmall}`} alt="Card image cap" /> */}
                   <LazyLoadImage className="card-img-top"
                     src={`./images/${item.imgsmall}`}
