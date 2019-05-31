@@ -74,11 +74,11 @@ class Navigation extends Component {
     setTimeout(() => window.location.reload(), 10);
   }
 
-  redirectAdminCart(){
+  redirectAdminCart() {
     this.props.history.push("/admin-cart");
   }
 
-  redirectAdminOrders(){
+  redirectAdminOrders() {
     this.props.history.push("/admin");
   }
 
@@ -106,7 +106,9 @@ class Navigation extends Component {
                         onClick={this.openOrders}>Orders</a>
                     </li>
                     <li className="nav-item">
+
                       <a className="nav-link cart-link" onClick={this.redirectCart}>
+                        <label>Enquiry</label>
                         <span>{Util.getEnquiryCount()}</span>
                         <i className="fa fa-shopping-cart cart-icon" />
                       </a>
@@ -128,6 +130,10 @@ class Navigation extends Component {
                             onClick={this.openLoginModal}>Login/Signup</a>
                         </li>
                     }
+                    <li className="nav-item">
+                      <a className="nav-link"
+                        data-toggle="modal">Help</a>
+                    </li>
                   </Fragment> :
                   <Fragment>
                     {

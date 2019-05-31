@@ -5,9 +5,10 @@
   }
 
   .navbar-nav {
-    .nav-item{
+    .nav-item {
       padding-right: 0.8rem;
     }
+
     .nav-item.dropdown {
       .dropdown-menu {
         .dropdown-item {
@@ -21,6 +22,12 @@
     .cart-link {
       padding: 0;
       padding-right: 0.5rem;
+
+      label {
+        margin: 0;
+        position: relative;
+        bottom: 9px;
+      }
 
       span {
         position: relative;
