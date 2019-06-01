@@ -7,6 +7,7 @@ import "./nav.scss";
 import * as actions from "../../../app/actions";
 import Login from "../../login/login";
 import Util from "../../../app/utilities";
+import DropDown from '../dropdown/Dropdown';
 
 @connect((store) => {
   return {
@@ -21,7 +22,14 @@ class Navigation extends Component {
   constructor(args) {
     super(args);
     this.state = {
-      isAdmin: this.props.location.pathname === "/login" || Util.getAdminLogin() != null
+      isAdmin: this.props.location.pathname === "/login" || Util.getAdminLogin() != null,
+      location: [{
+        label: "Chennai",
+        value: "Chennai"
+      }, {
+        label: "Coimbatore",
+        value: "Coimbatore"
+      }]
     };
   }
 
@@ -62,7 +70,7 @@ class Navigation extends Component {
     }
   }
 
-  onEdit(){
+  onEdit() {
     this.openLoginModal();
   }
 
@@ -102,6 +110,14 @@ class Navigation extends Component {
               {
                 !this.state.isAdmin ?
                   <Fragment>
+                    <li className="nav-link location-link">
+                      <DropDown options={this.state.location}
+                        isSearchable={false}
+                        isClearable={false}
+                        isDisabled={false}
+                        placeholder="Location.."
+                        defaultValue={this.state.location[0]} />
+                    </li>
                     <li className="nav-item">
                       <a className="nav-link" onClick={this.onHome}>Home</a>
                     </li>

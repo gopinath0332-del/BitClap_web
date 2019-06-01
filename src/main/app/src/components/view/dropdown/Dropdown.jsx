@@ -14,7 +14,7 @@ class DropDown extends Component {
     };
   }
 
-  UNSAFE_componentWillReceiveProps(nextProps){
+  UNSAFE_componentWillReceiveProps(nextProps) {
     this.setState({
       value: nextProps.value
     });
@@ -31,11 +31,12 @@ class DropDown extends Component {
     const { value,
       isMulti = false,
       clear = false,
-      isClearable=true,
+      isClearable = true,
       closeMenuOnSelect = true,
       placeholder = "Select....",
       isLoading = false,
-      isDisabled=true,
+      isDisabled = true,
+      defaultValue = null,
       options = []
     } = this.props;
     let selectedValue = this.state.value ? this.state.value : value;
@@ -52,6 +53,7 @@ class DropDown extends Component {
       isLoading,
       isDisabled,
       options,
+      defaultValue,
       onChange: this.onSelectChange
     };
   }
@@ -59,7 +61,7 @@ class DropDown extends Component {
     this.props.onChange && this.props.onChange(value);
   }
   render() {
-    const props =this.getProps();
+    const props = this.getProps();
     return (
       <div className={this.props.className} style={{ width: this.props.controlWidth || "auto" }} title={props.value ? props.value.label : ""}>
         {

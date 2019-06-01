@@ -5,6 +5,12 @@
   }
 
   .navbar-nav {
+    .location-link{
+      width: 300px;
+      div{
+        color: #000;
+      }
+    }
     .nav-item {
       padding-right: 0.8rem;
     }
