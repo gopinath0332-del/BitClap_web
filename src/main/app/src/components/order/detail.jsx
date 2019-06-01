@@ -31,7 +31,7 @@ class OrderDetail extends Component {
         <div className="order-content card">
           <div className="order-title">
             <i className="la la-long-arrow-left" onClick={this.props.onBack} />
-            <h4 className="detail-title">Booking Detail</h4>
+            <h4 className="detail-title">Order Detail</h4>
           </div>
           {
             this.state.loader ?
@@ -57,11 +57,11 @@ class OrderDetail extends Component {
                   </div>
                   <div className="row col col-md-12">
                     <label className="col col-md-6">Start Date:</label>
-                    <div>{this.state.detail.placedOn}</div>
+                    <div>{this.state.detail.startDate}</div>
                   </div>
                   <div className="row col col-md-12">
                     <label className="col col-md-6">Confirmed Date:</label>
-                    <div>{this.state.detail.startDate}</div>
+                    <div>{this.state.detail.cDate}</div>
                   </div>
                   <div className="row col col-md-12">
                     <label className="col col-md-6">Expert Name:</label>
@@ -69,11 +69,11 @@ class OrderDetail extends Component {
                   </div>
                   <div className="row col col-md-12">
                     <label className="col col-md-6">Expected Date Completion:</label>
-                    <div>{this.state.detail.eta}</div>
+                    <div>{this.state.detail.workcompletiondate}</div>
                   </div>
                   <div className="row col col-md-12">
                     <label className="col col-md-6">Job Description:</label>
-                    <div>{this.state.detail.jobDesc}</div>
+                    <div>{this.state.detail.description}</div>
                   </div>
                   <div className="row col col-md-12">
                     <label className="col col-md-6">Address:</label>

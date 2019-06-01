@@ -33,7 +33,7 @@ class Info extends Component {
     return (<div className="order-info card">
       <div className="order-title card-title">
         <i className="la la-long-arrow-left" onClick={this.props.onBack} />
-        <h4 className="detail-title">Order Info {`- #${this.props.id}`}</h4>
+        <h4 className="detail-title">Order Info {`- #${this.props.orderId || ""}`}</h4>
       </div>
       <div className="card-body">
         <div className="col col-md-12">
@@ -43,7 +43,7 @@ class Info extends Component {
               <div>{this.props.clientName}</div>
             </div>
             <div className="col col-md-6">
-              <label> Booking Date: </label>
+              <label> Order Date: </label>
               <div>{this.props.placedOn}</div>
             </div>
           </div>
@@ -54,7 +54,7 @@ class Info extends Component {
             </div>
             <div className="col col-md-6">
               <label> Customer Remarks: </label>
-              <div>{this.props.description}</div>
+              <div>{this.props.description || this.props.enquiry_desc}</div>
             </div>
           </div>
           <div className="row">

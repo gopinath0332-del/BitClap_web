@@ -34,7 +34,8 @@ class Login extends Component {
     loginValidtion: "",
     fetchOtp: false,
     loginMsg: null,
-    otp: ""
+    otp: "",
+    isLogin: false
   };
 
   componentDidMount() {
@@ -46,7 +47,7 @@ class Login extends Component {
   }
 
   componentDidUpdate(){
-    if(Util.getUsername() && this.state.view != SIGNUP){
+    if(Util.getUsername() && this.state.view != SIGNUP && !this.state.isLogin){
       this.setState({
         view: SIGNUP
       });
@@ -116,7 +117,8 @@ class Login extends Component {
         ecount: data.ecount
       }));
       data.userProfile && this.props.dispatch(actions.setUserDetails(data.userProfile));
-      this.setState({ loginMsg: "Login Success!" });
+      $("#loginWindow").modal("hide");
+      this.setState({ loginMsg: "Login Success!", isLogin: true });
       if (redirectUrl) {
         $("#loginWindow").removeAttr("redirect");
         this.props.history.push(redirectUrl);
