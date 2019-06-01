@@ -11,12 +11,43 @@ header {
     background-size: cover;
 
     .carousel-caption {
+      position: absolute;
+      right: 0;
+      bottom: 9px;
+      left: 0;
+      z-index: 10;
+      padding-top: 0;
+      padding-bottom: 0;
+      color: #fff;
+      text-align: center;
+      background-color: rgba(0, 0, 0, .3);
+      height: 100%;
+      width: 100%;
+
+      .caption-content {
+        position: absolute;
+        bottom: 2rem;
+        text-align: center;
+        width: 100%;
+      }
+
       .title {
         color: $carousel-text-color;
+        font-weight: 500;
+        color: #fff;
       }
 
       .desc {
         color: $carousel-text-color;
+        font-weight: 350;
+        color: #FFF;
+
+        ul {
+          text-align: center;
+          width: 450px;
+          margin-left: auto;
+          margin-right: auto;
+        }
       }
     }
   }

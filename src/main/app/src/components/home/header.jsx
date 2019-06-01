@@ -24,14 +24,16 @@ class Header extends Component {
                     src={`./images/${item.bannerUrl}`}
                   />
                   <div className="carousel-caption d-none d-md-block">
-                    <h3 className="title">{item.sname}</h3>
-                    <p className="desc">
-                      <ul>
-                        {item.sdesc
-                          .split(Util.appDelimiter)
-                          .map((item, index) => (<li key={index}>{item}</li>))}
-                      </ul>
-                    </p>
+                    <div className="caption-content">
+                      <h3 className="title">{item.sname}</h3>
+                      <p className="desc">
+                        <ul>
+                          {item.sdesc
+                            .split(Util.appDelimiter)
+                            .map((item, index) => (<li key={index}>{item}</li>))}
+                        </ul>
+                      </p>
+                    </div>
                   </div>
                 </div>
               ))
