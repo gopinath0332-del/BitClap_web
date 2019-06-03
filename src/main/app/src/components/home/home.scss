@@ -1,9 +1,25 @@
 $carousel-text-color: #000;
 
 header {
-  .carousel-inner{
+  .carousel-indicators {
+    margin-bottom: 0;
+  }
+
+  .carousel-inner {
     top: 0.9rem;
   }
+
+  .marker-info {
+    text-align: left;
+    font-size: 1.4rem;
+    margin-left: 1rem;
+
+    .la-money {
+      margin-right: 5px;
+      font-size: 2rem;
+    }
+  }
+
   .carousel-item {
     height: 45vh;
     min-height: 300px;
@@ -53,7 +69,8 @@ header {
           margin-left: auto;
           margin-right: auto;
           padding-left: 5rem;
-          li{
+
+          li {
             text-align: left;
           }
         }
@@ -64,6 +81,16 @@ header {
 
 .portfolio-item {
   .card {
+    .market-info {
+      font-size: 12px;
+      color: #388e3c;
+
+      .la-money {
+        font-size: 20px;
+        margin-right: 5px;
+      }
+    }
+
     .view {
       box-shadow: 0 5px 5px 0 rgba(0, 0, 0, .18), 0 4px 10px 0 rgba(0, 0, 0, .15);
       -webkit-box-shadow: 0 5px 5px 0 rgba(0, 0, 0, .18), 0 4px 10px 0 rgba(0, 0, 0, .15);

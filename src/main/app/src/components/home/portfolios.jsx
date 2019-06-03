@@ -17,11 +17,12 @@ class Portfolios extends Component {
             <div key={index} className="col-lg-4 col-sm-6 portfolio-item">
               <div className="shadow card h-100">
                 <div className="view overlay box">
-                  {
+                  { /*
                     item.marketInfo &&
                     <div className="ribbon">
                       <span>{item.marketInfo}</span>
                     </div>
+                    */
                   }
 
                   {/* <img className="card-img-top" src={`./images/${item.imgsmall}`} alt="Card image cap" /> */}
@@ -35,6 +36,11 @@ class Portfolios extends Component {
                 <div className="card-body">
                   <h4 className="card-title">
                     <a onClick={this.onRedirect.bind(this, item.sid)}>{item.sname}</a>
+                    {
+                      item.marketInfo &&
+                      <span className="market-info">
+                        - <i className="la-money la" />{item.marketInfo}</span>
+                    }
                   </h4>
                   <p className="card-text">{
                     item.description.split(Util.appDelimiter).length > 1 ?

@@ -39,6 +39,13 @@ class Header extends Component {
                         }
 
                       </p>
+                      {
+                        item.marketInfo &&
+                        <div className="marker-info">
+                          <i className="la la-money" />
+                          {item.marketInfo}
+                        </div>
+                      }
                     </div>
                   </div>
                 </div>
