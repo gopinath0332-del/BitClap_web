@@ -44,9 +44,13 @@ header {
 
         ul {
           text-align: center;
-          width: 450px;
+          width: 350px;
           margin-left: auto;
           margin-right: auto;
+          padding-left: 5rem;
+          li{
+            text-align: left;
+          }
         }
       }
     }

@@ -27,11 +27,17 @@ class Header extends Component {
                     <div className="caption-content">
                       <h3 className="title">{item.sname}</h3>
                       <p className="desc">
-                        <ul>
-                          {item.sdesc
-                            .split(Util.appDelimiter)
-                            .map((item, index) => (<li key={index}>{item}</li>))}
-                        </ul>
+                        {
+                          item.sdesc
+                            .split(Util.appDelimiter).length > 1 ?
+                            <ul>
+                              {item.sdesc
+                                .split(Util.appDelimiter)
+                                .map((item, index) => (<li key={index}>{item}</li>))}
+                            </ul> :
+                            item.sdesc
+                        }
+
                       </p>
                     </div>
                   </div>
