@@ -81,7 +81,7 @@ class OrderDetail extends Component {
                   </div>
                   <div className="row col col-md-12">
                     <label className="col col-md-6">Address:</label>
-                    <div>{this.state.detail.deliveryAddres}</div>
+                    <div>{this.state.detail.up.address}</div>
                   </div>
                   <div className="row col col-md-12">
                     <label className="col col-md-6">Customer Remarks:</label>

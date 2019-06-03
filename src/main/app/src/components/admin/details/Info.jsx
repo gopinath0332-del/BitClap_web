@@ -60,7 +60,7 @@ class Info extends Component {
           <div className="row">
             <div className="col col-md-16">
               <label>Address: </label>
-              <div>{this.props.deliveryAddres}</div>
+              <div>{this.props.up.address}</div>
             </div>
             <div className="col col-md-16">
               <label>Expert: </label>
