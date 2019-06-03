@@ -16,9 +16,6 @@ class Portfolios extends Component {
           this.props.services.map((item, index) => (
             <div key={index} className="col-lg-4 col-sm-6 portfolio-item">
               <div className="shadow card h-100">
-                {
-                  console.log(item.description.split(Util.appDelimiter))
-                }
                 <div className="view overlay box">
                   {
                     item.marketInfo &&
