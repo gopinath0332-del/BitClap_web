@@ -231,7 +231,7 @@ class Service extends Component {
     this.setState({ selectedTab });
     const selector = `#${selectedTab}-pane`;
     $('html,body').animate({
-      scrollTop: ($(selector).offset().top - 105)
+      scrollTop: ($(selector).offset().top - 118)
     },
       'slow');
   }

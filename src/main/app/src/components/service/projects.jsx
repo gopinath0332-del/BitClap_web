@@ -11,12 +11,16 @@ class Projects extends Component {
             <p>{item.customer}</p>
           </div>
           <div>
-            <h5>Booked On</h5>
-            <p>{item.bookedOn}</p>
+            <h5>Requirement</h5>
+            <p>{item.description}</p>
+          </div>
+          <div>
+            <h5>Completed On</h5>
+            <p>{item.completionDate}</p>
           </div>
           <div>
             <h5>Expert</h5>
-            <p>{item.expert}</p>
+            <p>{item.surveyorName}</p>
           </div>
         </div>
       </div>
