@@ -31,7 +31,11 @@ class OrderDetail extends Component {
         <div className="order-content card">
           <div className="order-title">
             <i className="la la-long-arrow-left" onClick={this.props.onBack} />
-            <h4 className="detail-title">Order Detail</h4>
+            <h4 className="detail-title">Order Detail {
+              this.state.detail.orderId && <span>
+                - #{this.state.detail.orderId}
+              </span>
+            }</h4>
           </div>
           {
             this.state.loader ?
@@ -44,8 +48,8 @@ class OrderDetail extends Component {
               <div className="col col-md-12 booking-detail">
                 <div className="col col-md-7">
                   <div className="row col col-md-12">
-                    <label className="col col-md-6">Booking ID:</label>
-                    <div>{this.state.detail.id}</div>
+                    <label className="col col-md-6">Order ID:</label>
+                    <div>{this.state.detail.orderId}</div>
                   </div>
                   <div className="row col col-md-12">
                     <label className="col col-md-6">Booking Date:</label>
@@ -61,7 +65,7 @@ class OrderDetail extends Component {
                   </div>
                   <div className="row col col-md-12">
                     <label className="col col-md-6">Confirmed Date:</label>
-                    <div>{this.state.detail.cDate}</div>
+                    <div>{this.state.detail.confirmDate}</div>
                   </div>
                   <div className="row col col-md-12">
                     <label className="col col-md-6">Expert Name:</label>
@@ -92,7 +96,7 @@ class OrderDetail extends Component {
                           <Fragment key={index}>
                             <div key={index} className={classnames("step", {
                               "active": (index === 0),
-                              "completed": ((index !==0 && index !== this.state.detail.od.length) || item.status === "completed")
+                              "completed": ((index !== 0 && index !== this.state.detail.od.length) || item.status === "completed")
 
                             })}>
                               <div className="step-trigger">

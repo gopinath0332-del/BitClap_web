@@ -40,6 +40,7 @@ class Detail extends Component {
           order: {
             ...data,
             id: eid,
+            orderId: eid,
             placedOn: eDate,
             clientName: userProfile.firstname,
             status: "placed",

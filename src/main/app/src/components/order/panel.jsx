@@ -20,7 +20,6 @@ class Panel extends Component {
   };
 
   onOrder() {
-
     this.props.isAdmin ? this.redirectUpdateOrder() : this.props.onOrderDetail(this.props.id);
   }
 
@@ -125,7 +124,7 @@ class Panel extends Component {
           {
             (this.props.orderId || this.props.isAdmin) &&
             <div className="item">
-              <div className="order-title">Order # {this.props.orderId}</div>
+              <div className="order-title">Order # {this.props.orderId || this.props.eid}</div>
               <button className="btn btn-link" onClick={this.onOrder}>Order Details</button>
             </div>
           }
@@ -142,6 +141,14 @@ class Panel extends Component {
               <div className="order-title">Appointment Time</div>
               <div className="order-label">{this.props.eTime}</div>
             </div>
+          }
+          {
+            (!this.props.isOrder && !this.props.isAdmin) &&
+            <div className="item">
+              <div className="order-title">Enquiry Id</div>
+              <div className="order-label">{this.props.eid}</div>
+            </div>
+
           }
         </div>
         <div className="right-menu">
