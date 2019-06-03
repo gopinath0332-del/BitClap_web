@@ -85,7 +85,8 @@ class Order extends Component {
             orders: response.data.map(item=>({
               ...item,
               clientName: `${item.clientName} (${item.clientMobile})`,
-              supervisor: `${item.supervisor} (${item.supervisor_phone})`
+              supervisor: `${item.supervisor} (${item.supervisor_phone})`,
+              description: item.requirments.map(dt => `${dt["sub_service_name"]} - ${dt["sub_service_type"]}`).join("##"),
             })),
             showNoData: response.data.length === 0,
             ...count
@@ -128,7 +129,8 @@ class Order extends Component {
             orders: response.data.map(item=>({
               ...item,
               clientName: `${item.clientName} (${item.clientMobile})`,
-              supervisor: `${item.supervisor} (${item.supervisor_phone})`
+              supervisor: `${item.supervisor} (${item.supervisor_phone})`,
+              description: item.requirments.map(dt => `${dt["sub_service_name"]} - ${dt["sub_service_type"]}`).join("##"),
             })),
             showNoData: response.data.length === 0,
             ...count

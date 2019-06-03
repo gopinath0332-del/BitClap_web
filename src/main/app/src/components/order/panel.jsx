@@ -125,7 +125,12 @@ class Panel extends Component {
             (this.props.orderId || this.props.isAdmin) &&
             <div className="item">
               <div className="order-title">Order # {this.props.orderId || this.props.eid}</div>
-              <button className="btn btn-link" onClick={this.onOrder}>Order Details</button>
+              {
+                this.props.isOrder ?
+                <button className="btn btn-link" onClick={this.onOrder}>Order Details</button> :
+                <button className="btn btn-link" onClick={this.onOrder}>Enquiry Details</button>
+              }
+
             </div>
           }
           {

@@ -33,7 +33,14 @@ class Info extends Component {
     return (<div className="order-info card">
       <div className="order-title card-title">
         <i className="la la-long-arrow-left" onClick={this.props.onBack} />
-        <h4 className="detail-title">Order Info {`- #${this.props.orderId || ""}`}</h4>
+        {
+          this.props.isEnq ?
+          <h4 className="detail-title">
+          Enquiry Info {`- #${this.props.orderId || ""}`}</h4>
+          :
+          <h4 className="detail-title">
+          Order Info {`- #${this.props.orderId || ""}`}</h4>
+        }
       </div>
       <div className="card-body">
         <div className="col col-md-12">
@@ -60,7 +67,7 @@ class Info extends Component {
           <div className="row">
             <div className="col col-md-16">
               <label>Address: </label>
-              <div>{this.props.up.address}</div>
+              <div>{this.props.up ? this.props.up.address : this.props.userProfile.address}</div>
             </div>
             <div className="col col-md-16">
               <label>Expert: </label>
@@ -69,7 +76,7 @@ class Info extends Component {
           </div>
           <div className="row">
             {
-              (this.props.status != "completed" && !this.props.isEnq)  &&
+              (this.props.status != "completed" && !this.props.isEnq) &&
               <div className="col col-md-12 button-bar">
                 <button className="btn btn-info" onClick={this.completeOrder}>Complete Order</button>
                 <button className="btn btn-danger" onClick={this.cancelOrder}>Cancel Order</button>
