@@ -2,6 +2,7 @@ import React, { Component } from "react";
 import { withRouter } from "react-router-dom";
 import { autobind } from 'core-decorators';
 import { LazyLoadImage } from 'react-lazy-load-image-component';
+import Util from "../../app/utilities";
 
 @autobind
 class Portfolios extends Component {
@@ -15,6 +16,9 @@ class Portfolios extends Component {
           this.props.services.map((item, index) => (
             <div key={index} className="col-lg-4 col-sm-6 portfolio-item">
               <div className="shadow card h-100">
+                {
+                  console.log(item.description.split(Util.appDelimiter))
+                }
                 <div className="view overlay box">
                   {
                     item.marketInfo &&
@@ -35,7 +39,18 @@ class Portfolios extends Component {
                   <h4 className="card-title">
                     <a onClick={this.onRedirect.bind(this, item.sid)}>{item.sname}</a>
                   </h4>
-                  <p className="card-text">{item.description}</p>
+                  <p className="card-text">{
+                    item.description.split(Util.appDelimiter).length > 1 ?
+                      <ul>
+                        {
+                          item.description.split(Util.appDelimiter)
+                            .map((lb, index) => {
+                              return <li key={index}>{lb}</li>
+                            })
+                        }
+                      </ul> :
+                      item.description
+                  }</p>
                 </div>
               </div>
             </div>

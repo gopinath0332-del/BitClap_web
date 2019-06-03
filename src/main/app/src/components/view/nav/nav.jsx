@@ -122,16 +122,15 @@ class Navigation extends Component {
                       <a className="nav-link" onClick={this.onHome}>Home</a>
                     </li>
                     <li className="nav-item">
-                      <a className="nav-link" data-toggle="modal"
-                        onClick={this.openOrders}>Orders</a>
-                    </li>
-                    <li className="nav-item">
-
                       <a className="nav-link cart-link" onClick={this.redirectCart}>
                         <label>Enquiry</label>
                         <span>{Util.getEnquiryCount()}</span>
                         <i className="fa fa-shopping-cart cart-icon" />
                       </a>
+                    </li>
+                    <li className="nav-item">
+                      <a className="nav-link" data-toggle="modal"
+                        onClick={this.openOrders}>Orders</a>
                     </li>
                     {
                       this.props.username ?
