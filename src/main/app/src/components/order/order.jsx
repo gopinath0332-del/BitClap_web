@@ -82,7 +82,11 @@ class Order extends Component {
           });
           this.setState({
             loader: false,
-            orders: response.data,
+            orders: response.data.map(item=>({
+              ...item,
+              clientName: `${item.clientName} (${item.clientMobile})`,
+              supervisor: `${item.supervisor} (${item.supervisor_phone})`
+            })),
             showNoData: response.data.length === 0,
             ...count
           });
@@ -121,7 +125,11 @@ class Order extends Component {
           });
           this.setState({
             loader: false,
-            orders: response.data,
+            orders: response.data.map(item=>({
+              ...item,
+              clientName: `${item.clientName} (${item.clientMobile})`,
+              supervisor: `${item.supervisor} (${item.supervisor_phone})`
+            })),
             showNoData: response.data.length === 0,
             ...count
           });

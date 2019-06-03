@@ -91,11 +91,12 @@ class Enquiry extends Component {
             ...item,
             id: item.eid,
             placedOn: item.eDate,
-            clientName: item.userProfile.firstname,
+            clientName: `${item.userProfile.firstname} (${item.userProfile.phone_mobile})`,
             url: `${item.service.sname.toLowerCase()}_700_400.jpg`,
             description: item.requirments.map(dt => `${dt["sub_service_name"]} - ${dt["sub_service_type"]}`).join("##"),
             confirmDate: item.eDate,
-            startDate: item.eDate
+            startDate: item.eDate,
+            surveyorName: item.surveyorName ? `${item.surveyorName} (${item.surveyorPhone})` : ""
           })),
           showNoRecord: response.data.length === 0,
           ...count
@@ -128,7 +129,7 @@ class Enquiry extends Component {
             ...item,
             id: item.eid,
             placedOn: item.eDate,
-            clientName: item.userProfile.firstname,
+            clientName: `${item.userProfile.firstname} (${item.userProfile.phone_mobile})`,
             url: `${item.service.sname.toLowerCase()}_700_400.jpg`,
             description: item.requirments.map(dt => `${dt["sub_service_name"]} - ${dt["sub_service_type"]}`).join("##"),
             confirmDate: item.eDate,
