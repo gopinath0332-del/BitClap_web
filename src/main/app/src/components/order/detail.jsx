@@ -77,7 +77,12 @@ class OrderDetail extends Component {
                   </div>
                   <div className="row col col-md-12">
                     <label className="col col-md-6">Job Description:</label>
-                    <div>{this.state.detail.description}</div>
+                    <div>
+                      <ul>
+                      {
+                        this.state.detail.requirments && this.state.detail.requirments.map((item,index)=>(<li key={index}>{`${item.sub_service_name} - ${item.sub_service_type}`}</li>))
+                      }</ul>
+                    </div>
                   </div>
                   <div className="row col col-md-12">
                     <label className="col col-md-6">Address:</label>

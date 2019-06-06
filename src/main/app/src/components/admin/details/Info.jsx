@@ -57,7 +57,12 @@ class Info extends Component {
           <div className="row">
             <div className="col col-md-6">
               <label> Job Description: </label>
-              <div>{this.props.jobDesc}</div>
+              <div>
+                <ul>
+                {
+                  this.props.requirments && this.props.requirments.map((item,index)=>(<li key={index}>{`${item.sub_service_name} - ${item.sub_service_type}`}</li>))
+                }</ul>
+              </div>
             </div>
             <div className="col col-md-6">
               <label> Customer Remarks: </label>

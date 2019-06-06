@@ -250,6 +250,7 @@ class Service extends Component {
     } else {
       delete selectedRequirements[target.value];
     }
+    console.log("selectedRequirements --",selectedRequirements);
     this.setState({
       selectedRequirements,
       workflowErrorMsg: ""
@@ -269,6 +270,7 @@ class Service extends Component {
   }
 
   onOtherComments(prop, evt) {
+    console.log("props ",prop);
     let { selectedRequirements } = this.state;
     selectedRequirements[prop] = evt.target.value;
     this.setState({
@@ -287,6 +289,15 @@ class Service extends Component {
       this.setState({
         workflowErrorMsg: ""
       });
+      const otherValue =  this.state.selectedRequirements["Others"];
+      if(otherValue != undefined){
+          if(otherValue.length === 0){
+            this.setState({
+              workflowErrorMsg: "please specify you other requirements"
+            });
+            return;
+          }
+      }
       this.stepper.next();
     } else {
       this.setState({
@@ -497,7 +508,7 @@ class Service extends Component {
                                         onChange={this.handleReqOptions}
                                       />
                                     }{
-                                      (item.sub_service_name == "others" && item.sub_service_name in this.state.selectedRequirements) &&
+                                      (item.sub_service_name.toLowerCase() == "others" && item.sub_service_name in this.state.selectedRequirements) &&
                                       <div className="md-form">
                                         {/* <input type="text"
                                           onChange={this.onOtherComments.bind(this, item.label)}
