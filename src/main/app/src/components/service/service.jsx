@@ -250,7 +250,6 @@ class Service extends Component {
     } else {
       delete selectedRequirements[target.value];
     }
-    console.log("selectedRequirements --",selectedRequirements);
     this.setState({
       selectedRequirements,
       workflowErrorMsg: ""
@@ -270,7 +269,6 @@ class Service extends Component {
   }
 
   onOtherComments(prop, evt) {
-    console.log("props ",prop);
     let { selectedRequirements } = this.state;
     selectedRequirements[prop] = evt.target.value;
     this.setState({
@@ -289,14 +287,14 @@ class Service extends Component {
       this.setState({
         workflowErrorMsg: ""
       });
-      const otherValue =  this.state.selectedRequirements["Others"];
-      if(otherValue != undefined){
-          if(otherValue.length === 0){
-            this.setState({
-              workflowErrorMsg: "please specify you other requirements"
-            });
-            return;
-          }
+      const otherValue = this.state.selectedRequirements["Others"];
+      if (otherValue != undefined) {
+        if (otherValue.length === 0) {
+          this.setState({
+            workflowErrorMsg: "please specify you other requirements"
+          });
+          return;
+        }
       }
       this.stepper.next();
     } else {
@@ -377,6 +375,21 @@ class Service extends Component {
     this.setState({
       otp
     });
+  }
+
+  getTimeOptions() {
+    const hr = moment().format("H");
+    let times = this.timingOptions;
+    if (hr >= 11 && hr <= 13) {
+      times = this.timingOptions.filter((item, index) => index > 1);
+    } else if (hr >= 13 && hr <= 15) {
+      times = this.timingOptions.filter((item, index) => index > 2);
+    } else if (hr >= 15 && hr <= 17) {
+      times = this.timingOptions.filter((item, index) => index > 3);
+    } else if (hr >= 17 && hr <= 19) {
+      times = this.timingOptions.filter((item, index) => index > 3);
+    }
+    return times;
   }
 
   render() {
@@ -558,7 +571,7 @@ class Service extends Component {
                                       <span className="mandatory">*</span>
                                     </label>
                                     <div className="col col-md-8">
-                                      <Select options={this.timingOptions}
+                                      <Select options={this.getTimeOptions()}
                                         isSearchable={false}
                                         className={classNames({ "red-outline": this.state.timeError })}
                                         placeholder={"Timing.."}
