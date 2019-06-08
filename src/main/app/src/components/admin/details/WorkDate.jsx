@@ -22,12 +22,12 @@ class WorkDate extends Component {
     });
   }
   updateBooking() {
-    const payload ={
+    const payload = {
       "bookingId": this.props.id,
       "workstartdate": this.state.startDate,
       "workcompletiondate": this.state.completeDate,
       "actualcompletiondate": this.state.actualDate,
-      "siteAddress": this.siteAddress.value | ""
+      "siteAddress": this.siteAddress.value
     };
     service.updateBooking(payload).then(response => {
       this.setState({
