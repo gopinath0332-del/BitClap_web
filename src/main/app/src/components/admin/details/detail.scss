@@ -50,6 +50,11 @@
           }
         }
       }
+
+      .detail-title {
+        font-size: 2rem;
+        font-weight: 600;
+      }
     }
 
     .card {
@@ -241,16 +246,18 @@
     .assign-expert {
       .container {
         display: flex;
-        button{
+
+        button {
           margin-top: 0;
         }
       }
     }
 
-    .work-date{
-      .row{
+    .work-date {
+      .row {
         margin: 0.5rem 0;
-        label{
+
+        label {
           margin-right: 1rem;
         }
       }

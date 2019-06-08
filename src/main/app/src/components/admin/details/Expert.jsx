@@ -28,7 +28,7 @@ class Expert extends Component {
 
   assignExpert() {
     service.assignExpert({
-      "eid": this.props.id,
+      "eid": this.props.eid,
       "surveyorId": this.state.selectedExpert.value
     }).then(response => {
       this.setState({
@@ -62,7 +62,7 @@ class Expert extends Component {
                 onChange={this.handleExpert}
               />
             </div>
-            <button className="btn btn-info" onClick={this.assignExpert}>Assign</button>
+            <button className="btn btn-info" onClick={this.assignExpert}>Re-Assign</button>
 
             {
               this.state.msg && <span className={this.state.status}>

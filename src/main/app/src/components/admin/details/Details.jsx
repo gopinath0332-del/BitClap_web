@@ -87,11 +87,12 @@ class Detail extends Component {
                   this.state.order.status != "completed" &&
                   <Fragment>
                     <Expert id={this.props.id}
+                      {...this.state.order}
                       experts={this.state.experts}
                       fetchOrders={this.fetchOrders} />
                     <WorkDate {...this.state.order}
-                    id={this.props.id}
-                    fetchOrders={this.fetchOrders}/>
+                      id={this.props.id}
+                      fetchOrders={this.fetchOrders} />
                   </Fragment>
                 }
 
