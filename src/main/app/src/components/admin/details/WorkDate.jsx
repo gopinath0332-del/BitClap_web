@@ -9,10 +9,11 @@ import moment from "moment";
 @autobind
 class WorkDate extends Component {
   state = {
-    startDate: "",
-    actualDate: "",
-    completeDate: "",
+    startDate: this.props.startDate || "",
+    actualDate: this.props.actualcompletiondate || "",
+    completeDate: this.props.workcompletiondate || "",
     orderMsg: "",
+    deliveryAddres: this.props.deliveryAddres || "",
     orderStatus: "text-success"
   }
 
@@ -27,7 +28,7 @@ class WorkDate extends Component {
       "workstartdate": this.state.startDate,
       "workcompletiondate": this.state.completeDate,
       "actualcompletiondate": this.state.actualDate,
-      "siteAddress": this.siteAddress.value
+      "siteAddress": this.state.deliveryAddres
     };
     service.updateBooking(payload).then(response => {
       this.setState({
@@ -36,6 +37,9 @@ class WorkDate extends Component {
       });
       this.props.fetchOrders();
     });
+  }
+  onSiteChange(evt){
+    this.setState({deliveryAddres: evt.target.value});
   }
   render() {
     return (
@@ -48,21 +52,30 @@ class WorkDate extends Component {
             <div className="col col-md-5">
               <label>Start Date: </label>
               {
-                this.props.startDate ?
-                  <span>{this.props.startDate}</span> :
+                this.state.startDate ?
+                  <span>{this.state.startDate}</span> :
                   <DatePicker onChange={this.onDateChage.bind(this, "startDate")} />
               }
 
             </div>
             <div className="col col-md-5">
-              <label>Completion Date: </label>
-              <DatePicker onChange={this.onDateChage.bind(this, "completeDate")} />
+              <label>Completion Date: </label>{
+                this.state.completeDate ?
+                  <span>{this.state.completeDate}</span> :
+                  <DatePicker onChange={this.onDateChage.bind(this, "completeDate")} />
+              }
+
             </div>
           </div>
           <div className="row">
             <div className="col col-md-5">
               <label>Actual Date: </label>
-              <DatePicker onChange={this.onDateChage.bind(this, "actualDate")} />
+              {
+                this.state.actualDate ?
+                  <span>{this.state.actualDate}</span> :
+                  <DatePicker onChange={this.onDateChage.bind(this, "actualDate")} />
+              }
+
             </div>
             <div className="col col-md-5">
               <div className="md-form">
@@ -76,9 +89,13 @@ class WorkDate extends Component {
           <div className="row">
             <div className="col col-md-12">
               <div className="md-form">
-                <label>Site Address</label>
+                <label className={classnames({
+                  "active": this.state.deliveryAddres
+                })}>Site Address</label>
                 <textarea className="md-textarea form-control"
+                  value={this.state.deliveryAddres}
                   rows="3"
+                  onChange={this.onSiteChange}
                   ref={c => this.siteAddress = c} />
               </div>
             </div>
