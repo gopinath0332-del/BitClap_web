@@ -25,7 +25,7 @@ class SignUp extends Component {
       status: null,
       fetchOtp: false,
       otp: "",
-      fname: this.props.firstname || "",
+      fname: this.props.firstname || Util.getUsername() || "",
       lname: this.props.lastname || "",
       email: this.props.email || "",
       address: this.props.address || "",
