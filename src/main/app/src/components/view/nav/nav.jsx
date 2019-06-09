@@ -59,6 +59,10 @@ class Navigation extends Component {
     this.props.history.push("/cart");
   }
 
+  openHelp(){
+    this.props.history.push("/help");
+  }
+
   openLoginModal() {
     $("#loginWindow").modal("show");
   }
@@ -152,7 +156,7 @@ class Navigation extends Component {
                     }
                     <li className="nav-item">
                       <a className="nav-link"
-                        data-toggle="modal">Help</a>
+                        data-toggle="modal" onClick={this.openHelp}>Help</a>
                     </li>
                   </Fragment> :
                   <Fragment>

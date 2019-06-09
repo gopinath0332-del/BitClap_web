@@ -1,0 +1,97 @@
+.form_field {
+	.error_txt{
+		color: red;
+		font-size: 12px;
+		position: absolute;
+		bottom: -15px;
+		left: 5px;
+		p{
+			margin: 0px;
+		}
+	}
+	.my_input {
+		background-color: white !important;
+		font-size: 14px;
+		border: 1px solid #ccc;
+		padding: 0px 6px;
+		-webkit-transition: 0.4s;
+		transition: 0.4s;
+		height: 100%;
+	}
+	textarea{
+		height: 100px;
+		min-height: 100px;
+		max-height: 100px;
+	}
+	.my_input ~ .my_bar:before,
+	.my_input ~ .my_bar:after{
+		content: ""; 
+		position: absolute; 
+		top: 0; 
+		left: 0; 
+		width: 0; 
+		height: 2px; 
+		background-color: #3399FF; 
+		transition: 0.3s;
+	}
+	.my_input ~ .my_bar:after{
+		top: auto; 
+		bottom: 0; 
+		left: auto; 
+		right: 0;
+	}
+	.my_input ~ .my_bar i:before,
+	.my_input ~ .my_bar i:after{content: ""; position: absolute; top: 0; left: 0; width: 2px; height: 0; background-color: #3399FF; transition: 0.4s;}
+	.my_input ~ .my_bar i:after{left: auto; right: 0; top: auto; bottom: 0;}
+	.my_input:focus ~ .my_bar:before,
+	.my_input:focus ~ .my_bar:after{width: 100%; transition: 0.3s;}
+	.my_input:focus ~ .my_bar i:before,
+	.my_input:focus ~ .my_bar i:after{height: 100%; transition: 0.4s;}
+}
+
+
+
+
+
+
+
+
+
+
+
+// input {
+// 	background-color: white;
+// }
+input.my_input {
+	&:focus {
+		outline: none !important;
+		box-shadow: unset !important;
+		// border-color: unset !important;
+		// border-bottom: 1px solid transparent !important;
+		
+	}
+}
+// input.my_input:focus ~ .my_bar:before{
+// 	width: 100%;
+// }
+// .my_bar {
+// 	position: relative;
+// 	display: block;
+// 	width: 100%;
+// 	&:before {
+// 		content: '';
+// 		height: 2px;
+// 		width: 0;
+// 		bottom: 0px;
+// 		position: absolute;
+// 		background: #4285f4;
+// 		transition: 0.2s ease all;
+// 		-moz-transition: 0.2s ease all;
+// 		-webkit-transition: 0.2s ease all;
+// 		left: 0;
+// 	}
+// }
+// .error_txt{
+// 	color: red;
+// 	font-size: 12px;
+// }

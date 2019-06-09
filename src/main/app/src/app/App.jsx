@@ -13,6 +13,9 @@ import ScrollTop from "../components/view/nav/scrollTop";
 import Order from '../components/order/order';
 import Cart from "../components/cart/Cart";
 import AdminLogin from "../components/admin/login/Login";
+import Help from "../components/help/Help";
+import ContactUs from "../components/contactUs/ContactUs";
+import TermsCondition from "../components/termsAndCondition/TermsCondition";
 
 import store from "./store";
 import Admin from '../components/admin';
@@ -34,6 +37,9 @@ const AppRouter = () => (
             <Route path="/login" component={AdminLogin} />
             <Route path="/admin" component={Admin} />
             <Route path="/admin-cart" component={AdminCart} />
+            <Route path="/help" component={Help} />
+            <Route path="/contact" component={ContactUs} />
+            <Route path="/conditions" component={TermsCondition} />
             <Route path='*' exact component={PageNotFound} />
           </Switch>
         <Footer />
