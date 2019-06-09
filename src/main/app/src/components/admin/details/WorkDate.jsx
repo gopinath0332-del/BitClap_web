@@ -38,8 +38,8 @@ class WorkDate extends Component {
       this.props.fetchOrders();
     });
   }
-  onSiteChange(evt){
-    this.setState({deliveryAddres: evt.target.value});
+  onSiteChange(evt) {
+    this.setState({ deliveryAddres: evt.target.value });
   }
   render() {
     return (
@@ -51,30 +51,25 @@ class WorkDate extends Component {
           <div className="row">
             <div className="col col-md-5">
               <label>Start Date: </label>
-              {
-                this.state.startDate ?
-                  <span>{this.state.startDate}</span> :
-                  <DatePicker onChange={this.onDateChage.bind(this, "startDate")} />
-              }
+              <DatePicker
+                placeHolder={this.state.startDate ? moment((this.state.startDate)).format("DD/MM/YYYY") : ""}
+                onChange={this.onDateChage.bind(this, "startDate")} />
 
             </div>
             <div className="col col-md-5">
-              <label>Completion Date: </label>{
-                this.state.completeDate ?
-                  <span>{this.state.completeDate}</span> :
-                  <DatePicker onChange={this.onDateChage.bind(this, "completeDate")} />
-              }
+              <label>Completion Date: </label>
+              <DatePicker
+                placeHolder={this.state.completeDate ? moment((this.state.completeDate)).format("DD/MM/YYYY") : ""}
+                onChange={this.onDateChage.bind(this, "completeDate")} />
 
             </div>
           </div>
           <div className="row">
             <div className="col col-md-5">
               <label>Actual Date: </label>
-              {
-                this.state.actualDate ?
-                  <span>{this.state.actualDate}</span> :
-                  <DatePicker onChange={this.onDateChage.bind(this, "actualDate")} />
-              }
+              <DatePicker
+                placeHolder={this.state.actualDate ? moment((this.state.actualDate)).format("DD/MM/YYYY") : ""}
+                onChange={this.onDateChage.bind(this, "actualDate")} />
 
             </div>
             <div className="col col-md-5">
