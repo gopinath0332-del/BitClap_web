@@ -378,6 +378,9 @@ class Service extends Component {
   }
 
   getTimeOptions() {
+    if (this.state.selectedDate && this.state.selectedDate.diff(moment(), "hours") > 0) {
+      return this.timingOptions;
+    }
     const hr = moment().format("H");
     let times = this.timingOptions;
     if (hr >= 11 && hr <= 13) {
