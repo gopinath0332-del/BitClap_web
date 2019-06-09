@@ -17,7 +17,9 @@ class OrderDetail extends Component {
   componentDidMount() {
     services.getOrderId(this.props.orderId).then(({ data }) => {
       this.setState({
-        detail: data,
+        detail: {
+          ...data
+        },
         loader: false
       });
     }).catch(e => {
@@ -79,9 +81,9 @@ class OrderDetail extends Component {
                     <label className="col col-md-6">Job Description:</label>
                     <div>
                       <ul>
-                      {
-                        this.state.detail.requirments && this.state.detail.requirments.map((item,index)=>(<li key={index}>{`${item.sub_service_name} - ${item.sub_service_type}`}</li>))
-                      }</ul>
+                        {
+                          this.state.detail.requirments && this.state.detail.requirments.map((item, index) => (<li key={index}>{`${item.sub_service_name} - ${item.sub_service_type}`}</li>))
+                        }</ul>
                     </div>
                   </div>
                   <div className="row col col-md-12">
@@ -90,7 +92,7 @@ class OrderDetail extends Component {
                   </div>
                   <div className="row col col-md-12">
                     <label className="col col-md-6">Customer Remarks:</label>
-                    <div>{this.state.detail.remarks}</div>
+                    <div>{this.state.detail.description}</div>
                   </div>
                 </div>
                 <div className="col col-md-5">

@@ -55,7 +55,8 @@ export default class Util {
   }
 
   static getEnquiryCount() {
-    return parseInt(localStorage.enqCount || 0);
+    const count = parseInt(localStorage.enqCount || 0);
+    return  count <= 0 ? 0 : count;
   }
   static getEnquiryStorage() {
     return sessionStorage.enquiry ? JSON.parse(sessionStorage.enquiry) : []
