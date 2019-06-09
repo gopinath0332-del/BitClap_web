@@ -19,10 +19,39 @@ class WorkDate extends Component {
 
   onDateChage(item, day) {
     this.setState({
+      orderMsg: "",
+      orderStatus: "text-success",
       [item]: `${moment(day).format("YYYY-MM-DD")} 00:00:00`
     });
   }
+
+  validateDates() {
+    let { startDate, actualDate, completeDate } = this.state;
+    if (startDate) {
+      startDate = moment(startDate);
+      actualDate = moment(actualDate);
+      completeDate = moment(completeDate);
+
+      if (startDate.diff(actualDate, "days") >= 0) {
+        this.setState({
+          orderMsg: "Start Date is same / greater than Actual Completion Date",
+          orderStatus: "text-danger"
+        });
+        return false;
+      } else if (startDate.diff(completeDate, "days") >= 0) {
+        this.setState({
+          orderMsg: "Start Date is same / greater than Completion Date",
+          orderStatus: "text-danger"
+        });
+        return false;
+      }
+    }
+    return true;
+  }
   updateBooking() {
+    if (!this.validateDates()) {
+      return;
+    }
     const payload = {
       "bookingId": this.props.id,
       "workstartdate": this.state.startDate,
