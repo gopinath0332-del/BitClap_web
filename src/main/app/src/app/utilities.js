@@ -7,7 +7,7 @@ export default class Util {
    */
   static getAppUrl() {
     if (process.env.NODE_ENV == "development") {
-      return "http://34.74.254.138:8080/bitclapapi/v1";
+      return "http://34.93.2.142:8080/bitclapapi/v1";
     } else {
       return `${window.location.origin}/bitclapapi/v1`;
     }
