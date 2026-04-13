@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls /Users/admin/Projects/BitClap_web/*.md)"
+    ]
+  }
+}
